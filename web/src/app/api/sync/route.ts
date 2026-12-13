@@ -107,6 +107,7 @@ export async function POST(req: Request) {
           poster_url: formatImg(movie.images?.poster?.[0] || movie.images?.fanart?.[0]),
           thumb_url: formatImg(movie.images?.fanart?.[0] || movie.images?.thumb?.[0]),
           genres: movie.genres || [],
+          imdb_rating: typeof raw.imdb_rating === 'number' ? raw.imdb_rating : null,
         };
       } else if (episode && show) {
         return {
@@ -144,6 +145,46 @@ export async function POST(req: Request) {
         runtime_minutes: 0,
       };
     });
+
+    // Auto-fetch rating IMDb asli untuk film baru yang memiliki imdb_id
+    const uniqueImdbIds = Array.from(
+      new Set(
+        parsedItems
+          .filter((it) => it.type === 'movie' && it.imdb_id && (it.imdb_rating === null || it.imdb_rating === undefined))
+          .map((it) => it.imdb_id as string)
+      )
+    ).slice(0, 25);
+
+    if (uniqueImdbIds.length > 0) {
+      const imdbRatingCache: Record<string, number> = {};
+      const CONCURRENCY = 10;
+      for (let i = 0; i < uniqueImdbIds.length; i += CONCURRENCY) {
+        const batch = uniqueImdbIds.slice(i, i + CONCURRENCY);
+        await Promise.all(
+          batch.map(async (imdbId) => {
+            try {
+              const res = await fetch(`https://v3-cinemeta.strem.io/meta/movie/${imdbId}.json`, {
+                signal: AbortSignal.timeout(2000),
+              });
+              if (!res.ok) return;
+              const json = await res.json();
+              const ratingNum = parseFloat(json?.meta?.imdbRating);
+              if (!isNaN(ratingNum) && ratingNum > 0) {
+                imdbRatingCache[imdbId] = ratingNum;
+              }
+            } catch {
+              // Abaikan jika timeout atau gagal agar sinkronisasi tetap lancar
+            }
+          })
+        );
+      }
+
+      parsedItems.forEach((it) => {
+        if (it.type === 'movie' && it.imdb_id && imdbRatingCache[it.imdb_id]) {
+          it.imdb_rating = imdbRatingCache[it.imdb_id];
+        }
+      });
+    }
 
     const result = await saveSyncData(userProfile, parsedItems);
 

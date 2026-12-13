@@ -34,3 +34,29 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #35415c;
 }
+
+/* 3D Card Flip Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Hormati preferensi pengguna untuk mengurangi animasi gerak */
+@media (prefers-reduced-motion: reduce) {
+  .preserve-3d {
+    transition-duration: 0.01ms !important;
+  }
+  .group:hover .preserve-3d,
+  .group:focus-within .preserve-3d,
+  .card-flipped {
+    transform: rotateY(180deg);
+  }
+}

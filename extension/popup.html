@@ -8,7 +8,7 @@
 <body>
   <div class="header">
     <div class="logo-area">
-      <img src="icons/icon48.png" alt="TraktLens" class="trakt-badge-img" style="width: 32px; height: 32px; border-radius: 8px; box-shadow: 0 4px 12px rgba(237, 28, 36, 0.45); shrink: 0;">
+      <img src="icons/icon48.png" alt="TraktLens" class="trakt-badge-img">
       <div>
         <h1 class="title">Trakt<span style="color: #ed1c24;">Lens</span></h1>
         <p class="subtitle">Watch History & Analytics</p>
@@ -22,12 +22,12 @@
 
   <div class="container">
     <div class="section">
-      <label class="label">Target Web Dashboard URL</label>
+      <label for="target-url" class="label">Target Web Dashboard URL</label>
       <input type="text" id="target-url" class="input" value="http://localhost:3000" placeholder="https://domain-anda.vercel.app">
     </div>
 
     <div class="section">
-      <label class="label">Rentang Waktu Ekstraksi</label>
+      <label for="date-range-preset" class="label">Rentang Waktu Ekstraksi</label>
       <select id="date-range-preset" class="select">
         <option value="all">Semua Riwayat (All Time)</option>
         <option value="30">30 Hari Terakhir</option>
@@ -37,9 +37,9 @@
       </select>
     </div>
 
-    <div class="section checkbox-section" style="margin-top: -8px; margin-bottom: 14px;">
-      <label style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: #a0afc2; cursor: pointer; user-select: none;">
-        <input type="checkbox" id="incremental-sync" checked style="accent-color: #ed1c24; width: 14px; height: 14px; cursor: pointer;">
+    <div class="section checkbox-section">
+      <label for="incremental-sync" class="checkbox-label">
+        <input type="checkbox" id="incremental-sync" class="checkbox-input" checked>
         <span>⚡ Sinkronisasi Cerdas (Hanya data baru)</span>
       </label>
     </div>
@@ -47,14 +47,20 @@
     <div id="custom-date-container" class="section custom-dates hidden">
       <div class="date-row">
         <div>
-          <label class="sublabel">Mulai</label>
+          <label for="start-date" class="sublabel">Mulai</label>
           <input type="date" id="start-date" class="input date-input">
         </div>
         <div>
-          <label class="sublabel">Sampai</label>
+          <label for="end-date" class="sublabel">Sampai</label>
           <input type="date" id="end-date" class="input date-input">
         </div>
       </div>
+    </div>
+
+    <div id="offline-login-box" class="section hidden">
+      <a href="https://app.trakt.tv" target="_blank" rel="noreferrer" class="btn btn-login-trakt">
+        <span>🔑 Buka & Login ke app.trakt.tv</span>
+      </a>
     </div>
 
     <div class="section">

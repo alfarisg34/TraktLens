@@ -1,6 +1,6 @@
 # 🏛️ System Architecture — TraktLens
 
-**Versi**: `v0.2.0`  
+**Versi**: `v0.4.0`  
 **Arsitektur**: Monorepo (Chrome Extension Manifest V3 Background Service Worker + Next.js App Router)  
 **Database**: Neon Serverless PostgreSQL & Local JSON Storage Fallback  
 
@@ -110,8 +110,10 @@ sequenceDiagram
   * Serverless endpoints (`route.ts`) yang berjalan optimal di Vercel Functions.
   * Server-rendered & Client-hydrated UI untuk performa pemuatan instan.
 * **API Endpoints**:
-  * `POST /api/sync`: Menerima bulk upload dari ekstensi, mendukung CORS wildcard agar ekstensi bebas mengirim data tanpa error preflight.
-  * `GET /api/history`: Mengembalikan data terfilter, kalkulasi metrik agregat, dan daftar `availableYears` dinamis.
+  * `POST /api/sync`: Menerima bulk upload dari ekstensi, mendukung CORS wildcard agar ekstensi bebas mengirim data tanpa error preflight, serta auto-fetch rating IMDb untuk film baru.
+  * `GET /api/history` & `DELETE /api/history`: Mengembalikan data terfilter, kalkulasi metrik agregat, Top 3 IMDb/Durasi/Series, dan penghapusan item.
+  * `GET /api/cast`: Mengambil 3 pemeran utama & karakter dari Trakt API dengan *in-memory cache*.
+  * `POST /api/imdb-refresh`: Mengunduh dataset resmi IMDb (`title.ratings.tsv.gz`) untuk memperbarui rating seluruh film di database.
 
 ---
 

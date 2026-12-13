@@ -2,7 +2,7 @@
 
 **Platform**: Web Application & Chrome Extension Popup  
 **Design Reference**: [Trakt.tv](https://app.trakt.tv) Official Client  
-**Versi**: `v0.1.0`  
+**Versi**: `v0.3.0`  
 
 ---
 
@@ -26,17 +26,22 @@ TraktLens dirancang dengan filosofi **"Media-First Dark Aesthetic"**:
 │  --trakt-red: #ed1c24       (Aksen Utama Trakt)        │
 │  --trakt-red-hover: #ff2a33 (Hover Tombol Primer)      │
 │  --trakt-text: #f0f3f8      (Teks Judul / Putih Utama) │
-│  --trakt-muted: #79889b     (Teks Keterangan / Muted)  │
+│  --trakt-muted: #94a3b8     (Teks Keterangan / WCAG AA)│
+│  --trakt-purple: #8b5cf6    (Aksen Flip/Hover Kartu)    │
 └────────────────────────────────────────────────────────┘
 ```
 
 ### Warna Semantik & Kategori Media
-* **Aksen Film**: `#10b981` (Emerald Green) — Digunakan untuk teks label `"Film"` dan lencana durasi menit.
-* **Aksen Serial TV**: `#6366f1` (Indigo) — Digunakan untuk ikon metrik episode dan serial.
-* **Aksen Waktu / Durasi**: `#ed1c24` (Trakt Red) — Digunakan untuk ikon jam tonton presisi.
+* **Aksen Kartu Hover / Flip**: `#8b5cf6` (Violet/Purple) — Digunakan pada border sisi belakang kartu 3D flip, label *Pemeran Utama*, dan highlight judul saat hover, selaras dengan Trakt VIP/Web modern.
+* **Aksen Film**: `#10b981` (Emerald Green) — Digunakan untuk teks label `"Film"`, ikon jam, dan lencana rewatch.
+* **Aksen Serial TV**: `#6366f1` (Indigo) — Digunakan untuk metrik episode dan serial.
+* **Aksen Rating IMDb**: `#f59e0b` (Amber Gold) — Digunakan untuk ikon bintang dan peringkat IMDb.
 * **Aksen Status Database**:
   * Neon Cloud: `#00e599` (Neon Green dengan background `rgba(0, 229, 153, 0.1)`).
   * Local Storage: `#60a5fa` (Soft Blue dengan background `rgba(59, 130, 246, 0.1)`).
+* **Aksesibilitas & Gerak**:
+  * Teks keterangan menggunakan minimal `#8e9cae` / `#94a3b8` untuk memenuhi kontras WCAG AA (`≥ 4.5:1`), dengan ukuran font minimum `11px`.
+  * Kartu 3D flip mendukung hover desktop, `focus-within` keyboard, tap-to-flip mobile, menu konteks fungsional (`MoreVertical`), dan `@media (prefers-reduced-motion: reduce)`.
 
 ---
 

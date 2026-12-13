@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import { 
   Film, 
@@ -36,208 +36,26 @@ import {
   Percent,
   ArrowRight,
   Trash2,
-  LayoutGrid
+  LayoutGrid,
+  AlertTriangle
 } from 'lucide-react';
+import {
+  CastMember,
+  WatchItem,
+  RecapItem,
+  SummaryData,
+  FunFactsData,
+  WIB_GROUP_DATE_FMT,
+  WIB_DATE_KEY_FMT,
+  formatReadableDuration,
+} from '@/components/types';
+import { WatchCard } from '@/components/WatchCard';
+import { FlipHighlightCard } from '@/components/FlipHighlightCard';
+import { RecapCard } from '@/components/RecapCard';
+import { FilterDrawer } from '@/components/FilterDrawer';
+import { SkeletonMetrics, SkeletonCardsGrid } from '@/components/SkeletonDashboard';
+import { ConfirmDeleteModal, ToastBanner, ToastMessage } from '@/components/ConfirmToastModal';
 
-interface WatchItem {
-  id: number | string;
-  type: 'movie' | 'episode';
-  watched_at: string;
-  title: string;
-  slug: string;
-  trakt_id?: number;
-  show_title?: string;
-  show_slug?: string;
-  season_number?: number;
-  episode_number?: number;
-  episode_title?: string;
-  runtime_minutes: number;
-  poster_url?: string;
-  thumb_url?: string;
-  genres?: string[];
-}
-
-interface RecapItem {
-  key: string;
-  type: 'show' | 'movie';
-  title: string;
-  slug: string;
-  show_slug?: string;
-  poster_url?: string | null;
-  thumb_url?: string | null;
-  genres: string[];
-  totalMinutes: number;
-  formattedHours: string;
-  latestWatchedAt: string;
-  watchCount: number;
-  movieItem?: WatchItem;
-  episodesCount: number;
-  seasons: number[];
-  episodes: WatchItem[];
-}
-
-interface SummaryData {
-  totalItems: number;
-  movieCount: number;
-  episodeCount: number;
-  uniqueShowsCount: number;
-  totalMinutes: number;
-  formattedDuration: string;
-  genresBreakdown: [string, number][];
-}
-
-interface FunFactsData {
-  longestMovie: {
-    title: string;
-    slug: string;
-    runtimeMinutes: number;
-    formattedDuration: string;
-    poster_url?: string | null;
-    genres?: string[];
-  } | null;
-  secondLongestMovie?: {
-    title: string;
-    slug: string;
-    runtimeMinutes: number;
-    formattedDuration: string;
-    poster_url?: string | null;
-    genres?: string[];
-  } | null;
-  shortestMovie: {
-    title: string;
-    slug: string;
-    runtimeMinutes: number;
-    formattedDuration: string;
-    poster_url?: string | null;
-    genres?: string[];
-  } | null;
-  topLongestMovies?: Array<{
-    title: string;
-    slug: string;
-    runtimeMinutes: number;
-    formattedDuration: string;
-    poster_url?: string | null;
-    genres?: string[];
-  }>;
-  topShortestMovies?: Array<{
-    title: string;
-    slug: string;
-    runtimeMinutes: number;
-    formattedDuration: string;
-    poster_url?: string | null;
-    genres?: string[];
-  }>;
-  avgMovieRuntime?: number;
-  topShows: Array<{
-    title: string;
-    slug?: string;
-    episodes: number;
-    runtimeMinutes: number;
-    formattedDuration: string;
-    poster_url?: string | null;
-  }>;
-  topShowsByEpisodes?: Array<{
-    title: string;
-    slug?: string;
-    episodes: number;
-    runtimeMinutes: number;
-    formattedDuration: string;
-    poster_url?: string | null;
-  }>;
-  topShowsByDuration?: Array<{
-    title: string;
-    slug?: string;
-    episodes: number;
-    runtimeMinutes: number;
-    formattedDuration: string;
-    poster_url?: string | null;
-  }>;
-  rewatchedMovies: Array<{
-    title: string;
-    slug: string;
-    count: number;
-    runtimeMinutes?: number;
-    totalDuration?: string;
-    poster_url?: string | null;
-  }>;
-  totalRewatchCount?: number;
-  watchRatio?: {
-    movieCount: number;
-    episodeCount: number;
-    movieMinutes: number;
-    episodeMinutes: number;
-    movieFormattedHours: string;
-    episodeFormattedHours: string;
-    moviePercentCount: number;
-    episodePercentCount: number;
-    moviePercentDuration: number;
-    episodePercentDuration: number;
-  };
-  dayOfWeekStats?: Array<{
-    dayIdx: number;
-    shortName: string;
-    fullName: string;
-    count: number;
-    percent: number;
-    relativeHeight: number;
-  }>;
-  timeOfDayStats?: {
-    morning: { label: string; timeRange: string; count: number; percent: number };
-    afternoon: { label: string; timeRange: string; count: number; percent: number };
-    evening: { label: string; timeRange: string; count: number; percent: number };
-    night: { label: string; timeRange: string; count: number; percent: number };
-  };
-  busiestDay: {
-    day: string;
-    count: number;
-    percent?: number;
-  };
-  peakHour: {
-    hour: number;
-    formatted: string;
-    count: number;
-    persona: string;
-  };
-  recordBingeDay: {
-    realBinge: {
-      date: string;
-      formattedDate: string;
-      count: number;
-      formattedDuration: string;
-    } | null;
-    allTimeMaxDay: {
-      date: string;
-      formattedDate: string;
-      count: number;
-      formattedDuration: string;
-    } | null;
-  } | null;
-  timelineMilestone?: {
-    firstWatched: {
-      title: string;
-      show_title?: string | null;
-      season_number?: number | null;
-      episode_number?: number | null;
-      episode_title?: string | null;
-      type: string;
-      watched_at: string;
-      poster_url?: string | null;
-      formattedDate: string;
-    } | null;
-    latestWatched: {
-      title: string;
-      show_title?: string | null;
-      season_number?: number | null;
-      episode_number?: number | null;
-      episode_title?: string | null;
-      type: string;
-      watched_at: string;
-      poster_url?: string | null;
-      formattedDate: string;
-    } | null;
-    yearsSpan: number;
-  };
-}
 
 export default function Dashboard() {
   const [items, setItems] = useState<WatchItem[]>([]);
@@ -245,6 +63,37 @@ export default function Dashboard() {
   const [funFacts, setFunFacts] = useState<FunFactsData | null>(null);
   const [showFunFacts, setShowFunFacts] = useState(true);
   const [seriesRankBy, setSeriesRankBy] = useState<'episodes' | 'duration'>('episodes');
+  const [refreshingImdb, setRefreshingImdb] = useState(false);
+  const [castCache, setCastCache] = useState<Record<string, CastMember[]>>({});
+  const castLoadingRef = useRef<Set<string>>(new Set());
+  const [fetchError, setFetchError] = useState<string | null>(null);
+  const [deleteTarget, setDeleteTarget] = useState<{ id: string | number; title: string } | null>(null);
+  const [toast, setToast] = useState<ToastMessage | null>(null);
+
+  const showToast = (type: 'success' | 'error', text: string) => {
+    setToast({ type, text });
+    setTimeout(() => {
+      setToast((prev) => (prev?.text === text ? null : prev));
+    }, 4000);
+  };
+
+  const loadCast = async (mediaType: 'movie' | 'show', slug?: string | null) => {
+    if (!slug) return;
+    const key = `${mediaType}:${slug}`;
+    if (castCache[key] || castLoadingRef.current.has(key)) return;
+    castLoadingRef.current.add(key);
+    try {
+      const res = await fetch(`/api/cast?type=${mediaType}&slug=${encodeURIComponent(slug)}`);
+      const data = await res.json();
+      if (data.success && Array.isArray(data.cast)) {
+        setCastCache(prev => ({ ...prev, [key]: data.cast }));
+      }
+    } catch {
+      // ignore
+    } finally {
+      castLoadingRef.current.delete(key);
+    }
+  };
   const [user, setUser] = useState<{ username: string; avatar_url?: string } | null>(null);
   const [isNeon, setIsNeon] = useState(false);
   const [loading, setLoading] = useState(true);
@@ -267,6 +116,24 @@ export default function Dashboard() {
   const [recapTypeFilter, setRecapTypeFilter] = useState<'all' | 'show' | 'movie'>('all');
   const [recapSort, setRecapSort] = useState<'latest' | 'count_desc' | 'duration_desc' | 'title_asc'>('latest');
   const [expandedShowKey, setExpandedShowKey] = useState<string | null>(null);
+  const [visibleLimit, setVisibleLimit] = useState<number>(60);
+  const [selectedDayOfWeek, setSelectedDayOfWeek] = useState<number | null>(null);
+  const [selectedTimeBucket, setSelectedTimeBucket] = useState<'morning' | 'afternoon' | 'evening' | 'night' | null>(null);
+  const mediaSectionRef = useRef<HTMLElement | null>(null);
+
+  const scrollToMediaList = () => {
+    setTimeout(() => {
+      mediaSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  const wibDayRef = useMemo(() => {
+    const now = new Date();
+    const todayKey = WIB_DATE_KEY_FMT.format(now);
+    const yesterdayKey = WIB_DATE_KEY_FMT.format(new Date(now.getTime() - 86400000));
+    const currentYear = parseInt(todayKey.slice(0, 4), 10);
+    return { todayKey, yesterdayKey, currentYear };
+  }, []);
 
   // Restore view mode preference from localStorage
   useEffect(() => {
@@ -305,6 +172,7 @@ export default function Dashboard() {
 
   const fetchHistory = async () => {
     setLoading(true);
+    setFetchError(null);
     try {
       const params = new URLSearchParams();
       if (startDate) params.append('startDate', startDate);
@@ -323,6 +191,9 @@ export default function Dashboard() {
       }
 
       const res = await fetch(`/api/history?${params.toString()}`);
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}: Gagal memuat data dari server`);
+      }
       const data = await res.json();
       if (data.success) {
         setItems(data.items);
@@ -341,9 +212,11 @@ export default function Dashboard() {
         if (data.yearlyBreakdown && data.yearlyBreakdown.length > 0) {
           setYearlyBreakdown(data.yearlyBreakdown);
         }
+      } else {
+        throw new Error(data.error || 'Terjadi kesalahan saat memproses riwayat');
       }
-    } catch (err) {
-      console.error('Failed to fetch history:', err);
+    } catch (err: any) {
+      setFetchError(err?.message || 'Gagal terhubung ke server TraktLens.');
     } finally {
       setLoading(false);
     }
@@ -378,6 +251,25 @@ export default function Dashboard() {
     setEndDate(`${year}-12-31`);
   };
 
+  const handleRefreshImdb = async () => {
+    if (refreshingImdb) return;
+    setRefreshingImdb(true);
+    try {
+      const res = await fetch('/api/imdb-refresh', { method: 'POST' });
+      const data = await res.json();
+      if (data.success) {
+        await fetchHistory();
+        showToast('success', `Rating IMDb diperbarui (${data.uniqueMatched || 0} film unik).`);
+      } else {
+        showToast('error', `Gagal memperbarui rating IMDb: ${data.error || 'Terjadi kesalahan'}`);
+      }
+    } catch (e: any) {
+      showToast('error', `Gagal memperbarui rating IMDb: ${e.message}`);
+    } finally {
+      setRefreshingImdb(false);
+    }
+  };
+
   const handleResetFilters = () => {
     setTypeFilter('all');
     setSelectedGenre('all');
@@ -386,12 +278,15 @@ export default function Dashboard() {
     setStartDate('');
     setEndDate('');
     setPreset('all');
+    setSearchQuery('');
+    setSelectedDayOfWeek(null);
+    setSelectedTimeBucket(null);
   };
 
-  const handleDeleteItem = async (id: string | number, title: string) => {
-    if (!window.confirm(`Hapus "${title}" dari database riwayat tontonan?`)) {
-      return;
-    }
+  const handleConfirmDelete = async () => {
+    if (!deleteTarget) return;
+    const { id, title } = deleteTarget;
+    setDeleteTarget(null);
 
     try {
       const res = await fetch(`/api/history?id=${id}`, { method: 'DELETE' });
@@ -400,12 +295,13 @@ export default function Dashboard() {
         if (summary) {
           setSummary(prev => prev ? { ...prev, totalItems: Math.max(0, prev.totalItems - 1) } : null);
         }
+        showToast('success', `"${title}" dihapus dari riwayat.`);
       } else {
         const err = await res.json();
-        alert(`Gagal menghapus: ${err.error || 'Terjadi kesalahan'}`);
+        showToast('error', `Gagal menghapus: ${err.error || 'Terjadi kesalahan'}`);
       }
     } catch (e: any) {
-      alert(`Gagal menghapus: ${e.message}`);
+      showToast('error', `Gagal menghapus: ${e.message}`);
     }
   };
 
@@ -416,8 +312,10 @@ export default function Dashboard() {
     if (durationFilter !== 'all') count++;
     if (sortOrder !== 'latest') count++;
     if (startDate || endDate) count++;
+    if (selectedDayOfWeek !== null) count++;
+    if (selectedTimeBucket !== null) count++;
     return count;
-  }, [typeFilter, selectedGenre, durationFilter, sortOrder, startDate, endDate]);
+  }, [typeFilter, selectedGenre, durationFilter, sortOrder, startDate, endDate, selectedDayOfWeek, selectedTimeBucket]);
 
   const displayYears = useMemo(() => {
     if (availableYears.length > 0) return availableYears;
@@ -428,36 +326,59 @@ export default function Dashboard() {
     return preset.startsWith('year-') ? parseInt(preset.replace('year-', ''), 10) : null;
   }, [preset]);
 
-  // Filter items by search query
+  // Filter items by search query + klik Hari (Ritme 7 Hari) + klik Jam (Jam Emas WIB)
   const filteredItems = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     return items.filter(it => {
-      if (!q) return true;
-      return (
-        it.title?.toLowerCase().includes(q) ||
-        it.episode_title?.toLowerCase().includes(q) ||
-        it.show_title?.toLowerCase().includes(q)
-      );
-    });
-  }, [items, searchQuery]);
+      if (q) {
+        const matchQ =
+          it.title?.toLowerCase().includes(q) ||
+          it.episode_title?.toLowerCase().includes(q) ||
+          it.show_title?.toLowerCase().includes(q);
+        if (!matchQ) return false;
+      }
 
-  // Group items by local Date
+      if (selectedDayOfWeek !== null || selectedTimeBucket !== null) {
+        const d = new Date(it.watched_at);
+        if (isNaN(d.getTime())) return false;
+        const wibDate = new Date(d.getTime() + 7 * 3600 * 1000);
+        if (selectedDayOfWeek !== null && wibDate.getUTCDay() !== selectedDayOfWeek) {
+          return false;
+        }
+        if (selectedTimeBucket !== null) {
+          const hour = wibDate.getUTCHours();
+          if (selectedTimeBucket === 'morning' && !(hour >= 5 && hour < 12)) return false;
+          if (selectedTimeBucket === 'afternoon' && !(hour >= 12 && hour < 18)) return false;
+          if (selectedTimeBucket === 'evening' && !(hour >= 18 && hour <= 23)) return false;
+          if (selectedTimeBucket === 'night' && !(hour >= 0 && hour < 5)) return false;
+        }
+      }
+
+      return true;
+    });
+  }, [items, searchQuery, selectedDayOfWeek, selectedTimeBucket]);
+
+  // Reset visibleLimit saat filter / mode berubah agar rendering tetap ringan
+  useEffect(() => {
+    setVisibleLimit(60);
+  }, [filteredItems, viewMode, recapTypeFilter, recapSort]);
+
+  const visibleItems = useMemo(() => {
+    return filteredItems.slice(0, visibleLimit);
+  }, [filteredItems, visibleLimit]);
+
+  // Group visible items by local Date (WIB)
   const groupedByDate = useMemo(() => {
     const groups: { [dateStr: string]: WatchItem[] } = {};
-    filteredItems.forEach(it => {
+    visibleItems.forEach(it => {
       const d = new Date(it.watched_at);
-      const dateKey = d.toLocaleDateString('id-ID', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-      });
+      const dateKey = WIB_GROUP_DATE_FMT.format(d);
       if (!groups[dateKey]) groups[dateKey] = [];
       groups[dateKey].push(it);
     });
 
     return groups;
-  }, [filteredItems]);
+  }, [visibleItems]);
 
   // Label periode aktif untuk judul Highlight & Rekap
   const activePeriodLabel = useMemo(() => {
@@ -607,278 +528,67 @@ export default function Dashboard() {
     return list;
   }, [recapData, recapTypeFilter, recapSort]);
 
-  // Helper renderer untuk kartu riwayat media (Trakt Card)
-  const renderWatchCard = (item: WatchItem, showDate: boolean = false) => {
-    const isEpisode = item.type === 'episode';
-    const watchDate = new Date(item.watched_at);
-    const watchTimeStr = watchDate.toLocaleTimeString('id-ID', {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-    const dateShortStr = watchDate.toLocaleDateString('id-ID', {
-      day: 'numeric',
-      month: 'short',
-    });
+  const renderWatchCard = (item: WatchItem, showDate: boolean = false) => (
+    <WatchCard
+      key={item.id}
+      item={item}
+      showDate={showDate}
+      wibDayRef={wibDayRef}
+      castList={castCache[`${item.type === 'episode' ? 'show' : 'movie'}:${item.type === 'episode' ? item.show_slug : item.slug}`]}
+      onLoadCast={loadCast}
+      onRequestDelete={(id, title) => setDeleteTarget({ id, title })}
+    />
+  );
 
-    const traktUrl = isEpisode
-      ? `https://app.trakt.tv/shows/${item.show_slug}?view=episode&season=${item.season_number}&episode=${item.episode_number}`
-      : `https://app.trakt.tv/movies/${item.slug}`;
-
-    const imageUrl = item.thumb_url || item.poster_url || '/placeholder.png';
-
+  const renderFlipHighlightCard = (opts: {
+    key: string;
+    title: string;
+    subtitle?: string;
+    frontBadge: string;
+    frontIcon?: 'clock' | 'star' | 'tv' | 'repeat';
+    backMeta: string;
+    backBadge: string;
+    traktUrl: string;
+    frontImage?: string | null;
+    backImage?: string | null;
+    rankBadge?: string;
+    rankColorClass?: string;
+    castType?: 'movie' | 'show';
+    castSlug?: string | null;
+  }) => {
+    const castKey = opts.castSlug ? `${opts.castType || 'movie'}:${opts.castSlug}` : '';
     return (
-      <div
-        key={item.id}
-        className="group bg-[#121622] border border-[#1c2436] hover:border-[#ed1c24]/50 rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/60"
-      >
-        {/* Cover (16:9 like Trakt history cards) */}
-        <div className="relative w-full aspect-[16/9] bg-[#0c101a] overflow-hidden">
-          <img
-            src={imageUrl}
-            alt={item.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
-
-          {/* Top Tag (Waktu Jam / Tanggal Tonton) */}
-          <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/75 backdrop-blur-md px-2 py-0.5 rounded text-[11px] font-bold text-white border border-white/10 shadow-sm">
-            <Clock className="w-3 h-3 text-[#ed1c24]" />
-            <span>{showDate ? `${dateShortStr} • ${watchTimeStr} WIB` : `${watchTimeStr} WIB`}</span>
-          </div>
-
-          {/* Runtime Duration Badge */}
-          {item.runtime_minutes > 0 && (
-            <div className="absolute bottom-2 right-2 bg-black/75 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-emerald-400 border border-emerald-500/20">
-              {item.runtime_minutes} min
-            </div>
-          )}
-
-          {/* Trakt Direct Link Button */}
-          <a
-            href={traktUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="absolute top-2 right-2 p-1.5 rounded-md bg-black/70 text-white/80 hover:text-white hover:bg-[#ed1c24] transition opacity-0 group-hover:opacity-100 shadow"
-            title="Buka di Trakt.tv"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
-
-        {/* Card Footer Info */}
-        <div className="p-3.5 flex-1 flex flex-col justify-between">
-          <div>
-            <div className="flex items-start justify-between gap-2">
-              <h4 className="text-[13px] font-bold text-white line-clamp-1 group-hover:text-[#ed1c24] transition">
-                {item.title}
-              </h4>
-              <div className="flex items-center gap-1 shrink-0">
-                <button 
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDeleteItem(item.id, item.title);
-                  }}
-                  className="text-[#4e5c70] hover:text-[#ef4444] transition p-0.5 cursor-pointer opacity-0 group-hover:opacity-100"
-                  title="Hapus riwayat tontonan ini dari database"
-                >
-                  <Trash2 className="w-3.5 h-3.5" />
-                </button>
-                <button 
-                  className="text-[#5a6a7e] hover:text-[#ed1c24] transition p-0.5 cursor-pointer"
-                  title="Rating"
-                >
-                  <Star className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
-
-            {isEpisode ? (
-              <p className="text-xs text-[#7e8d9f] mt-0.5 line-clamp-1">
-                <span className="font-semibold text-white/90">
-                  M{item.season_number} • E{item.episode_number}
-                </span>
-                {item.episode_title && (
-                  <span className="text-[#a4b3c4]"> - {item.episode_title}</span>
-                )}
-              </p>
-            ) : (
-              <p className="text-xs text-emerald-400 font-semibold mt-0.5">
-                Film
-              </p>
-            )}
-          </div>
-
-          {item.genres && item.genres.length > 0 && (
-            <div className="flex flex-wrap gap-1 mt-3">
-              {item.genres.slice(0, 3).map((g) => (
-                <span
-                  key={g}
-                  className="text-[10px] font-medium bg-[#171e2c] border border-[#20293c] text-[#7e8d9f] px-2 py-0.5 rounded capitalize"
-                >
-                  {g}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+      <FlipHighlightCard
+        key={opts.key}
+        title={opts.title}
+        frontBadge={opts.frontBadge}
+        frontIcon={opts.frontIcon}
+        backMeta={opts.backMeta}
+        backBadge={opts.backBadge}
+        traktUrl={opts.traktUrl}
+        frontImage={opts.frontImage}
+        backImage={opts.backImage}
+        castType={opts.castType}
+        castSlug={opts.castSlug}
+        castList={castKey ? castCache[castKey] : undefined}
+        onLoadCast={loadCast}
+      />
     );
   };
 
-  // Helper renderer untuk kartu Highlight & Rekap (1 Card / Series + Film)
   const renderRecapCard = (item: RecapItem) => {
     const isShow = item.type === 'show';
-    const lastDate = new Date(item.latestWatchedAt);
-    const lastDateStr = lastDate.toLocaleDateString('id-ID', {
-      day: 'numeric',
-      month: 'short',
-      year: lastDate.getFullYear() === new Date().getFullYear() ? undefined : 'numeric',
-    });
-
-    const traktUrl = isShow
-      ? `https://app.trakt.tv/shows/${item.show_slug || item.slug}`
-      : `https://app.trakt.tv/movies/${item.slug}`;
-
-    const imageUrl = item.thumb_url || item.poster_url || '/placeholder.png';
-    const isExpanded = expandedShowKey === item.key;
-
+    const castSlug = isShow ? (item.show_slug || item.slug) : item.slug;
+    const castKey = castSlug ? `${isShow ? 'show' : 'movie'}:${castSlug}` : '';
     return (
-      <div
+      <RecapCard
         key={item.key}
-        className="group bg-[#121622] border border-[#1c2436] hover:border-[#ed1c24]/50 rounded-xl overflow-hidden flex flex-col transition-all duration-200 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/60"
-      >
-        {/* Cover 16:9 */}
-        <div className="relative w-full aspect-[16/9] bg-[#0c101a] overflow-hidden">
-          <img
-            src={imageUrl}
-            alt={item.title}
-            className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-            loading="lazy"
-          />
-
-          {/* Top-Left Tag: Type Badge */}
-          <div className="absolute top-2 left-2 flex items-center gap-1.5 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded text-[11px] font-bold border border-white/10 shadow-sm">
-            {isShow ? (
-              <>
-                <Tv className="w-3 h-3 text-purple-400" />
-                <span className="text-purple-300">Series</span>
-              </>
-            ) : (
-              <>
-                <Film className="w-3 h-3 text-emerald-400" />
-                <span className="text-emerald-300">Film</span>
-              </>
-            )}
-          </div>
-
-          {/* Bottom-Left Tag: Last Watched Date */}
-          <div className="absolute bottom-2 left-2 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-medium text-[#c4d1e0] border border-white/10">
-            Terakhir: {lastDateStr}
-          </div>
-
-          {/* Bottom-Right Tag: Total Episodes & Runtime */}
-          <div className="absolute bottom-2 right-2 bg-black/80 backdrop-blur-md px-2 py-0.5 rounded text-[10px] font-bold text-emerald-400 border border-emerald-500/20">
-            {isShow 
-              ? `${item.episodesCount} Eps • ${item.formattedHours}`
-              : item.formattedHours || `${item.totalMinutes} min`
-            }
-          </div>
-
-          {/* Trakt Link Button */}
-          <a
-            href={traktUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="absolute top-2 right-2 p-1.5 rounded-md bg-black/70 text-white/80 hover:text-white hover:bg-[#ed1c24] transition opacity-0 group-hover:opacity-100 shadow"
-            title="Buka di Trakt.tv"
-          >
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
-        </div>
-
-        {/* Card Body */}
-        <div className="p-3.5 flex-1 flex flex-col justify-between">
-          <div>
-            <div className="flex items-start justify-between gap-2">
-              <h4 className="text-[13px] font-bold text-white line-clamp-1 group-hover:text-[#ed1c24] transition" title={item.title}>
-                {item.title}
-              </h4>
-              {!isShow && item.watchCount > 1 && (
-                <span className="text-[10px] font-bold bg-[#ed1c24]/20 text-[#ed1c24] border border-[#ed1c24]/30 px-1.5 py-0.5 rounded shrink-0">
-                  {item.watchCount}x tonton
-                </span>
-              )}
-            </div>
-
-            {isShow ? (
-              <p className="text-xs text-[#7e8d9f] mt-1 line-clamp-1">
-                <span className="font-semibold text-rose-300">
-                  Musim {item.seasons.sort((a, b) => a - b).join(', ')}
-                </span>
-                <span className="text-[#a4b3c4]"> • {item.episodesCount} episode ({item.formattedHours})</span>
-              </p>
-            ) : (
-              <p className="text-xs text-emerald-400 font-semibold mt-1">
-                Film • {item.totalMinutes} menit
-              </p>
-            )}
-          </div>
-
-          {/* Genres */}
-          {item.genres && item.genres.length > 0 && (
-            <div className="flex flex-wrap gap-1 mt-3">
-              {item.genres.slice(0, 3).map((g) => (
-                <span
-                  key={g}
-                  className="text-[10px] font-medium bg-[#171e2c] border border-[#20293c] text-[#7e8d9f] px-2 py-0.5 rounded capitalize"
-                >
-                  {g}
-                </span>
-              ))}
-            </div>
-          )}
-
-          {/* Episode Breakdown Accordion for Series */}
-          {isShow && item.episodes.length > 0 && (
-            <div className="mt-3 pt-2.5 border-t border-[#1b2335]">
-              <button
-                type="button"
-                onClick={() => setExpandedShowKey(isExpanded ? null : item.key)}
-                className="w-full py-1.5 px-2.5 rounded-lg bg-[#0e131f] hover:bg-[#161d2d] border border-[#1d273a] text-[11px] font-semibold text-[#8e9cae] hover:text-white transition flex items-center justify-between cursor-pointer"
-              >
-                <span className="flex items-center gap-1.5">
-                  <Layers className="w-3.5 h-3.5 text-[#ed1c24]" />
-                  <span>Daftar {item.episodesCount} Episode Ditonton</span>
-                </span>
-                {isExpanded ? <ChevronUp className="w-3.5 h-3.5 text-white" /> : <ChevronDown className="w-3.5 h-3.5" />}
-              </button>
-
-              {isExpanded && (
-                <div className="mt-2 p-2 bg-[#080b11] rounded-lg border border-[#1b2234] max-h-48 overflow-y-auto space-y-1.5 scrollbar-thin">
-                  {item.episodes.map((ep) => (
-                    <div
-                      key={ep.id}
-                      className="flex items-center justify-between gap-2 p-1.5 rounded hover:bg-[#121622] text-[11px] transition"
-                    >
-                      <div className="min-w-0 flex-1">
-                        <span className="font-bold text-white text-[10px] bg-[#1a2130] px-1.5 py-0.5 rounded border border-[#263147] mr-1.5 shrink-0">
-                          M{ep.season_number}•E{ep.episode_number}
-                        </span>
-                        <span className="text-[#a4b3c4] truncate" title={ep.episode_title || ''}>
-                          {ep.episode_title || `Episode ${ep.episode_number}`}
-                        </span>
-                      </div>
-                      <span className="text-[10px] text-[#637286] shrink-0">
-                        {new Date(ep.watched_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      </div>
+        item={item}
+        isExpanded={expandedShowKey === item.key}
+        onToggleExpand={() => setExpandedShowKey(expandedShowKey === item.key ? null : item.key)}
+        castList={castKey ? castCache[castKey] : undefined}
+        onLoadCast={loadCast}
+      />
     );
   };
 
@@ -901,13 +611,13 @@ export default function Dashboard() {
                 </h1>
                 <Link
                   href="/changelog"
-                  className="text-[10px] font-semibold bg-[#1a2130] text-[#8e9cae] hover:text-[#ed1c24] hover:border-[#ed1c24]/50 border border-[#27324a] px-2 py-0.5 rounded-full transition flex items-center gap-1"
+                  className="text-[11px] font-semibold bg-[#1a2130] text-[#8e9cae] hover:text-[#ed1c24] hover:border-[#ed1c24]/50 border border-[#27324a] px-2 py-0.5 rounded-full transition flex items-center gap-1"
                   title="Lihat Catatan Rilis & Log Versi"
                 >
                   v0.3.0
                 </Link>
               </div>
-              <p className="text-[11px] text-[#768496]">Personal Watch History & Analytics</p>
+              <p className="text-[11px] text-[#94a3b8]">Personal Watch History & Analytics</p>
             </div>
           </div>
 
@@ -929,9 +639,11 @@ export default function Dashboard() {
             )}
 
             <button 
+              type="button"
               onClick={fetchHistory}
               title="Refresh Data"
-              className="p-1.5 rounded-lg bg-[#141a27] hover:bg-[#1e273b] border border-[#232d42] text-[#8e9cae] hover:text-white transition cursor-pointer"
+              aria-label="Refresh data riwayat tontonan"
+              className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg bg-[#141a27] hover:bg-[#1e273b] border border-[#232d42] text-[#94a3b8] hover:text-white transition cursor-pointer"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
             </button>
@@ -941,16 +653,19 @@ export default function Dashboard() {
 
       <main className="max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-8">
         {/* Metric Cards (Trakt Style) */}
+        {loading && items.length === 0 ? (
+          <SkeletonMetrics />
+        ) : (
         <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
           <div className="bg-[#121622] border border-[#1d2537] rounded-xl p-5 hover:border-[#ed1c24]/50 transition relative overflow-hidden group shadow-lg shadow-black/20">
             <div className="absolute top-0 right-0 p-4 text-[#ed1c24]/10 group-hover:text-[#ed1c24]/20 transition">
               <Clock className="w-12 h-12" />
             </div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#79889b]">Lama Menonton</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8]">Lama Menonton</p>
             <h3 className="text-2xl lg:text-3xl font-extrabold text-white mt-1">
               {summary ? summary.formattedDuration : '0m'}
             </h3>
-            <p className="text-xs text-[#79889b] mt-2 flex items-center gap-1">
+            <p className="text-xs text-[#94a3b8] mt-2 flex items-center gap-1">
               <Sparkles className="w-3.5 h-3.5 text-[#ed1c24]" />
               <span>{summary ? `${summary.totalMinutes.toLocaleString()} menit total` : '0'}</span>
             </p>
@@ -960,22 +675,22 @@ export default function Dashboard() {
             <div className="absolute top-0 right-0 p-4 text-emerald-500/10 group-hover:text-emerald-500/20 transition">
               <Film className="w-12 h-12" />
             </div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#79889b]">Film Ditonton</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8]">Film Ditonton</p>
             <h3 className="text-2xl lg:text-3xl font-extrabold text-white mt-1">
               {summary ? summary.movieCount : 0}
             </h3>
-            <p className="text-xs text-[#79889b] mt-2">Judul Film Selesai</p>
+            <p className="text-xs text-[#94a3b8] mt-2">Judul Film Selesai</p>
           </div>
 
           <div className="bg-[#121622] border border-[#1d2537] rounded-xl p-5 hover:border-indigo-500/50 transition relative overflow-hidden group shadow-lg shadow-black/20">
             <div className="absolute top-0 right-0 p-4 text-indigo-500/10 group-hover:text-indigo-500/20 transition">
               <Tv className="w-12 h-12" />
             </div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#79889b]">Episode Ditonton</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8]">Episode Ditonton</p>
             <h3 className="text-2xl lg:text-3xl font-extrabold text-white mt-1">
               {summary ? summary.episodeCount : 0}
             </h3>
-            <p className="text-xs text-[#79889b] mt-2">
+            <p className="text-xs text-[#94a3b8] mt-2">
               dari {summary ? summary.uniqueShowsCount : 0} Serial TV
             </p>
           </div>
@@ -984,13 +699,14 @@ export default function Dashboard() {
             <div className="absolute top-0 right-0 p-4 text-amber-500/10 group-hover:text-amber-500/20 transition">
               <Layers className="w-12 h-12" />
             </div>
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#79889b]">Total Tontonan</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[#94a3b8]">Total Tontonan</p>
             <h3 className="text-2xl lg:text-3xl font-extrabold text-white mt-1">
               {summary ? summary.totalItems : 0}
             </h3>
-            <p className="text-xs text-[#79889b] mt-2">Aktivitas Terarsip</p>
+            <p className="text-xs text-[#94a3b8] mt-2">Aktivitas Terarsip</p>
           </div>
         </section>
+        )}
 
         {/* Fun Facts & Records Bento Grid */}
         {funFacts && (
@@ -1007,17 +723,17 @@ export default function Dashboard() {
                       <span>Fakta Unik & Rekor Tontonan</span>
                     </h2>
                     {selectedYear ? (
-                      <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#ed1c24]/20 text-[#ed1c24] border border-[#ed1c24]/40 uppercase tracking-wider flex items-center gap-1 shadow-sm shadow-[#ed1c24]/20 animate-pulse">
+                      <span className="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#ed1c24]/20 text-[#ed1c24] border border-[#ed1c24]/40 uppercase tracking-wider flex items-center gap-1 shadow-sm shadow-[#ed1c24]/20 animate-pulse">
                         <Calendar className="w-3 h-3" />
                         <span>Tahun {selectedYear} • Year in Review</span>
                       </span>
                     ) : (
-                      <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#1c2538] text-[#8e9cae] border border-[#2b374e] uppercase tracking-wider">
+                      <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#1c2538] text-[#8e9cae] border border-[#2b374e] uppercase tracking-wider">
                         Sepanjang Masa (All-Time)
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#79889b] mt-0.5">
+                  <p className="text-xs text-[#94a3b8] mt-0.5">
                     {selectedYear 
                       ? `Statistik superlatif dan rekor tontonan personal Anda khusus sepanjang tahun ${selectedYear}`
                       : 'Statistik superlatif film terpanjang, serial terfavorit, rewatch, dan kebiasaan menonton Anda'}
@@ -1041,7 +757,7 @@ export default function Dashboard() {
               <div className="space-y-3">
                 <div className="flex items-center justify-between flex-wrap gap-2 pt-1 pb-1 border-b border-[#161d2d]">
                   <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full scrollbar-thin">
-                    <span className="text-[11px] font-bold text-[#768496] uppercase tracking-wider mr-1 flex items-center gap-1 shrink-0">
+                    <span className="text-[11px] font-bold text-[#94a3b8] uppercase tracking-wider mr-1 flex items-center gap-1 shrink-0">
                       <Calendar className="w-3.5 h-3.5 text-[#ed1c24]" />
                       <span>Rekor Tahun:</span>
                     </span>
@@ -1074,7 +790,7 @@ export default function Dashboard() {
                         >
                           <span>{yr}</span>
                           {yrData && (
-                            <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${isSelected ? 'bg-white/20 text-white' : 'bg-[#1e273b] text-[#6b7b92]'}`}>
+                            <span className={`text-[11px] px-1.5 py-0.5 rounded-full font-semibold ${isSelected ? 'bg-white/20 text-white' : 'bg-[#1e273b] text-[#94a3b8]'}`}>
                               {yrData.count}
                             </span>
                           )}
@@ -1112,297 +828,353 @@ export default function Dashboard() {
             )}
 
             {showFunFacts && (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 pt-1">
-                {/* 1. Top 3 Film Terpanjang */}
-                <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-[#ed1c24]/50 transition shadow-lg shadow-black/20 group">
-                  <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
-                      <Film className="w-3.5 h-3.5 text-[#ed1c24]" />
-                      <span>Top 3 Film Terpanjang</span>
-                    </span>
-                    {funFacts.avgMovieRuntime ? (
-                      <span className="text-[10px] text-[#8e9cae] font-medium bg-[#161c29] px-2 py-0.5 rounded border border-[#242f44]">
-                        Rata-rata: <strong className="text-white">{funFacts.avgMovieRuntime}m</strong>
+              <div className="space-y-4 pt-1">
+                {/* Baris 1: Top 3 Film Terpanjang & Top 3 Film Terpendek berdampingan */}
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                  {/* Showcase 1: Top 3 Film Terpanjang */}
+                  <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 shadow-lg shadow-black/20">
+                    <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
+                        <Film className="w-3.5 h-3.5 text-[#ed1c24]" />
+                        <span>Top 3 Film Terpanjang</span>
                       </span>
+                      {funFacts.avgMovieRuntime ? (
+                        <span className="text-[11px] text-[#8e9cae] font-medium bg-[#161c29] px-2 py-0.5 rounded border border-[#242f44]">
+                          Rata-rata: <strong className="text-white">{funFacts.avgMovieRuntime}m</strong>
+                        </span>
+                      ) : (
+                        <span className="text-[11px] text-[#8e9cae] font-medium">Durasi Maksimal</span>
+                      )}
+                    </div>
+
+                    {funFacts.topLongestMovies && funFacts.topLongestMovies.length > 0 ? (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        {funFacts.topLongestMovies.map((movie, idx) => {
+                          const rankColors = [
+                            'bg-black/85 text-[#ed1c24] border-[#ed1c24]/40',
+                            'bg-black/85 text-amber-400 border-amber-500/30',
+                            'bg-black/85 text-orange-400 border-orange-500/30',
+                          ];
+                          const primaryGenre = movie.genres && movie.genres.length > 0
+                            ? movie.genres[0].charAt(0).toUpperCase() + movie.genres[0].slice(1)
+                            : 'Film';
+                        return renderFlipHighlightCard({
+                          key: `longest-${movie.slug || movie.title}-${idx}`,
+                          title: movie.title,
+                          subtitle: `${movie.runtimeMinutes} mnt • ${movie.genres?.slice(0, 2).join(', ') || 'Film'}`,
+                          frontBadge: formatReadableDuration(movie.runtimeMinutes),
+                          frontIcon: 'clock',
+                          backMeta: movie.genres?.slice(0, 2).map(g => g.charAt(0).toUpperCase() + g.slice(1)).join(' • ') || primaryGenre,
+                          backBadge: `#${idx + 1} Terpanjang`,
+                          traktUrl: `https://app.trakt.tv/movies/${movie.slug}`,
+                          frontImage: movie.poster_url || movie.thumb_url,
+                          backImage: movie.poster_url || movie.thumb_url,
+                          rankBadge: `#${idx + 1}`,
+                          rankColorClass: rankColors[idx] || rankColors[2],
+                          castType: 'movie',
+                          castSlug: movie.slug,
+                        });
+                        })}
+                      </div>
                     ) : (
-                      <span className="text-[10px] text-[#52637a] font-medium">Durasi Maksimal</span>
+                      <p className="text-xs text-[#8e9cae] py-6 text-center">Belum ada data film di rentang ini</p>
                     )}
                   </div>
 
-                  {funFacts.topLongestMovies && funFacts.topLongestMovies.length > 0 ? (
-                    <div className="space-y-2 flex-1 flex flex-col justify-between">
-                      {funFacts.topLongestMovies.map((movie, idx) => {
-                        const rankStyles = [
-                          { badge: '#1 TERPANJANG', text: 'text-[#ed1c24]', border: 'border-[#ed1c24]/30 hover:border-[#ed1c24]/60' },
-                          { badge: '#2 TERPANJANG', text: 'text-amber-400', border: 'border-[#1a2233] hover:border-[#2b3952]' },
-                          { badge: '#3 TERPANJANG', text: 'text-orange-400', border: 'border-[#1a2233] hover:border-[#2b3952]' },
-                        ];
-                        const style = rankStyles[idx] || rankStyles[2];
-                        return (
-                          <div key={movie.title + idx} className={`flex items-center gap-3 bg-[#0a0d14] p-2.5 rounded-lg border ${style.border} transition`}>
-                            {movie.poster_url ? (
-                              <img 
-                                src={movie.poster_url} 
-                                alt={movie.title}
-                                className="w-10 h-14 object-cover rounded shadow shrink-0" 
-                              />
-                            ) : (
-                              <div className="w-10 h-14 bg-[#1b2234] rounded flex items-center justify-center shrink-0">
-                                <Film className="w-5 h-5 text-[#4e5f78]" />
-                              </div>
-                            )}
-                            <div className="min-w-0 flex-1">
-                              <span className={`text-[9px] font-extrabold ${style.text} uppercase tracking-wider block`}>
-                                {style.badge} ({movie.formattedDuration})
-                              </span>
-                              <h4 className="text-xs font-bold text-white truncate" title={movie.title}>
-                                {movie.title}
-                              </h4>
-                              <span className="text-[10px] text-[#79889b]">
-                                {movie.runtimeMinutes} menit • {movie.genres?.slice(0, 2).join(', ') || 'Film'}
-                              </span>
-                            </div>
-                          </div>
-                        );
-                      })}
+                  {/* Showcase 2: Top 3 Film Terpendek */}
+                  <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 shadow-lg shadow-black/20">
+                    <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
+                        <Clock className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Top 3 Film Terpendek</span>
+                      </span>
+                      <span className="text-[11px] text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                        Paling Singkat
+                      </span>
                     </div>
-                  ) : (
-                    <p className="text-xs text-[#52637a] py-8 text-center my-auto">Belum ada data film di rentang ini</p>
-                  )}
+
+                    {funFacts.topShortestMovies && funFacts.topShortestMovies.length > 0 ? (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        {funFacts.topShortestMovies.map((movie, idx) => {
+                          const rankColors = [
+                            'bg-black/85 text-emerald-400 border-emerald-500/40',
+                            'bg-black/85 text-teal-400 border-teal-500/30',
+                            'bg-black/85 text-cyan-400 border-cyan-500/30',
+                          ];
+                          const primaryGenre = movie.genres && movie.genres.length > 0
+                            ? movie.genres[0].charAt(0).toUpperCase() + movie.genres[0].slice(1)
+                            : 'Film Pendek';
+                          return renderFlipHighlightCard({
+                            key: `shortest-${movie.slug || movie.title}-${idx}`,
+                            title: movie.title,
+                            subtitle: `${movie.runtimeMinutes} mnt • ${movie.genres?.slice(0, 2).join(', ') || 'Film Pendek'}`,
+                            frontBadge: formatReadableDuration(movie.runtimeMinutes),
+                            frontIcon: 'clock',
+                            backMeta: movie.genres?.slice(0, 2).map(g => g.charAt(0).toUpperCase() + g.slice(1)).join(' • ') || primaryGenre,
+                            backBadge: `#${idx + 1} Terpendek`,
+                            traktUrl: `https://app.trakt.tv/movies/${movie.slug}`,
+                            frontImage: movie.poster_url || movie.thumb_url,
+                            backImage: movie.poster_url || movie.thumb_url,
+                            rankBadge: `#${idx + 1}`,
+                            rankColorClass: rankColors[idx] || rankColors[2],
+                            castType: 'movie',
+                            castSlug: movie.slug,
+                          });
+                        })}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-[#8e9cae] py-6 text-center">Belum ada data film di rentang ini</p>
+                    )}
+                  </div>
                 </div>
 
-                {/* 2. Top 3 Film Terpendek */}
-                <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-emerald-500/50 transition shadow-lg shadow-black/20 group">
-                  <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Top 3 Film Terpendek</span>
-                    </span>
-                    <span className="text-[10px] text-emerald-400 font-medium bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                      Paling Singkat
-                    </span>
+                {/* Baris 1b: Top 3 Film Rating IMDb Tertinggi & Terendah berdampingan */}
+                <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                  {/* Showcase IMDb Tertinggi */}
+                  <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 shadow-lg shadow-black/20">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#1b2234] pb-2.5 mb-3.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
+                        <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
+                        <span>Top 3 Film Rating IMDb Tertinggi</span>
+                      </span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        {funFacts.avgImdbRating ? (
+                          <span className="text-[11px] text-[#8e9cae] font-medium bg-[#161c29] px-2 py-0.5 rounded border border-[#242f44]">
+                            Rata-rata: <strong className="text-amber-400">★ {funFacts.avgImdbRating}</strong>
+                          </span>
+                        ) : null}
+                        <button
+                          onClick={handleRefreshImdb}
+                          disabled={refreshingImdb}
+                          className="flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/25 transition cursor-pointer disabled:opacity-50"
+                          title="Perbarui seluruh rating IMDb dari dataset resmi IMDb"
+                        >
+                          <RefreshCw className={`w-3 h-3 ${refreshingImdb ? 'animate-spin' : ''}`} />
+                          <span>{refreshingImdb ? 'Updating...' : 'Update IMDb'}</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {funFacts.topHighestImdbMovies && funFacts.topHighestImdbMovies.length > 0 ? (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        {funFacts.topHighestImdbMovies.map((movie, idx) => {
+                          const rankColors = [
+                            'bg-black/85 text-amber-400 border-amber-500/40',
+                            'bg-black/85 text-yellow-300 border-yellow-500/30',
+                            'bg-black/85 text-orange-300 border-orange-500/30',
+                          ];
+                          const primaryGenre = movie.genres && movie.genres.length > 0
+                            ? movie.genres[0].charAt(0).toUpperCase() + movie.genres[0].slice(1)
+                            : 'Film';
+                          const ratingStr = movie.imdb_rating ? movie.imdb_rating.toFixed(1) : '-';
+                          return renderFlipHighlightCard({
+                            key: `imdb-high-${movie.slug || movie.title}-${idx}`,
+                            title: movie.title,
+                            subtitle: `IMDb ★ ${ratingStr} • ${movie.genres?.slice(0, 2).join(', ') || 'Film'}`,
+                            frontBadge: ratingStr,
+                            frontIcon: 'star',
+                            backMeta: movie.genres?.slice(0, 2).map(g => g.charAt(0).toUpperCase() + g.slice(1)).join(' • ') || primaryGenre,
+                            backBadge: `IMDb ${ratingStr}/10`,
+                            traktUrl: movie.imdb_id ? `https://www.imdb.com/title/${movie.imdb_id}/` : `https://app.trakt.tv/movies/${movie.slug}`,
+                            frontImage: movie.poster_url || movie.thumb_url,
+                            backImage: movie.poster_url || movie.thumb_url,
+                            rankBadge: `#${idx + 1}`,
+                            rankColorClass: rankColors[idx] || rankColors[2],
+                            castType: 'movie',
+                            castSlug: movie.slug,
+                          });
+                        })}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-[#8e9cae] py-6 text-center">Belum ada data rating IMDb di rentang ini</p>
+                    )}
                   </div>
 
-                  {funFacts.topShortestMovies && funFacts.topShortestMovies.length > 0 ? (
-                    <div className="space-y-2 flex-1 flex flex-col justify-between">
-                      {funFacts.topShortestMovies.map((movie, idx) => {
-                        const rankStyles = [
-                          { badge: '#1 TERPENDEK', text: 'text-emerald-400', border: 'border-emerald-500/30 hover:border-emerald-500/60' },
-                          { badge: '#2 TERPENDEK', text: 'text-teal-400', border: 'border-[#1a2233] hover:border-[#2b3952]' },
-                          { badge: '#3 TERPENDEK', text: 'text-cyan-400', border: 'border-[#1a2233] hover:border-[#2b3952]' },
-                        ];
-                        const style = rankStyles[idx] || rankStyles[2];
-                        return (
-                          <div key={movie.title + idx} className={`flex items-center gap-3 bg-[#0a0d14] p-2.5 rounded-lg border ${style.border} transition`}>
-                            {movie.poster_url ? (
-                              <img 
-                                src={movie.poster_url} 
-                                alt={movie.title}
-                                className="w-10 h-14 object-cover rounded shadow shrink-0" 
-                              />
-                            ) : (
-                              <div className="w-10 h-14 bg-[#1b2234] rounded flex items-center justify-center shrink-0">
-                                <Film className="w-5 h-5 text-[#4e5f78]" />
-                              </div>
-                            )}
-                            <div className="min-w-0 flex-1">
-                              <span className={`text-[9px] font-extrabold ${style.text} uppercase tracking-wider block`}>
-                                {style.badge} ({movie.formattedDuration})
-                              </span>
-                              <h4 className="text-xs font-bold text-white truncate" title={movie.title}>
-                                {movie.title}
-                              </h4>
-                              <span className="text-[10px] text-[#79889b]">
-                                {movie.runtimeMinutes} menit • {movie.genres?.slice(0, 2).join(', ') || 'Film Pendek'}
-                              </span>
-                            </div>
-                          </div>
-                        );
-                      })}
+                  {/* Showcase IMDb Terendah */}
+                  <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 shadow-lg shadow-black/20">
+                    <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
+                        <Star className="w-3.5 h-3.5 text-rose-400" />
+                        <span>Top 3 Film Rating IMDb Terendah</span>
+                      </span>
+                      <span className="text-[11px] text-rose-400 font-medium bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">
+                        Rating Terendah
+                      </span>
                     </div>
-                  ) : (
-                    <p className="text-xs text-[#52637a] py-8 text-center my-auto">Belum ada data film di rentang ini</p>
-                  )}
+
+                    {funFacts.topLowestImdbMovies && funFacts.topLowestImdbMovies.length > 0 ? (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        {funFacts.topLowestImdbMovies.map((movie, idx) => {
+                          const rankColors = [
+                            'bg-black/85 text-rose-400 border-rose-500/40',
+                            'bg-black/85 text-pink-400 border-pink-500/30',
+                            'bg-black/85 text-red-300 border-red-500/30',
+                          ];
+                          const primaryGenre = movie.genres && movie.genres.length > 0
+                            ? movie.genres[0].charAt(0).toUpperCase() + movie.genres[0].slice(1)
+                            : 'Film';
+                          const ratingStr = movie.imdb_rating ? movie.imdb_rating.toFixed(1) : '-';
+                          return renderFlipHighlightCard({
+                            key: `imdb-low-${movie.slug || movie.title}-${idx}`,
+                            title: movie.title,
+                            subtitle: `IMDb ★ ${ratingStr} • ${movie.genres?.slice(0, 2).join(', ') || 'Film'}`,
+                            frontBadge: ratingStr,
+                            frontIcon: 'star',
+                            backMeta: movie.genres?.slice(0, 2).map(g => g.charAt(0).toUpperCase() + g.slice(1)).join(' • ') || primaryGenre,
+                            backBadge: `IMDb ${ratingStr}/10`,
+                            traktUrl: movie.imdb_id ? `https://www.imdb.com/title/${movie.imdb_id}/` : `https://app.trakt.tv/movies/${movie.slug}`,
+                            frontImage: movie.poster_url || movie.thumb_url,
+                            backImage: movie.poster_url || movie.thumb_url,
+                            rankBadge: `#${idx + 1}`,
+                            rankColorClass: rankColors[idx] || rankColors[2],
+                            castType: 'movie',
+                            castSlug: movie.slug,
+                          });
+                        })}
+                      </div>
+                    ) : (
+                      <p className="text-xs text-[#8e9cae] py-6 text-center">Belum ada data rating IMDb di rentang ini</p>
+                    )}
+                  </div>
                 </div>
 
-                {/* 3. Series Paling Banyak Ditonton (Binge Champion) */}
-                <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-indigo-500/50 transition shadow-lg shadow-black/20 group">
-                  <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
-                      <Tv className="w-3.5 h-3.5 text-indigo-400" />
-                      <span>Serial Terfavorit (Top Series)</span>
-                    </span>
-                    <div className="flex items-center bg-[#0a0d14] p-0.5 rounded-lg border border-[#1e273b]">
-                      <button
-                        onClick={() => setSeriesRankBy('episodes')}
-                        className={`px-2 py-0.5 text-[10px] font-bold rounded transition cursor-pointer ${
-                          seriesRankBy === 'episodes'
-                            ? 'bg-indigo-600 text-white shadow-sm'
-                            : 'text-[#6b7b92] hover:text-[#94a3b8]'
-                        }`}
-                        title="Urutkan berdasarkan jumlah episode terbanyak"
-                      >
-                        Jumlah Eps
-                      </button>
-                      <button
-                        onClick={() => setSeriesRankBy('duration')}
-                        className={`px-2 py-0.5 text-[10px] font-bold rounded transition cursor-pointer ${
-                          seriesRankBy === 'duration'
-                            ? 'bg-indigo-600 text-white shadow-sm'
-                            : 'text-[#6b7b92] hover:text-[#94a3b8]'
-                        }`}
-                        title="Urutkan berdasarkan total waktu tonton terlama"
-                      >
-                        Waktu Terlama
-                      </button>
+                {/* Baris 2: Serial Terfavorit (Top 3) & Ditonton Lebih Dari Sekali */}
+                <div className="grid grid-cols-1 xl:grid-cols-12 gap-4">
+                  {/* Showcase 3: Serial Terfavorit (Top 3 Series) */}
+                  <div className="xl:col-span-5 bg-[#121622] border border-[#1e273b] rounded-xl p-4 shadow-lg shadow-black/20">
+                    <div className="flex items-center justify-between gap-2 border-b border-[#1b2234] pb-2.5 mb-3.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
+                        <Tv className="w-3.5 h-3.5 text-indigo-400" />
+                        <span>Serial Terfavorit</span>
+                      </span>
+                      <div className="flex items-center bg-[#0a0d14] p-0.5 rounded-lg border border-[#1e273b] shrink-0">
+                        <button
+                          onClick={() => setSeriesRankBy('episodes')}
+                          className={`px-2 py-0.5 text-[11px] font-bold rounded transition cursor-pointer whitespace-nowrap ${
+                            seriesRankBy === 'episodes'
+                              ? 'bg-indigo-600 text-white shadow-sm'
+                              : 'text-[#94a3b8] hover:text-[#94a3b8]'
+                          }`}
+                          title="Urutkan berdasarkan jumlah episode terbanyak"
+                        >
+                          Jumlah Eps
+                        </button>
+                        <button
+                          onClick={() => setSeriesRankBy('duration')}
+                          className={`px-2 py-0.5 text-[11px] font-bold rounded transition cursor-pointer whitespace-nowrap ${
+                            seriesRankBy === 'duration'
+                              ? 'bg-indigo-600 text-white shadow-sm'
+                              : 'text-[#94a3b8] hover:text-[#94a3b8]'
+                          }`}
+                          title="Urutkan berdasarkan total waktu tonton terlama"
+                        >
+                          Waktu Terlama
+                        </button>
+                      </div>
                     </div>
-                  </div>
 
-                  {(() => {
-                    const activeShows = (seriesRankBy === 'episodes'
-                      ? (funFacts.topShowsByEpisodes && funFacts.topShowsByEpisodes.length > 0 ? funFacts.topShowsByEpisodes : funFacts.topShows)
-                      : (funFacts.topShowsByDuration && funFacts.topShowsByDuration.length > 0 ? funFacts.topShowsByDuration : funFacts.topShows)) || [];
+                    {(() => {
+                      const activeShows = (seriesRankBy === 'episodes'
+                        ? (funFacts.topShowsByEpisodes && funFacts.topShowsByEpisodes.length > 0 ? funFacts.topShowsByEpisodes : funFacts.topShows)
+                        : (funFacts.topShowsByDuration && funFacts.topShowsByDuration.length > 0 ? funFacts.topShowsByDuration : funFacts.topShows)) || [];
 
-                    if (!activeShows || activeShows.length === 0) {
-                      return <p className="text-xs text-[#52637a] py-8 text-center my-auto">Belum ada serial di rentang ini</p>;
-                    }
+                      if (!activeShows || activeShows.length === 0) {
+                        return <p className="text-xs text-[#8e9cae] py-6 text-center">Belum ada serial di rentang ini</p>;
+                      }
 
-                    const topShow = activeShows[0];
-                    const isEp = seriesRankBy === 'episodes';
+                      const isEp = seriesRankBy === 'episodes';
+                      const rankColors = [
+                        'bg-black/85 text-amber-400 border-amber-500/40',
+                        'bg-black/85 text-indigo-300 border-indigo-500/30',
+                        'bg-black/85 text-purple-300 border-purple-500/30',
+                      ];
 
-                    return (
-                      <div className="space-y-2 flex-1 flex flex-col justify-between">
-                        {/* Rank 1 Feature */}
-                        <div className="flex items-center gap-3 bg-[#0a0d14] p-2.5 rounded-lg border border-indigo-500/30 hover:border-indigo-500/60 transition">
-                          {topShow.poster_url ? (
-                            <img 
-                              src={topShow.poster_url} 
-                              alt={topShow.title}
-                              className="w-10 h-14 object-cover rounded shadow shrink-0" 
-                            />
-                          ) : (
-                            <div className="w-10 h-14 bg-[#1b2234] rounded flex items-center justify-center shrink-0">
-                              <Tv className="w-5 h-5 text-indigo-400" />
-                            </div>
-                          )}
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-center gap-1.5">
-                              <span className="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 border border-amber-500/30">
-                                #1 JUARA
-                              </span>
-                              <span className="text-[10px] font-bold text-indigo-400">
-                                {isEp ? `${topShow.episodes} Episode` : `${topShow.formattedDuration} Menonton`}
-                              </span>
-                            </div>
-                            <h4 className="text-xs font-bold text-white truncate mt-0.5" title={topShow.title}>
-                              {topShow.title}
-                            </h4>
-                            <span className="text-[10px] text-[#79889b]">
-                              {isEp
-                                ? `Total ${topShow.formattedDuration} menonton`
-                                : `${topShow.episodes} episode ditonton`}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Rank 2, 3, 4, 5 with mini relative progress bars */}
-                        <div className="space-y-1.5 flex-1 flex flex-col justify-center">
-                          {activeShows.slice(1, 5).map((show, idx) => {
-                            const maxVal = isEp ? (topShow.episodes || 1) : (topShow.runtimeMinutes || 1);
-                            const curVal = isEp ? show.episodes : show.runtimeMinutes;
-                            const pct = Math.round((curVal / maxVal) * 100);
-
-                            return (
-                              <div key={show.title} className="relative overflow-hidden rounded bg-[#0e121b] border border-[#182030] p-1.5 hover:border-indigo-500/30 transition">
-                                <div 
-                                  className="absolute left-0 top-0 bottom-0 bg-indigo-500/10 pointer-events-none transition-all duration-500" 
-                                  style={{ width: `${pct}%` }}
-                                />
-                                <div className="relative flex items-center justify-between text-xs px-1">
-                                  <div className="flex items-center gap-2 min-w-0 pr-2">
-                                    <span className="text-[10px] font-bold text-[#5c6e88] w-4">#{idx + 2}</span>
-                                    <span className="text-white font-medium truncate text-xs" title={show.title}>
-                                      {show.title}
-                                    </span>
-                                  </div>
-                                  <span className="text-[10px] font-semibold text-indigo-300 shrink-0">
-                                    {isEp ? (
-                                      <>{show.episodes} ep <span className="text-[#64748b]">({show.formattedDuration})</span></>
-                                    ) : (
-                                      <>{show.formattedDuration} <span className="text-[#64748b]">({show.episodes} ep)</span></>
-                                    )}
-                                  </span>
-                                </div>
-                              </div>
-                            );
+                      return (
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                          {activeShows.slice(0, 3).map((show, idx) => {
+                            const primaryGenre = show.genres && show.genres.length > 0
+                              ? show.genres[0].charAt(0).toUpperCase() + show.genres[0].slice(1)
+                              : 'Serial TV';
+                            return renderFlipHighlightCard({
+                              key: `topshow-${seriesRankBy}-${show.title}-${idx}`,
+                              title: show.title,
+                              subtitle: isEp
+                                ? `${show.episodes} ep • ${show.formattedDuration}`
+                                : `${show.formattedDuration} • ${show.episodes} ep`,
+                              frontBadge: isEp ? `${show.episodes} Episode` : formatReadableDuration(show.runtimeMinutes),
+                              frontIcon: isEp ? 'tv' : 'clock',
+                              backMeta: show.genres?.slice(0, 2).map(g => g.charAt(0).toUpperCase() + g.slice(1)).join(' • ') || primaryGenre,
+                              backBadge: `${show.episodes} Episode`,
+                              traktUrl: `https://app.trakt.tv/shows/${show.slug || ''}`,
+                              frontImage: show.poster_url || show.thumb_url,
+                              backImage: show.poster_url || show.thumb_url,
+                              rankBadge: idx === 0 ? '#1 JUARA' : `#${idx + 1}`,
+                              rankColorClass: rankColors[idx] || rankColors[2],
+                              castType: 'show',
+                              castSlug: show.slug,
+                            });
                           })}
                         </div>
-                      </div>
-                    );
-                  })()}
-                </div>
-
-                {/* 3. Film yang Ditonton Lebih Dari Sekali (Rewatch) */}
-                <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-emerald-500/50 transition shadow-lg shadow-black/20 group">
-                  <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
-                      <Repeat className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Ditonton Lebih dari Sekali</span>
-                    </span>
-                    <span className="text-[10px] text-emerald-400/80 font-medium bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
-                      Total: {funFacts.totalRewatchCount || 0}x Rewatch
-                    </span>
+                      );
+                    })()}
                   </div>
 
-                  {funFacts.rewatchedMovies && funFacts.rewatchedMovies.length > 0 ? (
-                    <div className="space-y-2 flex-1 flex flex-col justify-between">
-                      {funFacts.rewatchedMovies.map((movie, idx) => {
-                        const rankBadges = [
-                          { badge: '🥇 #1', border: 'border-amber-500/40 text-amber-300' },
-                          { badge: '🥈 #2', border: 'border-slate-400/40 text-slate-300' },
-                          { badge: '🥉 #3', border: 'border-amber-700/40 text-amber-500' },
-                          { badge: '🎖️ #4', border: 'border-emerald-500/30 text-emerald-300' },
-                        ];
-                        const rankStyle = rankBadges[idx] || rankBadges[3];
-                        return (
-                          <div key={movie.title} className="flex items-center justify-between bg-[#0a0d14] p-2.5 rounded-lg border border-[#1a2233] hover:border-emerald-500/30 transition">
-                            <div className="flex items-center gap-2.5 min-w-0 pr-2">
-                              {movie.poster_url ? (
-                                <img src={movie.poster_url} alt={movie.title} className="w-7 h-10 object-cover rounded shrink-0 shadow" />
-                              ) : (
-                                <div className="w-7 h-10 bg-[#1b2234] rounded flex items-center justify-center shrink-0">
-                                  <Film className="w-3.5 h-3.5 text-[#52637a]" />
-                                </div>
-                              )}
-                              <div className="min-w-0">
-                                <div className="flex items-center gap-1.5">
-                                  <span className={`text-[9px] font-bold ${rankStyle.border}`}>
-                                    {rankStyle.badge}
-                                  </span>
-                                  <h4 className="text-xs font-bold text-white truncate" title={movie.title}>
-                                    {movie.title}
-                                  </h4>
-                                </div>
-                                <span className="text-[10px] text-[#79889b]">
-                                  {movie.totalDuration ? `Total ${movie.totalDuration} durasi` : 'Film diputar berulang'}
-                                </span>
-                              </div>
-                            </div>
-                            <span className="px-2 py-1 rounded-md text-[11px] font-extrabold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 shrink-0">
-                              {movie.count}x Ditonton
-                            </span>
-                          </div>
-                        );
-                      })}
+                  {/* Showcase 4: Film yang Ditonton Lebih Dari Sekali (Rewatch) */}
+                  <div className="xl:col-span-7 bg-[#121622] border border-[#1e273b] rounded-xl p-4 shadow-lg shadow-black/20">
+                    <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3.5">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
+                        <Repeat className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Ditonton Lebih dari Sekali</span>
+                      </span>
+                      <span className="text-[11px] text-emerald-400/80 font-medium bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                        Total: {funFacts.totalRewatchCount || 0}x Rewatch
+                      </span>
                     </div>
-                  ) : (
-                    <div className="bg-[#0a0d14] p-4 rounded-lg border border-[#1a2233] text-center my-auto">
-                      <Repeat className="w-6 h-6 text-[#354359] mx-auto mb-1.5" />
-                      <p className="text-xs text-[#8e9cae] font-medium">Belum Ada Rewatch</p>
-                      <p className="text-[10px] text-[#52637a] mt-0.5">Semua judul film di rentang ini baru ditonton 1 kali.</p>
-                    </div>
-                  )}
+
+                    {funFacts.rewatchedMovies && funFacts.rewatchedMovies.length > 0 ? (
+                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        {funFacts.rewatchedMovies.map((movie, idx) => {
+                          const rankColors = [
+                            'bg-black/85 text-amber-300 border-amber-500/40',
+                            'bg-black/85 text-slate-300 border-slate-400/40',
+                            'bg-black/85 text-amber-500 border-amber-700/40',
+                            'bg-black/85 text-emerald-300 border-emerald-500/30',
+                          ];
+                          const yearsLabel = movie.years && movie.years.length > 0 ? movie.years.join(', ') : '';
+                          const primaryGenre = movie.genres && movie.genres.length > 0
+                            ? movie.genres[0].charAt(0).toUpperCase() + movie.genres[0].slice(1)
+                            : 'Film';
+
+                          return renderFlipHighlightCard({
+                            key: `rewatch-${movie.slug || movie.title}-${idx}`,
+                            title: movie.title,
+                            subtitle: yearsLabel ? `${yearsLabel}` : 'Film diputar berulang',
+                            frontBadge: `${movie.count}x Ditonton`,
+                            frontIcon: 'repeat',
+                            backMeta: movie.genres?.slice(0, 2).map(g => g.charAt(0).toUpperCase() + g.slice(1)).join(' • ') || primaryGenre,
+                            backBadge: yearsLabel ? `${yearsLabel}` : `${movie.count}x Ditonton`,
+                            traktUrl: `https://app.trakt.tv/movies/${movie.slug}`,
+                            frontImage: movie.poster_url || movie.thumb_url,
+                            backImage: movie.poster_url || movie.thumb_url,
+                            rankBadge: `#${idx + 1}`,
+                            rankColorClass: rankColors[idx] || rankColors[3],
+                            castType: 'movie',
+                            castSlug: movie.slug,
+                          });
+                        })}
+                      </div>
+                    ) : (
+                      <div className="bg-[#0a0d14] p-4 rounded-lg border border-[#1a2233] text-center">
+                        <Repeat className="w-6 h-6 text-[#354359] mx-auto mb-1.5" />
+                        <p className="text-xs text-[#8e9cae] font-medium">Belum Ada Rewatch</p>
+                        <p className="text-[11px] text-[#8e9cae] mt-0.5">Semua judul film di rentang ini baru ditonton 1 kali.</p>
+                      </div>
+                    )}
+                  </div>
                 </div>
+
+                {/* Bento Grid Metrik Analitik (6 Kartu: 2 Baris x 3 Kolom) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
 
                 {/* 4. Rasio Format Tontonan (Film vs Serial) */}
                 <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-cyan-500/50 transition shadow-lg shadow-black/20 group">
@@ -1411,7 +1183,7 @@ export default function Dashboard() {
                       <PieChart className="w-3.5 h-3.5 text-cyan-400" />
                       <span>Rasio Film vs Serial</span>
                     </span>
-                    <span className="text-[10px] text-cyan-400 font-medium">Volume & Jam</span>
+                    <span className="text-[11px] text-cyan-400 font-medium">Volume & Jam</span>
                   </div>
 
                   {funFacts.watchRatio ? (
@@ -1443,23 +1215,23 @@ export default function Dashboard() {
                       {/* 2 Comparison Cards */}
                       <div className="grid grid-cols-2 gap-2">
                         <div className="bg-[#0a0d14] p-2.5 rounded-lg border border-[#ed1c24]/20">
-                          <span className="text-[10px] font-bold text-[#768496] uppercase tracking-wider block">Film</span>
+                          <span className="text-[11px] font-bold text-[#94a3b8] uppercase tracking-wider block">Film</span>
                           <div className="text-base font-extrabold text-white mt-0.5">{funFacts.watchRatio.movieCount.toLocaleString()}</div>
-                          <span className="text-[10px] text-[#ed1c24] font-medium block mt-0.5">
+                          <span className="text-[11px] text-[#ed1c24] font-medium block mt-0.5">
                             {funFacts.watchRatio.movieFormattedHours} ({funFacts.watchRatio.moviePercentDuration}% durasi)
                           </span>
                         </div>
 
                         <div className="bg-[#0a0d14] p-2.5 rounded-lg border border-indigo-500/20">
-                          <span className="text-[10px] font-bold text-[#768496] uppercase tracking-wider block">Episode TV</span>
+                          <span className="text-[11px] font-bold text-[#94a3b8] uppercase tracking-wider block">Episode TV</span>
                           <div className="text-base font-extrabold text-white mt-0.5">{funFacts.watchRatio.episodeCount.toLocaleString()}</div>
-                          <span className="text-[10px] text-indigo-400 font-medium block mt-0.5">
+                          <span className="text-[11px] text-indigo-400 font-medium block mt-0.5">
                             {funFacts.watchRatio.episodeFormattedHours} ({funFacts.watchRatio.episodePercentDuration}% durasi)
                           </span>
                         </div>
                       </div>
 
-                      <div className="text-[11px] text-[#79889b] bg-[#0a0d14] p-2 rounded-lg border border-[#182030] text-center">
+                      <div className="text-[11px] text-[#94a3b8] bg-[#0a0d14] p-2 rounded-lg border border-[#182030] text-center">
                         Rasio rata-rata: <strong className="text-white">1 film</strong> untuk setiap <strong className="text-indigo-400">~{Math.round(funFacts.watchRatio.episodeCount / (funFacts.watchRatio.movieCount || 1))} episode serial</strong>
                       </div>
                     </div>
@@ -1473,41 +1245,57 @@ export default function Dashboard() {
                       <BarChart3 className="w-3.5 h-3.5 text-purple-400" />
                       <span>Ritme Menonton 7 Hari</span>
                     </span>
-                    <span className="text-[10px] text-purple-300 font-medium bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
-                      Puncak: {funFacts.busiestDay.day} ({funFacts.busiestDay.percent || 36}%)
+                    <span className="text-[11px] text-purple-300 font-medium bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
+                      Puncak: {funFacts.busiestDay.day} ({funFacts.busiestDay.percent ?? 0}%)
                     </span>
                   </div>
 
                   {funFacts.dayOfWeekStats && funFacts.dayOfWeekStats.length > 0 ? (
                     <div className="space-y-3 flex-1 flex flex-col justify-between">
-                      {/* Mini Bar Chart */}
+                      {/* Mini Bar Chart (Klik salah satu hari untuk filter) */}
                       <div className="flex items-end justify-between gap-1.5 h-28 pt-4 px-1">
                         {funFacts.dayOfWeekStats.map((d) => {
                           const isPeak = d.fullName === funFacts.busiestDay.day;
+                          const isSelected = selectedDayOfWeek === d.dayIdx;
                           return (
-                            <div key={d.shortName} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end group/bar">
-                              <span className={`text-[9px] font-bold ${isPeak ? 'text-purple-300' : 'text-[#52637a]'} group-hover/bar:text-white transition`}>
+                            <button
+                              key={d.shortName}
+                              type="button"
+                              aria-pressed={isSelected}
+                              title={`Klik untuk tampilkan tontonan hari ${d.fullName} (${d.count})`}
+                              onClick={() => {
+                                const next = isSelected ? null : d.dayIdx;
+                                setSelectedDayOfWeek(next);
+                                if (next !== null) scrollToMediaList();
+                              }}
+                              className={`flex-1 flex flex-col items-center gap-1.5 h-full justify-end group/bar cursor-pointer rounded-lg px-0.5 py-1 transition ${
+                                isSelected ? 'bg-purple-500/15 ring-1 ring-purple-400' : 'hover:bg-[#161d2d]'
+                              }`}
+                            >
+                              <span className={`text-[11px] font-bold ${isSelected || isPeak ? 'text-purple-300' : 'text-[#8e9cae]'} group-hover/bar:text-white transition`}>
                                 {d.count}
                               </span>
                               <div className="w-full bg-[#0a0d14] rounded-t overflow-hidden flex flex-col justify-end h-16 border border-[#182030]">
                                 <div 
                                   className={`w-full rounded-t transition-all duration-700 ${
-                                    isPeak 
-                                      ? 'bg-gradient-to-t from-purple-600 to-indigo-400 shadow-md shadow-purple-500/40' 
-                                      : 'bg-gradient-to-t from-[#1b2234] to-[#2b374e] group-hover/bar:from-purple-900 group-hover/bar:to-purple-500'
+                                    isSelected
+                                      ? 'bg-gradient-to-t from-[#ed1c24] to-purple-500 shadow-md shadow-[#ed1c24]/40'
+                                      : isPeak 
+                                        ? 'bg-gradient-to-t from-purple-600 to-indigo-400 shadow-md shadow-purple-500/40' 
+                                        : 'bg-gradient-to-t from-[#1b2234] to-[#2b374e] group-hover/bar:from-purple-900 group-hover/bar:to-purple-500'
                                   }`}
                                   style={{ height: `${d.relativeHeight}%` }}
                                 />
                               </div>
-                              <span className={`text-[10px] font-semibold ${isPeak ? 'text-purple-400 font-bold' : 'text-[#79889b]'}`}>
+                              <span className={`text-[11px] font-semibold ${isSelected ? 'text-white font-bold' : isPeak ? 'text-purple-400 font-bold' : 'text-[#94a3b8]'}`}>
                                 {d.shortName}
                               </span>
-                            </div>
+                            </button>
                           );
                         })}
                       </div>
 
-                      <div className="text-[11px] text-[#79889b] bg-[#0a0d14] p-2 rounded-lg border border-[#182030] text-center flex items-center justify-center gap-1.5">
+                      <div className="text-[11px] text-[#94a3b8] bg-[#0a0d14] p-2 rounded-lg border border-[#182030] text-center flex items-center justify-center gap-1.5">
                         <Flame className="w-3.5 h-3.5 text-purple-400 shrink-0" />
                         <span>Hari <strong>{funFacts.busiestDay.day}</strong> menyumbang tontonan terbanyak ({funFacts.busiestDay.count.toLocaleString()} aktivitas).</span>
                       </div>
@@ -1522,63 +1310,119 @@ export default function Dashboard() {
                       <Zap className="w-3.5 h-3.5 text-amber-400" />
                       <span>Jam Emas Menonton (WIB)</span>
                     </span>
-                    <span className="text-[10px] text-amber-300 font-medium bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                    <span className="text-[11px] text-amber-300 font-medium bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                       Puncak: {funFacts.peakHour.formatted}
                     </span>
                   </div>
 
                   {funFacts.timeOfDayStats ? (
                     <div className="space-y-2.5 flex-1 flex flex-col justify-between">
-                      {/* 4 Quadrants Grid */}
+                      {/* 4 Quadrants Grid (Klik untuk filter berdasarkan jam tonton WIB) */}
                       <div className="grid grid-cols-2 gap-2">
                         {/* Pagi */}
-                        <div className="bg-[#0a0d14] p-2.5 rounded-lg border border-[#182030] flex flex-col justify-between hover:border-amber-500/30 transition">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold text-[#768496] flex items-center gap-1">
+                        <button
+                          type="button"
+                          aria-pressed={selectedTimeBucket === 'morning'}
+                          onClick={() => {
+                            const next = selectedTimeBucket === 'morning' ? null : 'morning';
+                            setSelectedTimeBucket(next);
+                            if (next !== null) scrollToMediaList();
+                          }}
+                          title="Klik untuk tampilkan tontonan Pagi (05:00 - 11:59 WIB)"
+                          className={`bg-[#0a0d14] p-2.5 rounded-lg border flex flex-col justify-between text-left transition cursor-pointer ${
+                            selectedTimeBucket === 'morning'
+                              ? 'border-amber-400 ring-1 ring-amber-400/60 bg-amber-500/10'
+                              : 'border-[#182030] hover:border-amber-500/40'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between w-full">
+                            <span className="text-[11px] font-bold text-[#94a3b8] flex items-center gap-1">
                               <Sun className="w-3 h-3 text-amber-400" />
                               <span>Pagi (05-12)</span>
                             </span>
-                            <span className="text-[10px] font-extrabold text-amber-400">{funFacts.timeOfDayStats.morning.percent}%</span>
+                            <span className="text-[11px] font-extrabold text-amber-400">{funFacts.timeOfDayStats.morning.percent}%</span>
                           </div>
                           <span className="text-[11px] font-bold text-white mt-1.5">{funFacts.timeOfDayStats.morning.count.toLocaleString()} tontonan</span>
-                        </div>
+                        </button>
 
                         {/* Siang */}
-                        <div className="bg-[#0a0d14] p-2.5 rounded-lg border border-[#182030] flex flex-col justify-between hover:border-amber-500/30 transition">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold text-[#768496] flex items-center gap-1">
+                        <button
+                          type="button"
+                          aria-pressed={selectedTimeBucket === 'afternoon'}
+                          onClick={() => {
+                            const next = selectedTimeBucket === 'afternoon' ? null : 'afternoon';
+                            setSelectedTimeBucket(next);
+                            if (next !== null) scrollToMediaList();
+                          }}
+                          title="Klik untuk tampilkan tontonan Siang (12:00 - 17:59 WIB)"
+                          className={`bg-[#0a0d14] p-2.5 rounded-lg border flex flex-col justify-between text-left transition cursor-pointer ${
+                            selectedTimeBucket === 'afternoon'
+                              ? 'border-orange-400 ring-1 ring-orange-400/60 bg-orange-500/10'
+                              : 'border-[#182030] hover:border-orange-500/40'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between w-full">
+                            <span className="text-[11px] font-bold text-[#94a3b8] flex items-center gap-1">
                               <Sun className="w-3 h-3 text-orange-400" />
                               <span>Siang (12-18)</span>
                             </span>
-                            <span className="text-[10px] font-extrabold text-orange-400">{funFacts.timeOfDayStats.afternoon.percent}%</span>
+                            <span className="text-[11px] font-extrabold text-orange-400">{funFacts.timeOfDayStats.afternoon.percent}%</span>
                           </div>
                           <span className="text-[11px] font-bold text-white mt-1.5">{funFacts.timeOfDayStats.afternoon.count.toLocaleString()} tontonan</span>
-                        </div>
+                        </button>
 
                         {/* Malam / Prime Time (Leader) */}
-                        <div className="bg-[#0a0d14] p-2.5 rounded-lg border border-purple-500/30 flex flex-col justify-between relative overflow-hidden">
+                        <button
+                          type="button"
+                          aria-pressed={selectedTimeBucket === 'evening'}
+                          onClick={() => {
+                            const next = selectedTimeBucket === 'evening' ? null : 'evening';
+                            setSelectedTimeBucket(next);
+                            if (next !== null) scrollToMediaList();
+                          }}
+                          title="Klik untuk tampilkan tontonan Malam (18:00 - 23:59 WIB)"
+                          className={`bg-[#0a0d14] p-2.5 rounded-lg border flex flex-col justify-between text-left relative overflow-hidden transition cursor-pointer ${
+                            selectedTimeBucket === 'evening'
+                              ? 'border-purple-400 ring-1 ring-purple-400/70 bg-purple-500/15'
+                              : 'border-purple-500/30 hover:border-purple-400/60'
+                          }`}
+                        >
                           <div className="absolute right-0 top-0 bottom-0 w-1 bg-purple-500"></div>
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold text-purple-300 flex items-center gap-1">
+                          <div className="flex items-center justify-between w-full">
+                            <span className="text-[11px] font-bold text-purple-300 flex items-center gap-1">
                               <Moon className="w-3 h-3 text-purple-400" />
                               <span>Malam (18-24)</span>
                             </span>
-                            <span className="text-[10px] font-black text-purple-400">{funFacts.timeOfDayStats.evening.percent}% 🔥</span>
+                            <span className="text-[11px] font-black text-purple-400">{funFacts.timeOfDayStats.evening.percent}% 🔥</span>
                           </div>
                           <span className="text-[11px] font-extrabold text-white mt-1.5">{funFacts.timeOfDayStats.evening.count.toLocaleString()} tontonan</span>
-                        </div>
+                        </button>
 
                         {/* Begadang */}
-                        <div className="bg-[#0a0d14] p-2.5 rounded-lg border border-[#182030] flex flex-col justify-between hover:border-indigo-500/30 transition">
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold text-[#768496] flex items-center gap-1">
+                        <button
+                          type="button"
+                          aria-pressed={selectedTimeBucket === 'night'}
+                          onClick={() => {
+                            const next = selectedTimeBucket === 'night' ? null : 'night';
+                            setSelectedTimeBucket(next);
+                            if (next !== null) scrollToMediaList();
+                          }}
+                          title="Klik untuk tampilkan tontonan Begadang (00:00 - 04:59 WIB)"
+                          className={`bg-[#0a0d14] p-2.5 rounded-lg border flex flex-col justify-between text-left transition cursor-pointer ${
+                            selectedTimeBucket === 'night'
+                              ? 'border-indigo-400 ring-1 ring-indigo-400/60 bg-indigo-500/10'
+                              : 'border-[#182030] hover:border-indigo-500/40'
+                          }`}
+                        >
+                          <div className="flex items-center justify-between w-full">
+                            <span className="text-[11px] font-bold text-[#94a3b8] flex items-center gap-1">
                               <Clock className="w-3 h-3 text-indigo-400" />
                               <span>Begadang (00-05)</span>
                             </span>
-                            <span className="text-[10px] font-extrabold text-indigo-400">{funFacts.timeOfDayStats.night.percent}%</span>
+                            <span className="text-[11px] font-extrabold text-indigo-400">{funFacts.timeOfDayStats.night.percent}%</span>
                           </div>
                           <span className="text-[11px] font-bold text-white mt-1.5">{funFacts.timeOfDayStats.night.count.toLocaleString()} tontonan</span>
-                        </div>
+                        </button>
                       </div>
 
                       <div className="bg-[#0a0d14] p-2 rounded-lg border border-[#182030] flex items-center justify-between text-xs">
@@ -1591,6 +1435,7 @@ export default function Dashboard() {
                   ) : null}
                 </div>
 
+                <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* 7. Rekor Maraton Tergila (Single-Day Binge) */}
                 <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-amber-500/50 transition shadow-lg shadow-black/20 group">
                   <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3">
@@ -1598,7 +1443,7 @@ export default function Dashboard() {
                       <Flame className="w-3.5 h-3.5 text-amber-400" />
                       <span>Rekor Maraton 24 Jam</span>
                     </span>
-                    <span className="text-[10px] text-amber-300 font-medium bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                    <span className="text-[11px] text-amber-300 font-medium bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                       Nonstop Binge
                     </span>
                   </div>
@@ -1609,7 +1454,7 @@ export default function Dashboard() {
                         <div className="absolute top-0 right-0 p-2 text-amber-500/10 group-hover/binge:text-amber-500/20 transition">
                           <Flame className="w-14 h-14" />
                         </div>
-                        <span className="text-[9px] font-bold text-amber-400 uppercase tracking-wider block">
+                        <span className="text-[11px] font-bold text-amber-400 uppercase tracking-wider block">
                           Tontonan Terbanyak dalam 1 Hari Realistis
                         </span>
                         <div className="flex items-baseline gap-2 mt-1">
@@ -1622,15 +1467,35 @@ export default function Dashboard() {
                         </div>
                       </div>
 
+                      {funFacts.recordBingeDay.runnerUpBingeDays && funFacts.recordBingeDay.runnerUpBingeDays.length > 0 && (
+                        <div className="space-y-1.5">
+                          {funFacts.recordBingeDay.runnerUpBingeDays.map((day, idx) => (
+                            <div
+                              key={day.date}
+                              className="text-[11px] bg-[#0a0d14] px-3 py-2 rounded-lg border border-[#182030] flex items-center justify-between gap-2"
+                            >
+                              <div className="flex items-center gap-2 min-w-0">
+                                <span className="font-bold text-amber-400/90 shrink-0">#{idx + 2}</span>
+                                <span className="text-[#cbd5e1] font-medium truncate">{day.formattedDate}</span>
+                              </div>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span className="font-bold text-white">{day.count} item</span>
+                                <span className="text-[#94a3b8]">({day.formattedDuration})</span>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
                       {funFacts.recordBingeDay.allTimeMaxDay && (
-                        <div className="text-[10px] text-[#768496] bg-[#0a0d14] p-2 rounded-lg border border-[#182030] flex items-center justify-between">
+                        <div className="text-[11px] text-[#94a3b8] bg-[#0a0d14] p-2 rounded-lg border border-[#182030] flex items-center justify-between">
                           <span>📦 Rekor Impor/Sinkron Akun:</span>
                           <strong className="text-white">{funFacts.recordBingeDay.allTimeMaxDay.count} item ({funFacts.recordBingeDay.allTimeMaxDay.formattedDate})</strong>
                         </div>
                       )}
                     </div>
                   ) : (
-                    <p className="text-xs text-[#52637a] py-8 text-center my-auto">Belum ada rekor maraton</p>
+                    <p className="text-xs text-[#8e9cae] py-8 text-center my-auto">Belum ada rekor maraton</p>
                   )}
                 </div>
 
@@ -1641,7 +1506,7 @@ export default function Dashboard() {
                       <Award className="w-3.5 h-3.5 text-sky-400" />
                       <span>Genre Paling Mendominasi</span>
                     </span>
-                    <span className="text-[10px] text-[#52637a] font-medium">Top Categories</span>
+                    <span className="text-[11px] text-[#8e9cae] font-medium">Top Categories</span>
                   </div>
 
                   {summary && summary.genresBreakdown.length > 0 ? (
@@ -1661,10 +1526,10 @@ export default function Dashboard() {
                           <div key={genreName} className="space-y-1">
                             <div className="flex items-center justify-between text-xs">
                               <span className="font-semibold text-white flex items-center gap-1.5">
-                                <span className="text-[10px] font-bold text-[#5c6e88]">#{idx + 1}</span>
+                                <span className="text-[11px] font-bold text-[#5c6e88]">#{idx + 1}</span>
                                 <span className="capitalize">{genreName}</span>
                               </span>
-                              <span className="text-[10px] font-bold text-sky-300">{count.toLocaleString()} item</span>
+                              <span className="text-[11px] font-bold text-sky-300">{count.toLocaleString()} item</span>
                             </div>
                             <div className="w-full h-1.5 bg-[#0a0d14] rounded-full overflow-hidden border border-[#1b2234]">
                               <div 
@@ -1677,92 +1542,67 @@ export default function Dashboard() {
                       })}
                     </div>
                   ) : (
-                    <p className="text-xs text-[#52637a] py-8 text-center my-auto">Belum ada kategori tontonan</p>
+                    <p className="text-xs text-[#8e9cae] py-8 text-center my-auto">Belum ada kategori tontonan</p>
                   )}
                 </div>
+                </div>
 
-                {/* 9. Milestone & Jejak Akun Trakt */}
-                <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-rose-500/50 transition shadow-lg shadow-black/20 group">
-                  <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3">
+                {/* 9. Milestone & Jejak Akun Trakt (Full-width row with 16:9 3D Flip Cards) */}
+                <div className="md:col-span-2 lg:col-span-3 bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-rose-500/50 transition shadow-lg shadow-black/20">
+                  <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3.5">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
                       <Milestone className="w-3.5 h-3.5 text-rose-400" />
                       <span>Jejak & Milestone Akun</span>
                     </span>
-                    <span className="text-[10px] text-rose-300 font-medium bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">
-                      {funFacts.timelineMilestone?.yearsSpan ? `${funFacts.timelineMilestone.yearsSpan}+ Tahun Jejak` : 'Timeline'}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className="text-[11px] text-[#94a3b8] hidden sm:inline">
+                        Total <strong className="text-white">{summary ? summary.totalItems.toLocaleString() : '0'}</strong> tontonan terarsip
+                      </span>
+                      <span className="text-[11px] text-rose-300 font-medium bg-rose-500/10 px-2 py-0.5 rounded border border-rose-500/20">
+                        {funFacts.timelineMilestone?.yearsSpan ? `${funFacts.timelineMilestone.yearsSpan}+ Tahun Jejak` : 'Timeline'}
+                      </span>
+                    </div>
                   </div>
 
                   {funFacts.timelineMilestone ? (
-                    <div className="space-y-2.5 flex-1 flex flex-col justify-between">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {/* First Item */}
                       {funFacts.timelineMilestone.firstWatched && (
-                        <div className="flex items-center gap-3 bg-[#0a0d14] p-2.5 rounded-lg border border-[#1a2233]">
-                          <div className="w-8 h-8 rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center shrink-0 text-emerald-400 text-xs font-bold">
-                            🏁
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <span className="text-[9px] font-bold text-emerald-400 uppercase tracking-wider block">
-                              Tontonan Terlama Tercatat
+                        <div className="bg-[#0a0d14] p-3.5 rounded-xl border border-[#1a2233] space-y-2.5">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[11px] font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                              <span>🏁</span>
+                              <span>Tontonan Terlama Tercatat</span>
                             </span>
-                            <h4 className="text-xs font-bold text-white truncate" title={funFacts.timelineMilestone.firstWatched.show_title || funFacts.timelineMilestone.firstWatched.title}>
-                              {funFacts.timelineMilestone.firstWatched.show_title || funFacts.timelineMilestone.firstWatched.title}
-                            </h4>
-                            {funFacts.timelineMilestone.firstWatched.type === 'episode' && (
-                              <p className="text-[11px] text-[#8e9cae] truncate mt-0.5" title={`Season ${funFacts.timelineMilestone.firstWatched.season_number ?? 1} • Eps ${funFacts.timelineMilestone.firstWatched.episode_number ?? 1}${funFacts.timelineMilestone.firstWatched.episode_title ? ` - ${funFacts.timelineMilestone.firstWatched.episode_title}` : ''}`}>
-                                <span className="font-semibold text-emerald-400">
-                                  Season {funFacts.timelineMilestone.firstWatched.season_number ?? 1} • Eps {funFacts.timelineMilestone.firstWatched.episode_number ?? 1}
-                                </span>
-                                {funFacts.timelineMilestone.firstWatched.episode_title && (
-                                  <span className="text-[#c4d1e0]"> - {funFacts.timelineMilestone.firstWatched.episode_title}</span>
-                                )}
-                              </p>
-                            )}
-                            <span className="text-[10px] text-[#79889b] block mt-0.5">
-                              {funFacts.timelineMilestone.firstWatched.formattedDate} • {funFacts.timelineMilestone.firstWatched.type === 'movie' ? 'Film' : 'Episode'}
+                            <span className="text-[11px] text-[#94a3b8]">
+                              {funFacts.timelineMilestone.firstWatched.formattedDate}
                             </span>
                           </div>
+                          {renderWatchCard(funFacts.timelineMilestone.firstWatched, true)}
                         </div>
                       )}
 
                       {/* Latest Item */}
                       {funFacts.timelineMilestone.latestWatched && (
-                        <div className="flex items-center gap-3 bg-[#0a0d14] p-2.5 rounded-lg border border-[#1a2233]">
-                          <div className="w-8 h-8 rounded-full bg-[#ed1c24]/10 border border-[#ed1c24]/30 flex items-center justify-center shrink-0 text-[#ed1c24] text-xs font-bold">
-                            📍
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <span className="text-[9px] font-bold text-[#ed1c24] uppercase tracking-wider block">
-                              Tontonan Paling Baru
+                        <div className="bg-[#0a0d14] p-3.5 rounded-xl border border-[#1a2233] space-y-2.5">
+                          <div className="flex items-center justify-between">
+                            <span className="text-[11px] font-bold text-[#ed1c24] uppercase tracking-wider flex items-center gap-1.5">
+                              <span>📍</span>
+                              <span>Tontonan Paling Baru</span>
                             </span>
-                            <h4 className="text-xs font-bold text-white truncate" title={funFacts.timelineMilestone.latestWatched.show_title || funFacts.timelineMilestone.latestWatched.title}>
-                              {funFacts.timelineMilestone.latestWatched.show_title || funFacts.timelineMilestone.latestWatched.title}
-                            </h4>
-                            {funFacts.timelineMilestone.latestWatched.type === 'episode' && (
-                              <p className="text-[11px] text-[#8e9cae] truncate mt-0.5" title={`Season ${funFacts.timelineMilestone.latestWatched.season_number ?? 1} • Eps ${funFacts.timelineMilestone.latestWatched.episode_number ?? 1}${funFacts.timelineMilestone.latestWatched.episode_title ? ` - ${funFacts.timelineMilestone.latestWatched.episode_title}` : ''}`}>
-                                <span className="font-semibold text-[#ed1c24]">
-                                  Season {funFacts.timelineMilestone.latestWatched.season_number ?? 1} • Eps {funFacts.timelineMilestone.latestWatched.episode_number ?? 1}
-                                </span>
-                                {funFacts.timelineMilestone.latestWatched.episode_title && (
-                                  <span className="text-[#c4d1e0]"> - {funFacts.timelineMilestone.latestWatched.episode_title}</span>
-                                )}
-                              </p>
-                            )}
-                            <span className="text-[10px] text-[#79889b] block mt-0.5">
-                              {funFacts.timelineMilestone.latestWatched.formattedDate} • {funFacts.timelineMilestone.latestWatched.type === 'movie' ? 'Film' : 'Episode'}
+                            <span className="text-[11px] text-[#94a3b8]">
+                              {funFacts.timelineMilestone.latestWatched.formattedDate}
                             </span>
                           </div>
+                          {renderWatchCard(funFacts.timelineMilestone.latestWatched, true)}
                         </div>
                       )}
-
-                      <div className="text-[10px] text-[#768496] bg-[#0a0d14] p-2 rounded-lg border border-[#182030] text-center">
-                        Total <strong className="text-white">{summary ? summary.totalItems.toLocaleString() : '4,444'} tontonan</strong> terarsip rapi di TraktLens.
-                      </div>
                     </div>
                   ) : (
-                    <p className="text-xs text-[#52637a] py-8 text-center my-auto">Belum ada jejak tontonan</p>
+                    <p className="text-xs text-[#8e9cae] py-8 text-center my-auto">Belum ada jejak tontonan</p>
                   )}
                 </div>
+              </div>
               </div>
             )}
           </section>
@@ -1819,8 +1659,8 @@ export default function Dashboard() {
 
               {/* Group 2: Dynamic Years */}
               <div className="flex items-center gap-1 shrink-0">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-[#52637a] pl-1 pr-1.5 flex items-center gap-1">
-                  <Calendar className="w-3 h-3 text-[#52637a]" />
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#8e9cae] pl-1 pr-1.5 flex items-center gap-1">
+                  <Calendar className="w-3 h-3 text-[#8e9cae]" />
                   <span className="hidden sm:inline">Tahun:</span>
                 </span>
                 {displayYears.map((year) => (
@@ -1843,64 +1683,72 @@ export default function Dashboard() {
           {/* Search Bar + View Mode Toggle + Drawer Trigger */}
           <div className="pt-3 border-t border-[#1b2234] flex flex-wrap sm:flex-nowrap items-center gap-3">
             <div className="relative flex-1 min-w-[200px]">
-              <Search className="w-4 h-4 absolute left-3.5 top-3 text-[#58687d]" />
+              <Search className="w-4 h-4 absolute left-3.5 top-3 text-[#8e9cae]" />
               <input
                 type="text"
                 placeholder="Cari judul film, serial, atau episode..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-10 pr-9 py-2 bg-[#090c13] border border-[#1f283d] rounded-xl text-xs text-white placeholder-[#58687d] focus:border-[#ed1c24] outline-none transition"
+                className="w-full pl-10 pr-9 py-2 bg-[#090c13] border border-[#1f283d] rounded-xl text-xs text-white placeholder-[#8e9cae] focus:border-[#ed1c24] outline-none transition"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-2.5 text-[#58687d] hover:text-white cursor-pointer"
+                  aria-label="Hapus kata kunci pencarian"
+                  className="absolute right-1.5 top-1 min-w-[32px] min-h-[32px] flex items-center justify-center text-[#94a3b8] hover:text-white cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
               )}
             </div>
 
-            {/* View Mode Toggle: Per Hari vs Semua Log vs Rekap Judul */}
+            {/* View Mode Toggle: Harian vs Log vs Rekap */}
             <div className="flex items-center bg-[#090c13] border border-[#1f283d] rounded-xl p-1 shrink-0">
               <button
                 type="button"
+                aria-pressed={viewMode === 'daily'}
                 onClick={() => handleSetViewMode('daily')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   viewMode === 'daily'
                     ? 'bg-[#ed1c24] text-white shadow-md shadow-[#ed1c24]/30'
-                    : 'text-[#8291a4] hover:text-white hover:bg-[#151c2a]'
+                    : 'text-[#94a3b8] hover:text-white hover:bg-[#151c2a]'
                 }`}
                 title="Tampilkan riwayat log dipisah per hari"
               >
                 <Calendar className="w-3.5 h-3.5" />
+                <span className="sm:hidden">Harian</span>
                 <span className="hidden sm:inline">Per Hari</span>
               </button>
               <button
                 type="button"
+                aria-pressed={viewMode === 'flat'}
                 onClick={() => handleSetViewMode('flat')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   viewMode === 'flat'
                     ? 'bg-[#ed1c24] text-white shadow-md shadow-[#ed1c24]/30'
-                    : 'text-[#8291a4] hover:text-white hover:bg-[#151c2a]'
+                    : 'text-[#94a3b8] hover:text-white hover:bg-[#151c2a]'
                 }`}
                 title="Tampilkan semua log tanpa dipisah per hari"
               >
                 <LayoutGrid className="w-3.5 h-3.5" />
+                <span className="sm:hidden">Log</span>
                 <span className="hidden sm:inline">Semua Log</span>
               </button>
               <button
                 type="button"
+                aria-pressed={viewMode === 'recap'}
                 onClick={() => handleSetViewMode('recap')}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
                   viewMode === 'recap'
                     ? 'bg-[#ed1c24] text-white shadow-md shadow-[#ed1c24]/30 font-bold'
-                    : 'text-[#8291a4] hover:text-white hover:bg-[#151c2a]'
+                    : 'text-[#94a3b8] hover:text-white hover:bg-[#151c2a]'
                 }`}
                 title="Highlight & Rekap Judul: Serial terkelompok jadi 1 kartu per judul + Film normal"
               >
                 <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                <span className="font-bold">Rekap Judul</span>
+                <span className="sm:hidden font-bold">Rekap</span>
+                <span className="hidden sm:inline font-bold">Rekap Judul</span>
               </button>
             </div>
 
@@ -1916,7 +1764,7 @@ export default function Dashboard() {
               <SlidersHorizontal className="w-3.5 h-3.5" />
               <span>Filter</span>
               {activeFilterCount > 0 && (
-                <span className="w-4 h-4 rounded-full bg-white text-[#ed1c24] text-[10px] font-black flex items-center justify-center">
+                <span className="w-4 h-4 rounded-full bg-white text-[#ed1c24] text-[11px] font-black flex items-center justify-center">
                   {activeFilterCount}
                 </span>
               )}
@@ -1925,7 +1773,42 @@ export default function Dashboard() {
         </section>
 
         {/* Media Grid & Recap Section */}
-        <section className="space-y-6">
+        <section ref={mediaSectionRef} className="space-y-6 scroll-mt-20">
+          {/* Active Day / Time Bucket Filter Banner */}
+          {(selectedDayOfWeek !== null || selectedTimeBucket !== null) && (
+            <div className="bg-purple-500/10 border border-purple-500/35 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2 flex-wrap text-xs">
+                <span className="font-bold text-purple-300">Filter Ritme & Jam Aktif:</span>
+                {selectedDayOfWeek !== null && (
+                  <span className="px-2.5 py-1 rounded-lg bg-purple-600/25 border border-purple-400/40 text-white font-semibold">
+                    Hari {['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][selectedDayOfWeek]}
+                  </span>
+                )}
+                {selectedTimeBucket !== null && (
+                  <span className="px-2.5 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-200 font-semibold">
+                    {selectedTimeBucket === 'morning' && 'Pagi (05.00 - 11.59 WIB)'}
+                    {selectedTimeBucket === 'afternoon' && 'Siang (12.00 - 17.59 WIB)'}
+                    {selectedTimeBucket === 'evening' && 'Malam (18.00 - 23.59 WIB)'}
+                    {selectedTimeBucket === 'night' && 'Begadang (00.00 - 04.59 WIB)'}
+                  </span>
+                )}
+                <span className="text-[#cbd5e1] font-medium">
+                  • Ditemukan <strong className="text-white">{filteredItems.length}</strong> tontonan
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedDayOfWeek(null);
+                  setSelectedTimeBucket(null);
+                }}
+                className="text-xs font-bold text-purple-200 hover:text-white bg-purple-600/30 hover:bg-purple-600/50 px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5"
+              >
+                <X className="w-3.5 h-3.5" />
+                <span>Hapus Filter Ritme</span>
+              </button>
+            </div>
+          )}
           {/* Quick Banner to switch to Recap when viewing Daily or Flat */}
           {viewMode !== 'recap' && filteredItems.length > 0 && recapData.items.length > 0 && (
             <div className="bg-[#101522] border border-[#1e273b] hover:border-[#ed1c24]/40 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 transition shadow-md shadow-black/20">
@@ -1938,7 +1821,7 @@ export default function Dashboard() {
                     <h3 className="text-xs font-bold text-white">
                       Highlight Rekap: {recapData.items.length} Judul Tontonan
                     </h3>
-                    <span className="text-[10px] text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/20 font-semibold">
+                    <span className="text-[11px] text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded border border-amber-400/20 font-semibold">
                       {recapData.totalShows} Series ({recapData.totalEpisodes} Eps) • {recapData.totalMovies} Film
                     </span>
                   </div>
@@ -1959,13 +1842,38 @@ export default function Dashboard() {
             </div>
           )}
 
-          {filteredItems.length === 0 ? (
+          {fetchError ? (
+            <div className="bg-[#1c1115] border border-red-500/40 rounded-xl p-8 text-center shadow-lg">
+              <AlertTriangle className="w-10 h-10 text-red-400 mx-auto mb-3" />
+              <h3 className="text-base font-bold text-white">Gagal Memuat Data</h3>
+              <p className="text-xs text-red-200/80 max-w-md mx-auto mt-1">{fetchError}</p>
+              <button
+                type="button"
+                onClick={fetchHistory}
+                className="mt-4 px-4 py-2 rounded-lg bg-[#ed1c24] hover:bg-[#ff2b33] text-xs font-bold text-white transition cursor-pointer"
+              >
+                Coba Lagi
+              </button>
+            </div>
+          ) : loading && items.length === 0 ? (
+            <SkeletonCardsGrid count={8} />
+          ) : filteredItems.length === 0 ? (
             <div className="bg-[#121622] border border-[#1d2537] rounded-xl p-12 text-center shadow-lg shadow-black/20">
-              <PlayCircle className="w-12 h-12 text-[#3b475e] mx-auto mb-3" />
+              <PlayCircle className="w-12 h-12 text-[#8593a6] mx-auto mb-3" />
               <h3 className="text-base font-bold text-white">Tidak Ada Data Tontonan</h3>
-              <p className="text-xs text-[#79889b] max-w-md mx-auto mt-1">
-                Tidak ada riwayat tontonan yang sesuai dengan filter. Coba ubah rentang tanggal atau klik tombol <b>Semua</b>.
+              <p className="text-xs text-[#94a3b8] max-w-md mx-auto mt-1">
+                Tidak ada riwayat tontonan yang sesuai dengan filter. Coba ubah rentang tanggal atau setel ulang filter.
               </p>
+              {(activeFilterCount > 0 || searchQuery.trim() !== '') && (
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#ed1c24] hover:bg-[#ff2b33] text-xs font-bold text-white transition cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset Semua Filter</span>
+                </button>
+              )}
             </div>
           ) : viewMode === 'recap' ? (
             /* Tampilan Highlight & Rekap Judul */
@@ -1982,7 +1890,7 @@ export default function Dashboard() {
                       {activePeriodLabel}
                     </span>
                   </div>
-                  <p className="text-xs text-[#79889b] mt-1">
+                  <p className="text-xs text-[#94a3b8] mt-1">
                     Ringkasan tontonan terkelompok: <strong className="text-white">{recapData.totalShows} Series</strong> ({recapData.totalEpisodes} episode) dan <strong className="text-white">{recapData.totalMovies} Film</strong>.
                   </p>
                 </div>
@@ -2042,35 +1950,71 @@ export default function Dashboard() {
                 <div className="bg-[#121622] border border-[#1d2537] rounded-xl p-12 text-center shadow-lg shadow-black/20">
                   <PlayCircle className="w-12 h-12 text-[#3b475e] mx-auto mb-3" />
                   <h3 className="text-base font-bold text-white">Tidak Ada Judul Ditemukan</h3>
-                  <p className="text-xs text-[#79889b] max-w-md mx-auto mt-1">
+                  <p className="text-xs text-[#94a3b8] max-w-md mx-auto mt-1">
                     Tidak ada judul dalam kategori ini pada rentang waktu yang dipilih.
                   </p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                  {filteredAndSortedRecap.map(item => renderRecapCard(item))}
-                </div>
+                <>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+                    {filteredAndSortedRecap.slice(0, visibleLimit).map(item => renderRecapCard(item))}
+                  </div>
+                  {filteredAndSortedRecap.length > visibleLimit && (
+                    <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                      <button
+                        onClick={() => setVisibleLimit(prev => prev + 60)}
+                        className="px-5 py-2.5 rounded-xl bg-[#141a27] hover:bg-[#1e273b] border border-[#2a364f] text-xs font-bold text-white transition cursor-pointer shadow-lg"
+                      >
+                        Muat Lebih Banyak (+{Math.min(60, filteredAndSortedRecap.length - visibleLimit)} dari {filteredAndSortedRecap.length - visibleLimit} tersisa)
+                      </button>
+                      <button
+                        onClick={() => setVisibleLimit(filteredAndSortedRecap.length)}
+                        className="px-4 py-2.5 rounded-xl bg-transparent hover:bg-[#141a27] border border-[#1e273b] text-xs font-semibold text-[#8e9cae] hover:text-white transition cursor-pointer"
+                      >
+                        Tampilkan Semua ({filteredAndSortedRecap.length})
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           ) : viewMode === 'daily' ? (
             /* Mode Per Hari */
-            Object.entries(groupedByDate).map(([dateLabel, groupItems]) => (
-              <div key={dateLabel} className="space-y-4">
-                <div className="flex items-center justify-between border-b border-[#1b2234] pb-2">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-[#ed1c24]" />
-                    <h2 className="text-sm font-bold text-white capitalize tracking-wide">{dateLabel}</h2>
+            <>
+              {Object.entries(groupedByDate).map(([dateLabel, groupItems]) => (
+                <div key={dateLabel} className="space-y-4">
+                  <div className="flex items-center justify-between border-b border-[#1b2234] pb-2">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-[#ed1c24]" />
+                      <h2 className="text-sm font-bold text-white capitalize tracking-wide">{dateLabel}</h2>
+                    </div>
+                    <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#171d2b] border border-[#222c42] text-[#8796a8]">
+                      {groupItems.length} Item
+                    </span>
                   </div>
-                  <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#171d2b] border border-[#222c42] text-[#8796a8]">
-                    {groupItems.length} Item
-                  </span>
-                </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                  {groupItems.map((item) => renderWatchCard(item, false))}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {groupItems.map((item) => renderWatchCard(item, false))}
+                  </div>
                 </div>
-              </div>
-            ))
+              ))}
+              {filteredItems.length > visibleLimit && (
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                  <button
+                    onClick={() => setVisibleLimit(prev => prev + 60)}
+                    className="px-5 py-2.5 rounded-xl bg-[#141a27] hover:bg-[#1e273b] border border-[#2a364f] text-xs font-bold text-white transition cursor-pointer shadow-lg"
+                  >
+                    Muat Lebih Banyak (+{Math.min(60, filteredItems.length - visibleLimit)} dari {filteredItems.length - visibleLimit} tersisa)
+                  </button>
+                  <button
+                    onClick={() => setVisibleLimit(filteredItems.length)}
+                    className="px-4 py-2.5 rounded-xl bg-transparent hover:bg-[#141a27] border border-[#1e273b] text-xs font-semibold text-[#8e9cae] hover:text-white transition cursor-pointer"
+                  >
+                    Tampilkan Semua ({filteredItems.length})
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
             /* Mode Semua Log (Tanpa Hari) */
             <div className="space-y-4">
@@ -2080,315 +2024,68 @@ export default function Dashboard() {
                   <h2 className="text-sm font-bold text-white tracking-wide">Semua Log (Tanpa Dipisah Hari)</h2>
                 </div>
                 <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-[#171d2b] border border-[#222c42] text-[#8796a8]">
-                  {filteredItems.length} Item
+                  {visibleItems.length} / {filteredItems.length} Item
                 </span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {filteredItems.map((item) => renderWatchCard(item, true))}
+                {visibleItems.map((item) => renderWatchCard(item, true))}
               </div>
+
+              {filteredItems.length > visibleLimit && (
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                  <button
+                    onClick={() => setVisibleLimit(prev => prev + 60)}
+                    className="px-5 py-2.5 rounded-xl bg-[#141a27] hover:bg-[#1e273b] border border-[#2a364f] text-xs font-bold text-white transition cursor-pointer shadow-lg"
+                  >
+                    Muat Lebih Banyak (+{Math.min(60, filteredItems.length - visibleLimit)} dari {filteredItems.length - visibleLimit} tersisa)
+                  </button>
+                  <button
+                    onClick={() => setVisibleLimit(filteredItems.length)}
+                    className="px-4 py-2.5 rounded-xl bg-transparent hover:bg-[#141a27] border border-[#1e273b] text-xs font-semibold text-[#8e9cae] hover:text-white transition cursor-pointer"
+                  >
+                    Tampilkan Semua ({filteredItems.length})
+                  </button>
+                </div>
+              )}
             </div>
           )}
         </section>
       </main>
 
-      {/* Trakt-Style Slide-over Filter Drawer */}
-      {isDrawerOpen && (
-        <div className="fixed inset-0 z-50 flex justify-end">
-          {/* Backdrop Blur Overlay */}
-          <div 
-            onClick={() => setIsDrawerOpen(false)}
-            className="fixed inset-0 bg-black/70 backdrop-blur-sm transition-opacity"
-          />
+      {/* Slide-over Filter Drawer */}
+      <FilterDrawer
+        isOpen={isDrawerOpen}
+        onClose={() => setIsDrawerOpen(false)}
+        onReset={handleResetFilters}
+        typeFilter={typeFilter}
+        setTypeFilter={setTypeFilter}
+        durationFilter={durationFilter}
+        setDurationFilter={setDurationFilter}
+        selectedGenre={selectedGenre}
+        setSelectedGenre={setSelectedGenre}
+        availableGenres={availableGenres}
+        sortOrder={sortOrder}
+        setSortOrder={setSortOrder}
+        startDate={startDate}
+        setStartDate={setStartDate}
+        endDate={endDate}
+        setEndDate={setEndDate}
+        setPreset={setPreset}
+      />
 
-          {/* Drawer Panel */}
-          <div className="relative w-full sm:w-[420px] bg-[#0c101a] border-l border-[#1d2537] h-full flex flex-col z-10 shadow-2xl overflow-hidden animate-in slide-in-from-right duration-200">
-            {/* Drawer Header */}
-            <div className="flex items-center justify-between p-5 border-b border-[#1b2234]">
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4 text-[#ed1c24]" />
-                <h2 className="text-base font-bold text-white tracking-wide">Filter TraktLens</h2>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={handleResetFilters}
-                  title="Setel ulang semua filter"
-                  className="p-1.5 rounded-lg text-[#768496] hover:text-[#ed1c24] hover:bg-[#161c2b] transition cursor-pointer"
-                >
-                  <RotateCcw className="w-4 h-4" />
-                </button>
-                <button
-                  onClick={() => setIsDrawerOpen(false)}
-                  title="Tutup Filter"
-                  className="p-1.5 rounded-lg text-[#768496] hover:text-white hover:bg-[#161c2b] transition cursor-pointer"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-
-            {/* Drawer Scrollable Content */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-6">
-              {/* 0. Format Tampilan Riwayat */}
-              <div className="space-y-2.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#79889b] block">
-                  Format Tampilan Riwayat
-                </label>
-                <div className="grid grid-cols-3 gap-2 bg-[#080b11] p-1 rounded-xl border border-[#1b2234]">
-                  <button
-                    type="button"
-                    onClick={() => handleSetViewMode('daily')}
-                    className={`py-2 rounded-lg text-xs font-bold transition cursor-pointer text-center flex items-center justify-center gap-1.5 ${
-                      viewMode === 'daily'
-                        ? 'bg-[#ed1c24] text-white shadow-sm shadow-[#ed1c24]/40' 
-                        : 'text-[#7e8d9f] hover:text-white'
-                    }`}
-                  >
-                    <Calendar className="w-3.5 h-3.5" />
-                    <span>Per Hari</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSetViewMode('flat')}
-                    className={`py-2 rounded-lg text-xs font-bold transition cursor-pointer text-center flex items-center justify-center gap-1.5 ${
-                      viewMode === 'flat' 
-                        ? 'bg-[#ed1c24] text-white shadow-sm shadow-[#ed1c24]/40' 
-                        : 'text-[#7e8d9f] hover:text-white'
-                    }`}
-                  >
-                    <LayoutGrid className="w-3.5 h-3.5" />
-                    <span>Semua Log</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleSetViewMode('recap')}
-                    className={`py-2 rounded-lg text-xs font-bold transition cursor-pointer text-center flex items-center justify-center gap-1.5 ${
-                      viewMode === 'recap' 
-                        ? 'bg-[#ed1c24] text-white shadow-sm shadow-[#ed1c24]/40' 
-                        : 'text-[#7e8d9f] hover:text-white'
-                    }`}
-                  >
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Rekap Judul</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* 1. Tipe Media (Segmented) */}
-              <div className="space-y-2.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#79889b] block">
-                  Tipe Media
-                </label>
-                <div className="grid grid-cols-3 gap-2 bg-[#080b11] p-1 rounded-xl border border-[#1b2234]">
-                  <button
-                    onClick={() => setTypeFilter('all')}
-                    className={`py-2 rounded-lg text-xs font-bold transition cursor-pointer text-center ${
-                      typeFilter === 'all' 
-                        ? 'bg-[#ed1c24] text-white shadow-sm shadow-[#ed1c24]/40' 
-                        : 'text-[#7e8d9f] hover:text-white'
-                    }`}
-                  >
-                    Semua
-                  </button>
-                  <button
-                    onClick={() => setTypeFilter('movie')}
-                    className={`py-2 rounded-lg text-xs font-bold transition cursor-pointer text-center ${
-                      typeFilter === 'movie' 
-                        ? 'bg-[#ed1c24] text-white shadow-sm shadow-[#ed1c24]/40' 
-                        : 'text-[#7e8d9f] hover:text-white'
-                    }`}
-                  >
-                    Film
-                  </button>
-                  <button
-                    onClick={() => setTypeFilter('episode')}
-                    className={`py-2 rounded-lg text-xs font-bold transition cursor-pointer text-center ${
-                      typeFilter === 'episode' 
-                        ? 'bg-[#ed1c24] text-white shadow-sm shadow-[#ed1c24]/40' 
-                        : 'text-[#7e8d9f] hover:text-white'
-                    }`}
-                  >
-                    Serial
-                  </button>
-                </div>
-              </div>
-
-              {/* 2. Genre Filter */}
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between">
-                  <label className="text-[11px] font-bold uppercase tracking-wider text-[#79889b]">
-                    Genre Media
-                  </label>
-                  {selectedGenre !== 'all' && (
-                    <button 
-                      onClick={() => setSelectedGenre('all')}
-                      className="text-[10px] text-[#ed1c24] hover:underline cursor-pointer"
-                    >
-                      Reset Genre
-                    </button>
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto p-1.5 bg-[#080b11] rounded-xl border border-[#1b2234]">
-                  <button
-                    onClick={() => setSelectedGenre('all')}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${
-                      selectedGenre === 'all'
-                        ? 'bg-[#ed1c24] text-white shadow-sm shadow-[#ed1c24]/30'
-                        : 'bg-[#121724] text-[#8e9cae] hover:text-white hover:bg-[#1a2233]'
-                    }`}
-                  >
-                    Semua Genre
-                  </button>
-                  {availableGenres.map((g) => (
-                    <button
-                      key={g}
-                      onClick={() => setSelectedGenre(g)}
-                      className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer capitalize ${
-                        selectedGenre === g
-                          ? 'bg-[#ed1c24] text-white shadow-sm shadow-[#ed1c24]/30 font-bold'
-                          : 'bg-[#121724] text-[#8e9cae] hover:text-white hover:bg-[#1a2233]'
-                      }`}
-                    >
-                      {g}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* 3. Durasi Tontonan */}
-              <div className="space-y-2.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#79889b] block">
-                  Durasi Menit
-                </label>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    onClick={() => setDurationFilter('all')}
-                    className={`py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer text-left ${
-                      durationFilter === 'all'
-                        ? 'bg-[#ed1c24] border-[#ed1c24] text-white font-bold'
-                        : 'bg-[#080b11] border-[#1b2234] text-[#8e9cae] hover:text-white'
-                    }`}
-                  >
-                    Semua Durasi
-                  </button>
-                  <button
-                    onClick={() => setDurationFilter('short')}
-                    className={`py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer text-left ${
-                      durationFilter === 'short'
-                        ? 'bg-[#ed1c24] border-[#ed1c24] text-white font-bold'
-                        : 'bg-[#080b11] border-[#1b2234] text-[#8e9cae] hover:text-white'
-                    }`}
-                  >
-                    &lt; 30 Menit (Sitcom)
-                  </button>
-                  <button
-                    onClick={() => setDurationFilter('medium')}
-                    className={`py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer text-left ${
-                      durationFilter === 'medium'
-                        ? 'bg-[#ed1c24] border-[#ed1c24] text-white font-bold'
-                        : 'bg-[#080b11] border-[#1b2234] text-[#8e9cae] hover:text-white'
-                    }`}
-                  >
-                    30 - 90 Menit (Drama)
-                  </button>
-                  <button
-                    onClick={() => setDurationFilter('long')}
-                    className={`py-2 px-3 rounded-lg text-xs font-semibold border transition cursor-pointer text-left ${
-                      durationFilter === 'long'
-                        ? 'bg-[#ed1c24] border-[#ed1c24] text-white font-bold'
-                        : 'bg-[#080b11] border-[#1b2234] text-[#8e9cae] hover:text-white'
-                    }`}
-                  >
-                    &gt; 90 Menit (Film)
-                  </button>
-                </div>
-              </div>
-
-              {/* 4. Urutan Tontonan */}
-              <div className="space-y-2.5">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#79889b] block">
-                  Urutan Data
-                </label>
-                <div className="space-y-1.5 bg-[#080b11] p-1.5 rounded-xl border border-[#1b2234]">
-                  {[
-                    { id: 'latest', label: 'Terbaru Ditonton (Default)' },
-                    { id: 'oldest', label: 'Terlama Ditonton' },
-                    { id: 'runtime_desc', label: 'Durasi Terpanjang (Desc)' },
-                    { id: 'runtime_asc', label: 'Durasi Terpendek (Asc)' },
-                  ].map((s) => (
-                    <button
-                      key={s.id}
-                      onClick={() => setSortOrder(s.id as any)}
-                      className={`w-full py-2 px-3 rounded-lg text-xs font-semibold flex items-center justify-between transition cursor-pointer ${
-                        sortOrder === s.id
-                          ? 'bg-[#ed1c24] text-white font-bold'
-                          : 'text-[#8e9cae] hover:text-white hover:bg-[#121724]'
-                      }`}
-                    >
-                      <span>{s.label}</span>
-                      {sortOrder === s.id && <Check className="w-3.5 h-3.5 text-white" />}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* 5. Custom Date Range */}
-              <div className="space-y-2.5 pt-2 border-t border-[#1b2234]">
-                <label className="text-[11px] font-bold uppercase tracking-wider text-[#79889b] block">
-                  Rentang Tanggal Khusus
-                </label>
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="block text-[10px] text-[#768496] mb-1">Dari Tanggal</label>
-                    <input
-                      type="date"
-                      value={startDate}
-                      onChange={(e) => {
-                        setStartDate(e.target.value);
-                        setPreset('custom');
-                      }}
-                      className="w-full px-3 py-2 bg-[#080b11] border border-[#1b2234] rounded-lg text-xs text-white focus:border-[#ed1c24] outline-none"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-[10px] text-[#768496] mb-1">Sampai Tanggal</label>
-                    <input
-                      type="date"
-                      value={endDate}
-                      onChange={(e) => {
-                        setEndDate(e.target.value);
-                        setPreset('custom');
-                      }}
-                      className="w-full px-3 py-2 bg-[#080b11] border border-[#1b2234] rounded-lg text-xs text-white focus:border-[#ed1c24] outline-none"
-                    />
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Drawer Footer */}
-            <div className="p-4 border-t border-[#1b2234] bg-[#090c13] flex items-center gap-3">
-              <button
-                onClick={handleResetFilters}
-                className="flex-1 py-2.5 rounded-xl border border-[#232d42] text-xs font-bold text-[#8e9cae] hover:text-white hover:bg-[#151c2a] transition cursor-pointer"
-              >
-                Reset Filter
-              </button>
-              <button
-                onClick={() => setIsDrawerOpen(false)}
-                className="flex-1 py-2.5 rounded-xl bg-[#ed1c24] hover:bg-[#ff2a33] text-xs font-bold text-white shadow-lg shadow-[#ed1c24]/30 transition cursor-pointer"
-              >
-                Tutup & Terapkan
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Modal Konfirmasi Hapus & Toast Feedback */}
+      <ConfirmDeleteModal
+        isOpen={Boolean(deleteTarget)}
+        title={deleteTarget?.title || ''}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setDeleteTarget(null)}
+      />
+      <ToastBanner toast={toast} onClose={() => setToast(null)} />
 
       {/* Footer */}
-      <footer className="mt-20 border-t border-[#171d2b] py-8 text-center text-xs text-[#5e6d80] space-y-1">
-        <p className="font-medium text-[#768496]">
+      <footer className="mt-20 border-t border-[#171d2b] py-8 text-center text-xs text-[#8e9cae] space-y-1">
+        <p className="font-medium text-[#94a3b8]">
           <span className="text-white font-semibold">Trakt</span>
           <span className="text-[#ed1c24] font-semibold">Lens</span> • Didesain dengan estetika Trakt.tv
         </p>

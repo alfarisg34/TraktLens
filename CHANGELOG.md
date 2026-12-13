@@ -46,6 +46,33 @@ Setiap catatan rilis dikelompokkan ke dalam label-label terstandarisasi:
 
 ## 🚀 Riwayat Rilis Resmi
 
+### [v0.4.0] — 2026-12-13
+> **3D Flip Cards (Hover, Tap, Keyboard), Rating IMDb Resmi & Auto-Fetch, Top 3 Pemeran Utama, Filter Interaktif Ritme/Jam, dan Audit UI/UX P0–P2**
+
+#### `FEAT` (Fitur Baru)
+* **Kartu Media 3D Flip Interaktif (`WatchCard`, `FlipHighlightCard`, `RecapCard`)**:
+  * Animasi 3D flip (`rotateY(180deg)`) pada hover desktop, `focus-within` keyboard, serta **tap-to-flip** di perangkat mobile/sentuh.
+  * **Top 3 Pemeran Utama (`GET /api/cast`)**: Mengambil 3 pemeran utama beserta nama karakter langsung dari Trakt API secara *lazy* saat kartu di-hover/tap, ditampilkan dengan susunan vertikal di sisi belakang kartu.
+  * **Menu Konteks Fungsional (`⋮`)**: Ikon titik tiga transparan yang berubah menjadi pill putih saat di-hover, membuka menu (*Lihat Detail & Pemeran*, *Buka di Trakt.tv / IMDb*, dan *Hapus dari Riwayat*).
+* **Seksi Top 3 Film Rating IMDb Tertinggi & Terendah + Auto-Fetch**:
+  * Menambahkan kolom `imdb_rating` & `imdb_votes` pada skema Neon PostgreSQL & Local JSON.
+  * **Auto-Fetch saat Sync (`POST /api/sync`)**: Film baru otomatis mengambil rating IMDb asli dari Cinemeta berdasarkan `imdb_id`.
+  * **Tombol & Endpoint `Update IMDb` (`POST /api/imdb-refresh`)**: Memperbarui rating IMDb seluruh film langsung dari dataset resmi IMDb (`title.ratings.tsv.gz`).
+* **Rekor Rewatch Film Lintas Tahun**:
+  * Kartu *Ditonton Lebih dari Sekali* kini mendeteksi film yang ditonton ulang pada tahun aktif maupun tahun-tahun sebelumnya beserta daftar tahunnya.
+* **Filter Interaktif Ritme 7 Hari & Jam Emas (WIB)**:
+  * Mengklik batang hari (*Sen–Min*) atau kuadran jam (*Pagi*, *Siang*, *Malam*, *Begadang*) langsung memfilter daftar tontonan sesuai hari/jam WIB tersebut.
+
+#### `UI` & `PERF` (Antarmuka, Aksesibilitas, & Performa)
+* **Kartu Portrait `2:3` pada Showcase & Rekap Judul**: Mengganti kartu showcase Top 3 & Rekap Judul ke rasio portrait agar poster film/serial tampil utuh tanpa terpotong.
+* **Audit UI/UX Menyeluruh (P0–P2)**:
+  * *Skeleton loading* untuk metrik & grid, *error state* dengan tombol *Coba Lagi*, modal konfirmasi & toast dark-mode (menggantikan `alert()`/`confirm()`).
+  * Kontras teks memenuhi standar WCAG AA (`#8e9cae`/`#94a3b8`), ukuran font minimum `11px`, tap target `≥ 36px`, `role="dialog"` + `Escape` + animasi *slide-in/out* pada `FilterDrawer`, serta dukungan `prefers-reduced-motion`.
+  * Optimasi rendering daftar dengan pagination `visibleLimit = 60` dan singleton `Intl.DateTimeFormat` WIB.
+  * Modularisasi `page.tsx` ke `web/src/components/` serta perbaikan label & `:focus-visible` di popup ekstensi Chrome.
+
+---
+
 ### [v0.3.0] — 2026-11-17
 > **Highlight & Rekap Judul (1 Card per Series + Film Normal), Format Tampilan Multi-Mode (Per Hari, Semua Log, Rekap Judul), dan Metadata Episode pada Jejak & Milestone Akun**
 

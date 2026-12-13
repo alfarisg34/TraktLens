@@ -18,6 +18,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const progressContainer = document.getElementById('progress-container');
   const progressBar = document.getElementById('progress-bar');
   const statusText = document.getElementById('status-text');
+  const offlineLoginBox = document.getElementById('offline-login-box');
 
   // 1. Muat URL tersimpan
   const stored = await chrome.storage.local.get(['targetUrl']);
@@ -48,6 +49,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       if (!tabs || tabs.length === 0) {
         userStatusPill.className = 'status-pill offline';
         userNameEl.textContent = 'Buka app.trakt.tv';
+        if (offlineLoginBox) offlineLoginBox.classList.remove('hidden');
         return false;
       }
 
@@ -56,10 +58,12 @@ document.addEventListener('DOMContentLoaded', async () => {
           if (chrome.runtime.lastError || !response || !response.success) {
             userStatusPill.className = 'status-pill offline';
             userNameEl.textContent = 'Belum Login';
+            if (offlineLoginBox) offlineLoginBox.classList.remove('hidden');
             resolve(false);
           } else {
             userStatusPill.className = 'status-pill online';
             userNameEl.textContent = response.user.username;
+            if (offlineLoginBox) offlineLoginBox.classList.add('hidden');
             resolve(true);
           }
         });
@@ -67,6 +71,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch {
       userStatusPill.className = 'status-pill offline';
       userNameEl.textContent = 'Koneksi error';
+      if (offlineLoginBox) offlineLoginBox.classList.remove('hidden');
       return false;
     }
   }

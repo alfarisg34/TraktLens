@@ -13,6 +13,8 @@ export interface WatchItem {
   slug: string;
   trakt_id?: number | null;
   imdb_id?: string | null;
+  imdb_rating?: number | null;
+  imdb_votes?: number | null;
   tmdb_id?: number | null;
   show_title?: string | null;
   show_slug?: string | null;
@@ -153,9 +155,14 @@ export async function initDbSchema() {
       poster_url TEXT,
       thumb_url TEXT,
       genres JSONB DEFAULT '[]'::jsonb,
+      imdb_rating NUMERIC(3,1),
+      imdb_votes INTEGER,
       created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
     );
   `;
+
+  await sql`ALTER TABLE watch_history ADD COLUMN IF NOT EXISTS imdb_rating NUMERIC(3,1);`;
+  await sql`ALTER TABLE watch_history ADD COLUMN IF NOT EXISTS imdb_votes INTEGER;`;
 }
 
 export async function saveSyncData(user: UserProfile, items: WatchItem[]) {
@@ -182,18 +189,21 @@ export async function saveSyncData(user: UserProfile, items: WatchItem[]) {
           id, user_id, type, watched_at, action,
           title, slug, trakt_id, imdb_id, tmdb_id,
           show_title, show_slug, season_number, episode_number, episode_title,
-          runtime_minutes, poster_url, thumb_url, genres
+          runtime_minutes, poster_url, thumb_url, genres, imdb_rating, imdb_votes
         ) VALUES (
           ${item.id}, ${user.id}, ${item.type}, ${item.watched_at || new Date().toISOString()}, ${item.action || 'watch'},
           ${item.title}, ${item.slug}, ${item.trakt_id || null}, ${item.imdb_id || null}, ${item.tmdb_id || null},
           ${item.show_title || null}, ${item.show_slug || null}, ${item.season_number || null}, ${item.episode_number || null}, ${item.episode_title || null},
-          ${item.runtime_minutes || 0}, ${item.poster_url || null}, ${item.thumb_url || null}, ${JSON.stringify(item.genres || [])}
+          ${item.runtime_minutes || 0}, ${item.poster_url || null}, ${item.thumb_url || null}, ${JSON.stringify(item.genres || [])},
+          ${item.imdb_rating ?? null}, ${item.imdb_votes ?? null}
         )
         ON CONFLICT (id) DO UPDATE SET
           watched_at = EXCLUDED.watched_at,
           runtime_minutes = EXCLUDED.runtime_minutes,
           poster_url = EXCLUDED.poster_url,
-          thumb_url = EXCLUDED.thumb_url;
+          thumb_url = EXCLUDED.thumb_url,
+          imdb_rating = COALESCE(EXCLUDED.imdb_rating, watch_history.imdb_rating),
+          imdb_votes = COALESCE(EXCLUDED.imdb_votes, watch_history.imdb_votes);
       `));
     }
 
@@ -205,7 +215,14 @@ export async function saveSyncData(user: UserProfile, items: WatchItem[]) {
       const itemMap = new Map<string, WatchItem>();
       
       current.items.forEach(it => itemMap.set(String(it.id), it));
-      items.forEach(it => itemMap.set(String(it.id), it));
+      items.forEach(it => {
+        const existing = itemMap.get(String(it.id));
+        itemMap.set(String(it.id), {
+          ...it,
+          imdb_rating: it.imdb_rating ?? existing?.imdb_rating ?? null,
+          imdb_votes: it.imdb_votes ?? existing?.imdb_votes ?? null,
+        });
+      });
 
       const updatedItems = Array.from(itemMap.values()).sort(
         (a, b) => new Date(b.watched_at).getTime() - new Date(a.watched_at).getTime()
@@ -359,6 +376,48 @@ export async function deleteHistoryItem(id: string | number) {
       const content = JSON.stringify(current, null, 2);
       await safeWriteLocalFile(content);
       return { mode: 'local', success: true, deletedId: id, total: current.items.length };
+    });
+
+    localWriteQueue = operation.catch(() => {});
+    return await operation;
+  }
+}
+
+export async function updateImdbRatings(ratingsMap: Record<string, { rating: number; votes: number }>) {
+  const entries = Object.entries(ratingsMap);
+  const sql = getDb();
+
+  if (sql) {
+    await initDbSchema();
+    const BATCH_CONCURRENCY = 25;
+    for (let i = 0; i < entries.length; i += BATCH_CONCURRENCY) {
+      const batch = entries.slice(i, i + BATCH_CONCURRENCY);
+      await Promise.all(
+        batch.map(([imdbId, info]) => sql`
+          UPDATE watch_history
+          SET imdb_rating = ${info.rating}, imdb_votes = ${info.votes}
+          WHERE imdb_id = ${imdbId};
+        `)
+      );
+    }
+    return { mode: 'neon', uniqueMatched: entries.length, updatedCount: entries.length };
+  } else {
+    const operation = localWriteQueue.then(async () => {
+      const current = readLocalData();
+      let updatedCount = 0;
+      current.items = current.items.map(it => {
+        if (it.imdb_id && ratingsMap[it.imdb_id]) {
+          updatedCount++;
+          return {
+            ...it,
+            imdb_rating: ratingsMap[it.imdb_id].rating,
+            imdb_votes: ratingsMap[it.imdb_id].votes,
+          };
+        }
+        return it;
+      });
+      await safeWriteLocalFile(JSON.stringify(current, null, 2));
+      return { mode: 'local', uniqueMatched: entries.length, updatedCount };
     });
 
     localWriteQueue = operation.catch(() => {});

@@ -1,11 +1,568 @@
 {
   "user": {
-    "id": "alfarisg34",
+    "id": "11527405",
     "username": "alfarisg34",
     "avatar_url": null,
-    "updated_at": "2026-11-16T16:42:16.858Z"
+    "updated_at": "2026-12-13T11:21:56.371Z"
   },
   "items": [
+    {
+      "id": 52618929591200,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-12-13T11:12:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375657,
+      "imdb_id": "tt1553775",
+      "tmdb_id": 367726,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 12,
+      "episode_title": "Bleeding Heart",
+      "runtime_minutes": 42,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375657/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52618795371994,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-12-12T10:34:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375656,
+      "imdb_id": "tt1540319",
+      "tmdb_id": 367724,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 11,
+      "episode_title": "Rose-Colored Glasses",
+      "runtime_minutes": 43,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375656/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52618661151045,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-12-10T04:53:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375655,
+      "imdb_id": "tt1511266",
+      "tmdb_id": 367723,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 10,
+      "episode_title": "Throwing Fire",
+      "runtime_minutes": 43,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375655/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52618526929503,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-12-07T13:19:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375654,
+      "imdb_id": "tt1531586",
+      "tmdb_id": 367722,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 9,
+      "episode_title": "A Price Above Rubies",
+      "runtime_minutes": 41,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375654/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52618392706997,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-12-04T05:41:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375653,
+      "imdb_id": "tt1528628",
+      "tmdb_id": 367721,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 8,
+      "episode_title": "His Red Right Hand",
+      "runtime_minutes": 43,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375653/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52618258486962,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-12-02T15:14:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375652,
+      "imdb_id": "tt1513628",
+      "tmdb_id": 367720,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 7,
+      "episode_title": "Red Bulls",
+      "runtime_minutes": 43,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375652/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52618124268941,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-12-02T10:21:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375651,
+      "imdb_id": "tt1505708",
+      "tmdb_id": 367718,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 6,
+      "episode_title": "Black Gold and Red Blood",
+      "runtime_minutes": 43,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375651/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52617990047186,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-29T15:14:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375650,
+      "imdb_id": "tt1502313",
+      "tmdb_id": 367719,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 5,
+      "episode_title": "Red Scare",
+      "runtime_minutes": 43,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375650/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52617855826575,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-27T15:11:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375649,
+      "imdb_id": "tt1500073",
+      "tmdb_id": 367717,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 4,
+      "episode_title": "Red Menace",
+      "runtime_minutes": 42,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375649/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52617721607260,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-26T12:44:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375648,
+      "imdb_id": "tt1482353",
+      "tmdb_id": 367716,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 3,
+      "episode_title": "Red Badge",
+      "runtime_minutes": 43,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375648/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52617587388880,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-26T01:52:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375647,
+      "imdb_id": "tt1481505",
+      "tmdb_id": 367715,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 2,
+      "episode_title": "The Scarlet Letter",
+      "runtime_minutes": 43,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375647/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52617453169943,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-25T05:43:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375646,
+      "imdb_id": "tt1474306",
+      "tmdb_id": 367714,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 2,
+      "episode_number": 1,
+      "episode_title": "Redemption",
+      "runtime_minutes": 43,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375646/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52617318950808,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-24T06:16:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375645,
+      "imdb_id": "tt1427586",
+      "tmdb_id": 367712,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 1,
+      "episode_number": 23,
+      "episode_title": "Red John's Footsteps",
+      "runtime_minutes": 44,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375645/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 52617184731990,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-23T12:06:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375644,
+      "imdb_id": "tt1420898",
+      "tmdb_id": 367710,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 1,
+      "episode_number": 22,
+      "episode_title": "Blood Brothers",
+      "runtime_minutes": 44,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375644/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
+    {
+      "id": 1920303711834406,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-20T06:30:00.000Z",
+      "action": "watch",
+      "title": "Mushoku Tensei: Jobless Reincarnation",
+      "slug": "mushoku-tensei-jobless-reincarnation",
+      "trakt_id": 14290993,
+      "imdb_id": "tt44095050",
+      "tmdb_id": 7478569,
+      "show_title": "Mushoku Tensei: Jobless Reincarnation",
+      "show_slug": "mushoku-tensei-jobless-reincarnation",
+      "season_number": 3,
+      "episode_number": 14,
+      "episode_title": "Resolve",
+      "runtime_minutes": 24,
+      "poster_url": "https://media.trakt.tv/shows/156460/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/14290993/medium/screenshot.webp",
+      "genres": [
+        "anime",
+        "adventure",
+        "drama",
+        "fantasy"
+      ]
+    },
+    {
+      "id": 1920303577615793,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-19T15:45:00.000Z",
+      "action": "watch",
+      "title": "Mushoku Tensei: Jobless Reincarnation",
+      "slug": "mushoku-tensei-jobless-reincarnation",
+      "trakt_id": 14290992,
+      "imdb_id": "tt44095038",
+      "tmdb_id": 7478568,
+      "show_title": "Mushoku Tensei: Jobless Reincarnation",
+      "show_slug": "mushoku-tensei-jobless-reincarnation",
+      "season_number": 3,
+      "episode_number": 13,
+      "episode_title": "The Diary",
+      "runtime_minutes": 24,
+      "poster_url": "https://media.trakt.tv/shows/156460/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/14290992/medium/screenshot.webp",
+      "genres": [
+        "anime",
+        "adventure",
+        "drama",
+        "fantasy"
+      ]
+    },
+    {
+      "id": 1920303443398045,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-19T15:25:00.000Z",
+      "action": "watch",
+      "title": "Mushoku Tensei: Jobless Reincarnation",
+      "slug": "mushoku-tensei-jobless-reincarnation",
+      "trakt_id": 14290991,
+      "imdb_id": "tt44094993",
+      "tmdb_id": 7478566,
+      "show_title": "Mushoku Tensei: Jobless Reincarnation",
+      "show_slug": "mushoku-tensei-jobless-reincarnation",
+      "season_number": 3,
+      "episode_number": 12,
+      "episode_title": "An End and a Beginning",
+      "runtime_minutes": 24,
+      "poster_url": "https://media.trakt.tv/shows/156460/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/14290991/medium/screenshot.webp",
+      "genres": [
+        "anime",
+        "adventure",
+        "drama",
+        "fantasy"
+      ]
+    },
+    {
+      "id": 1920303309180294,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-19T15:02:00.000Z",
+      "action": "watch",
+      "title": "Mushoku Tensei: Jobless Reincarnation",
+      "slug": "mushoku-tensei-jobless-reincarnation",
+      "trakt_id": 14290990,
+      "imdb_id": "tt43893673",
+      "tmdb_id": 7478563,
+      "show_title": "Mushoku Tensei: Jobless Reincarnation",
+      "show_slug": "mushoku-tensei-jobless-reincarnation",
+      "season_number": 3,
+      "episode_number": 11,
+      "episode_title": "Turning Point 4",
+      "runtime_minutes": 24,
+      "poster_url": "https://media.trakt.tv/shows/156460/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/14290990/medium/screenshot.webp",
+      "genres": [
+        "anime",
+        "adventure",
+        "drama",
+        "fantasy"
+      ]
+    },
+    {
+      "id": 1920303174962527,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-19T14:23:00.000Z",
+      "action": "watch",
+      "title": "Mushoku Tensei: Jobless Reincarnation",
+      "slug": "mushoku-tensei-jobless-reincarnation",
+      "trakt_id": 14290989,
+      "imdb_id": "tt43893643",
+      "tmdb_id": 7478555,
+      "show_title": "Mushoku Tensei: Jobless Reincarnation",
+      "show_slug": "mushoku-tensei-jobless-reincarnation",
+      "season_number": 3,
+      "episode_number": 10,
+      "episode_title": "An Audience with an Immortal Demon King",
+      "runtime_minutes": 24,
+      "poster_url": "https://media.trakt.tv/shows/156460/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/14290989/medium/screenshot.webp",
+      "genres": [
+        "anime",
+        "adventure",
+        "drama",
+        "fantasy"
+      ]
+    },
+    {
+      "id": 1920303040744778,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-19T14:02:00.000Z",
+      "action": "watch",
+      "title": "Mushoku Tensei: Jobless Reincarnation",
+      "slug": "mushoku-tensei-jobless-reincarnation",
+      "trakt_id": 14290988,
+      "imdb_id": "tt43893483",
+      "tmdb_id": 7478552,
+      "show_title": "Mushoku Tensei: Jobless Reincarnation",
+      "show_slug": "mushoku-tensei-jobless-reincarnation",
+      "season_number": 3,
+      "episode_number": 9,
+      "episode_title": "Lament",
+      "runtime_minutes": 24,
+      "poster_url": "https://media.trakt.tv/shows/156460/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/14290988/medium/screenshot.webp",
+      "genres": [
+        "anime",
+        "adventure",
+        "drama",
+        "fantasy"
+      ]
+    },
+    {
+      "id": 1920302906524259,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-17T15:31:00.000Z",
+      "action": "watch",
+      "title": "Mushoku Tensei: Jobless Reincarnation",
+      "slug": "mushoku-tensei-jobless-reincarnation",
+      "trakt_id": 14290987,
+      "imdb_id": "tt43750214",
+      "tmdb_id": 7478550,
+      "show_title": "Mushoku Tensei: Jobless Reincarnation",
+      "show_slug": "mushoku-tensei-jobless-reincarnation",
+      "season_number": 3,
+      "episode_number": 8,
+      "episode_title": "The Flying Fortress",
+      "runtime_minutes": 24,
+      "poster_url": "https://media.trakt.tv/shows/156460/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/14290987/medium/screenshot.webp",
+      "genres": [
+        "anime",
+        "adventure",
+        "drama",
+        "fantasy"
+      ]
+    },
+    {
+      "id": 52617050505197,
+      "user_id": "11527405",
+      "type": "episode",
+      "watched_at": "2026-11-17T05:01:00.000Z",
+      "action": "watch",
+      "title": "The Mentalist",
+      "slug": "the-mentalist",
+      "trakt_id": 375643,
+      "imdb_id": "tt1421317",
+      "tmdb_id": 367709,
+      "show_title": "The Mentalist",
+      "show_slug": "the-mentalist",
+      "season_number": 1,
+      "episode_number": 21,
+      "episode_title": "Miss Red",
+      "runtime_minutes": 44,
+      "poster_url": "https://media.trakt.tv/shows/5882/medium/poster.webp",
+      "thumb_url": "https://media.trakt.tv/episodes/375643/medium/screenshot.webp",
+      "genres": [
+        "drama",
+        "crime",
+        "mystery"
+      ]
+    },
     {
       "id": 14633842792,
       "user_id": "11527405",
@@ -357,7 +914,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 581288
     },
     {
       "id": 14582482158,
@@ -578,7 +1137,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 780137
     },
     {
       "id": 14546980227,
@@ -599,7 +1160,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 586359
     },
     {
       "id": 14536383445,
@@ -1137,7 +1700,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 731728
     },
     {
       "id": 14398568584,
@@ -1319,7 +1884,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 628412
     },
     {
       "id": 14325338748,
@@ -1386,7 +1953,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 714965
     },
     {
       "id": 14303257672,
@@ -1453,7 +2022,9 @@
         "action",
         "adventure",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 416924
     },
     {
       "id": 14282090613,
@@ -1472,7 +2043,9 @@
       "genres": [
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 192105
     },
     {
       "id": 14280250897,
@@ -1516,7 +2089,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 1262744
     },
     {
       "id": 14255383844,
@@ -2089,7 +2664,9 @@
         "adventure",
         "fantasy",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 35346
     },
     {
       "id": 14052591525,
@@ -2132,7 +2709,9 @@
         "adventure",
         "mystery",
         "crime"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 35273
     },
     {
       "id": 14036845164,
@@ -2381,7 +2960,9 @@
       "genres": [
         "thriller",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 62826
     },
     {
       "id": 13888368126,
@@ -2631,7 +3212,9 @@
         "action",
         "crime",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 531539
     },
     {
       "id": 13515776907,
@@ -3798,7 +4381,9 @@
       "genres": [
         "action",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 19389
     },
     {
       "id": 12360243137,
@@ -4071,7 +4656,9 @@
         "action",
         "comedy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 67841
     },
     {
       "id": 12271676671,
@@ -4091,7 +4678,9 @@
         "thriller",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.2,
+      "imdb_votes": 51626
     },
     {
       "id": 12257730105,
@@ -4111,7 +4700,9 @@
         "horror",
         "thriller",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 549218
     },
     {
       "id": 12232420432,
@@ -4130,7 +4721,9 @@
       "genres": [
         "drama",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 3840
     },
     {
       "id": 12216937001,
@@ -4150,7 +4743,9 @@
         "crime",
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 1265409
     },
     {
       "id": 12205116878,
@@ -4304,7 +4899,9 @@
       "genres": [
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 622912
     },
     {
       "id": 12183588557,
@@ -4324,7 +4921,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 292566
     },
     {
       "id": 12178588612,
@@ -4733,7 +5332,9 @@
       "genres": [
         "horror",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 479213
     },
     {
       "id": 12151888347,
@@ -4857,7 +5458,9 @@
         "thriller",
         "horror",
         "crime"
-      ]
+      ],
+      "imdb_rating": 4.9,
+      "imdb_votes": 118339
     },
     {
       "id": 12115087921,
@@ -4876,7 +5479,9 @@
       "genres": [
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 225202
     },
     {
       "id": 12110471118,
@@ -5077,7 +5682,9 @@
       "genres": [
         "comedy",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 51381
     },
     {
       "id": 12093535651,
@@ -5097,7 +5704,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 126652
     },
     {
       "id": 12089246423,
@@ -5360,7 +5969,9 @@
         "thriller",
         "crime",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 86403
     },
     {
       "id": 12046652362,
@@ -5379,7 +5990,9 @@
       "genres": [
         "drama",
         "history"
-      ]
+      ],
+      "imdb_rating": 8.3,
+      "imdb_votes": 78166
     },
     {
       "id": 12030129722,
@@ -5425,7 +6038,9 @@
         "action",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 108863
     },
     {
       "id": 12013704331,
@@ -5709,7 +6324,9 @@
         "action",
         "science-fiction",
         "game-show"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 129513
     },
     {
       "id": 11985461478,
@@ -5728,7 +6345,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.2,
+      "imdb_votes": 18152
     },
     {
       "id": 11981350270,
@@ -5915,7 +6534,9 @@
         "mystery",
         "thriller",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 269345
     },
     {
       "id": 11945739046,
@@ -6494,7 +7115,9 @@
         "science-fiction",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 89336
     },
     {
       "id": 11778901493,
@@ -6664,7 +7287,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 321152
     },
     {
       "id": 11730691088,
@@ -6758,7 +7383,9 @@
       "genres": [
         "horror",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 172250
     },
     {
       "id": 11673226208,
@@ -7178,7 +7805,9 @@
         "comedy",
         "crime",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 288275
     },
     {
       "id": 11597459002,
@@ -7223,7 +7852,9 @@
         "crime",
         "thriller",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 556930
     },
     {
       "id": 11591098556,
@@ -7518,7 +8149,9 @@
         "action",
         "drama",
         "war"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 624953
     },
     {
       "id": 11498258114,
@@ -7538,7 +8171,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 391672
     },
     {
       "id": 11492761495,
@@ -7559,7 +8194,9 @@
         "science-fiction",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 305984
     },
     {
       "id": 11480098051,
@@ -7629,7 +8266,9 @@
         "thriller",
         "mystery",
         "horror"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 849272
     },
     {
       "id": 11472967208,
@@ -7674,7 +8313,9 @@
         "mystery",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 78191
     },
     {
       "id": 11468357698,
@@ -7972,7 +8613,9 @@
         "crime",
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 30610
     },
     {
       "id": 11448519504,
@@ -8122,7 +8765,9 @@
         "comedy",
         "family",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 24991
     },
     {
       "id": 11440086006,
@@ -8348,7 +8993,9 @@
         "adventure",
         "action",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 925591
     },
     {
       "id": 11363238117,
@@ -8393,7 +9040,9 @@
         "comedy",
         "war",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 498848
     },
     {
       "id": 11340395446,
@@ -8487,7 +9136,9 @@
       "genres": [
         "horror",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 432182
     },
     {
       "id": 11301470522,
@@ -8657,7 +9308,9 @@
         "science-fiction",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 210260
     },
     {
       "id": 11256044062,
@@ -8750,7 +9403,9 @@
       "thumb_url": "https://media.trakt.tv/movies/459011/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 128371
     },
     {
       "id": 11237822222,
@@ -8846,7 +9501,9 @@
         "science-fiction",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 457939
     },
     {
       "id": 11215507327,
@@ -8866,7 +9523,9 @@
         "drama",
         "comedy",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 317236
     },
     {
       "id": 11214885197,
@@ -8886,7 +9545,9 @@
         "adventure",
         "drama",
         "western"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 971261
     },
     {
       "id": 11207935870,
@@ -8981,7 +9642,9 @@
         "action",
         "thriller",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 245923
     },
     {
       "id": 11190231595,
@@ -9155,7 +9818,9 @@
       "genres": [
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 239791
     },
     {
       "id": 11169350984,
@@ -9174,7 +9839,9 @@
       "genres": [
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 344860
     },
     {
       "id": 11135520174,
@@ -9219,7 +9886,9 @@
       "genres": [
         "comedy",
         "action"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 68493
     },
     {
       "id": 11130239882,
@@ -9238,7 +9907,9 @@
       "genres": [
         "action",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 131160
     },
     {
       "id": 11129214000,
@@ -9258,7 +9929,9 @@
         "family",
         "science-fiction",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 100043
     },
     {
       "id": 11110137262,
@@ -9278,7 +9951,9 @@
         "horror",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 186140
     },
     {
       "id": 11107837571,
@@ -9297,7 +9972,9 @@
       "genres": [
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 654018
     },
     {
       "id": 11093192267,
@@ -9318,7 +9995,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 319530
     },
     {
       "id": 11086379238,
@@ -9338,7 +10017,9 @@
         "action",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 174633
     },
     {
       "id": 11085976443,
@@ -9483,7 +10164,9 @@
         "drama",
         "history",
         "war"
-      ]
+      ],
+      "imdb_rating": 9,
+      "imdb_votes": 1616898
     },
     {
       "id": 11080202722,
@@ -9966,7 +10649,9 @@
         "action",
         "drama",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 51850
     },
     {
       "id": 11051215900,
@@ -10116,7 +10801,9 @@
         "mystery",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 591957
     },
     {
       "id": 11032678705,
@@ -10584,7 +11271,9 @@
         "adventure",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 800430
     },
     {
       "id": 10975218478,
@@ -10788,7 +11477,9 @@
         "science-fiction",
         "drama",
         "war"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 332612
     },
     {
       "id": 10937568949,
@@ -10809,7 +11500,9 @@
         "drama",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 517882
     },
     {
       "id": 10937251678,
@@ -10830,7 +11523,9 @@
         "drama",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 613155
     },
     {
       "id": 10934229137,
@@ -10849,7 +11544,9 @@
       "genres": [
         "crime",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 992547
     },
     {
       "id": 10925852549,
@@ -10893,7 +11590,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 1596965
     },
     {
       "id": 10909425965,
@@ -10913,7 +11612,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 177228
     },
     {
       "id": 10906806179,
@@ -10934,7 +11635,9 @@
         "adventure",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 993576
     },
     {
       "id": 10905693362,
@@ -10978,7 +11681,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 967506
     },
     {
       "id": 10903037213,
@@ -11068,7 +11773,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 1262744
     },
     {
       "id": 10890596120,
@@ -11272,7 +11979,9 @@
         "crime",
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 280340
     },
     {
       "id": 10862381941,
@@ -11382,7 +12091,9 @@
       "thumb_url": "https://media.trakt.tv/movies/155769/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 12820
     },
     {
       "id": 10851453998,
@@ -11401,7 +12112,9 @@
       "genres": [
         "comedy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 277100
     },
     {
       "id": 10851210831,
@@ -11465,7 +12178,9 @@
       "thumb_url": "https://media.trakt.tv/movies/131577/medium/fanart.webp",
       "genres": [
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 255783
     },
     {
       "id": 10847479414,
@@ -11486,7 +12201,9 @@
         "science-fiction",
         "mystery",
         "horror"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 90359
     },
     {
       "id": 10845336671,
@@ -11529,7 +12246,9 @@
         "thriller",
         "mystery",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.5,
+      "imdb_votes": 49102
     },
     {
       "id": 10841850374,
@@ -11572,7 +12291,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 14374
     },
     {
       "id": 10838236397,
@@ -11640,7 +12361,9 @@
         "drama",
         "history",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 39909
     },
     {
       "id": 10830158434,
@@ -11759,7 +12482,9 @@
       "genres": [
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.3,
+      "imdb_votes": 741180
     },
     {
       "id": 10826171652,
@@ -11927,7 +12652,9 @@
         "science-fiction",
         "comedy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 275196
     },
     {
       "id": 10805110478,
@@ -11947,7 +12674,9 @@
         "action",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 84193
     },
     {
       "id": 10805006776,
@@ -12113,7 +12842,9 @@
       "thumb_url": "https://media.trakt.tv/movies/952355/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 1605
     },
     {
       "id": 10785472321,
@@ -12157,7 +12888,9 @@
       "genres": [
         "horror",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 500679
     },
     {
       "id": 10778802876,
@@ -12178,7 +12911,9 @@
         "thriller",
         "comedy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 99765
     },
     {
       "id": 10776279340,
@@ -12294,7 +13029,9 @@
         "science-fiction",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 88999
     },
     {
       "id": 10751869702,
@@ -12339,7 +13076,9 @@
         "comedy",
         "romance",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 341011
     },
     {
       "id": 10745583977,
@@ -12508,7 +13247,9 @@
         "adventure",
         "family",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 156914
     },
     {
       "id": 10731220061,
@@ -12628,7 +13369,9 @@
       "genres": [
         "comedy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 340795
     },
     {
       "id": 10714969465,
@@ -12872,7 +13615,9 @@
         "thriller",
         "mystery",
         "horror"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 136781
     },
     {
       "id": 10691619855,
@@ -12974,7 +13719,9 @@
       "genres": [
         "comedy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 168616
     },
     {
       "id": 10687753414,
@@ -13046,7 +13793,9 @@
         "mystery",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 537833
     },
     {
       "id": 10681563611,
@@ -13116,7 +13865,9 @@
         "horror",
         "science-fiction",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 70508
     },
     {
       "id": 10672559762,
@@ -13186,7 +13937,9 @@
         "crime",
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 432771
     },
     {
       "id": 10660031077,
@@ -13205,7 +13958,9 @@
       "genres": [
         "thriller",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 118844
     },
     {
       "id": 10659813104,
@@ -13348,7 +14103,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 201521
     },
     {
       "id": 10641887771,
@@ -13449,7 +14206,9 @@
         "crime",
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 973813
     },
     {
       "id": 10638311547,
@@ -13522,7 +14281,9 @@
         "adventure",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 518478
     },
     {
       "id": 10631911387,
@@ -13596,7 +14357,9 @@
         "war",
         "drama",
         "anime"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 403332
     },
     {
       "id": 10624664539,
@@ -13616,7 +14379,9 @@
         "science-fiction",
         "thriller",
         "horror"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 198621
     },
     {
       "id": 10623223521,
@@ -13663,7 +14428,9 @@
         "fantasy",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 123826
     },
     {
       "id": 10615403684,
@@ -13833,7 +14600,9 @@
         "romance",
         "thriller",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 185857
     },
     {
       "id": 10607725391,
@@ -13879,7 +14648,9 @@
         "comedy",
         "crime",
         "action"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 54295
     },
     {
       "id": 10604223144,
@@ -14080,7 +14851,9 @@
       "genres": [
         "science-fiction",
         "horror"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 19877
     },
     {
       "id": 10578674918,
@@ -14334,7 +15107,9 @@
         "comedy",
         "crime",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 136380
     },
     {
       "id": 10567394221,
@@ -14588,7 +15363,9 @@
         "action",
         "thriller",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 194903
     },
     {
       "id": 10563986689,
@@ -14830,7 +15607,9 @@
       "genres": [
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 1470655
     },
     {
       "id": 10550193586,
@@ -14850,7 +15629,9 @@
         "horror",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 327105
     },
     {
       "id": 10546963028,
@@ -14918,7 +15699,9 @@
         "comedy",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 181299
     },
     {
       "id": 10542867573,
@@ -15354,7 +16137,9 @@
       "genres": [
         "action",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 69496
     },
     {
       "id": 10503030029,
@@ -15525,7 +16310,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 168978
     },
     {
       "id": 10441705215,
@@ -15840,7 +16627,9 @@
       "genres": [
         "thriller",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 183541
     },
     {
       "id": 10413843094,
@@ -15884,7 +16673,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 201736
     },
     {
       "id": 10410299283,
@@ -16353,7 +17144,9 @@
       "genres": [
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 393254
     },
     {
       "id": 10358212684,
@@ -16497,7 +17290,9 @@
       "genres": [
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 445128
     },
     {
       "id": 10348540059,
@@ -16592,7 +17387,9 @@
         "comedy",
         "romance",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 342199
     },
     {
       "id": 10342144417,
@@ -16687,7 +17484,9 @@
         "horror",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 561443
     },
     {
       "id": 10335085906,
@@ -16993,7 +17792,9 @@
         "drama",
         "thriller",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 1182402
     },
     {
       "id": 10327736284,
@@ -17340,7 +18141,9 @@
         "comedy",
         "fantasy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 164941
     },
     {
       "id": 10300958964,
@@ -17806,7 +18609,9 @@
       "genres": [
         "comedy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 1051490
     },
     {
       "id": 10274935263,
@@ -18025,7 +18830,9 @@
       "genres": [
         "drama",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 553141
     },
     {
       "id": 10251062150,
@@ -18136,7 +18943,9 @@
       "genres": [
         "crime",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.7,
+      "imdb_votes": 1427313
     },
     {
       "id": 10231923130,
@@ -18224,7 +19033,9 @@
       "genres": [
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 78154
     },
     {
       "id": 10227175050,
@@ -18426,7 +19237,9 @@
       "thumb_url": "https://media.trakt.tv/movies/55769/medium/fanart.webp",
       "genres": [
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 72361
     },
     {
       "id": 10214224973,
@@ -18447,7 +19260,9 @@
         "drama",
         "music",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 179371
     },
     {
       "id": 10213988439,
@@ -18612,7 +19427,9 @@
       "genres": [
         "history",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 175167
     },
     {
       "id": 10198781139,
@@ -18880,7 +19697,9 @@
       "thumb_url": "https://media.trakt.tv/movies/24230/medium/fanart.webp",
       "genres": [
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 450552
     },
     {
       "id": 10164992896,
@@ -19075,7 +19894,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 631672
     },
     {
       "id": 10149894804,
@@ -19145,7 +19966,9 @@
         "science-fiction",
         "drama",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 890117
     },
     {
       "id": 10142826912,
@@ -19166,7 +19989,9 @@
         "science-fiction",
         "family",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 244690
     },
     {
       "id": 10140510168,
@@ -19185,7 +20010,9 @@
       "genres": [
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.5,
+      "imdb_votes": 75054
     },
     {
       "id": 10139924226,
@@ -19230,7 +20057,9 @@
         "action",
         "horror",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 26557
     },
     {
       "id": 10132902342,
@@ -19407,7 +20236,9 @@
         "adventure",
         "mystery",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 594997
     },
     {
       "id": 10108293659,
@@ -19704,7 +20535,9 @@
       "genres": [
         "action",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 5.5,
+      "imdb_votes": 59990
     },
     {
       "id": 10091807516,
@@ -19797,7 +20630,9 @@
       "genres": [
         "comedy",
         "action"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 36295
     },
     {
       "id": 10089652190,
@@ -19818,7 +20653,9 @@
         "superhero",
         "science-fiction",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 607326
     },
     {
       "id": 10089186601,
@@ -19883,7 +20720,9 @@
       "genres": [
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 709285
     },
     {
       "id": 10086897384,
@@ -19903,7 +20742,9 @@
         "thriller",
         "action",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 108473
     },
     {
       "id": 10086681325,
@@ -20415,7 +21256,9 @@
         "crime",
         "thriller",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 190874
     },
     {
       "id": 10062529568,
@@ -20434,7 +21277,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 95581
     },
     {
       "id": 10061992303,
@@ -20640,7 +21485,9 @@
         "comedy",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 342500
     },
     {
       "id": 10050004000,
@@ -20814,7 +21661,9 @@
         "comedy",
         "romance",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 156774
     },
     {
       "id": 10047104419,
@@ -20834,7 +21683,9 @@
         "science-fiction",
         "fantasy",
         "action"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 158318
     },
     {
       "id": 10047008502,
@@ -21034,7 +21885,9 @@
       "thumb_url": "https://media.trakt.tv/movies/887844/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 24096
     },
     {
       "id": 10043525070,
@@ -21214,7 +22067,9 @@
       "thumb_url": "https://media.trakt.tv/movies/3498/medium/fanart.webp",
       "genres": [
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 240439
     },
     {
       "id": 10036111290,
@@ -21317,7 +22172,9 @@
       "genres": [
         "crime",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 474314
     },
     {
       "id": 10029947932,
@@ -21595,7 +22452,9 @@
         "comedy",
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 279540
     },
     {
       "id": 10024438315,
@@ -22368,7 +23227,9 @@
       "genres": [
         "romance",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 79166
     },
     {
       "id": 10003451950,
@@ -22441,7 +23302,9 @@
         "comedy",
         "crime",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 11324
     },
     {
       "id": 10002610682,
@@ -22876,7 +23739,9 @@
       "genres": [
         "comedy",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 425979
     },
     {
       "id": 9995604454,
@@ -23329,7 +24194,9 @@
         "action",
         "science-fiction",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 4.7,
+      "imdb_votes": 61854
     },
     {
       "id": 9989732218,
@@ -23432,7 +24299,9 @@
       "genres": [
         "romance",
         "drama"
-      ]
+      ],
+      "imdb_rating": 4.8,
+      "imdb_votes": 25969
     },
     {
       "id": 9986921094,
@@ -23478,7 +24347,9 @@
         "superhero",
         "drama",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 310254
     },
     {
       "id": 9982804833,
@@ -23497,7 +24368,9 @@
       "genres": [
         "thriller",
         "horror"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 637163
     },
     {
       "id": 9982637303,
@@ -23518,7 +24391,9 @@
         "superhero",
         "drama",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 474287
     },
     {
       "id": 9982306558,
@@ -23663,7 +24538,9 @@
         "war",
         "action",
         "history"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 835359
     },
     {
       "id": 9973112145,
@@ -23832,7 +24709,9 @@
       "genres": [
         "drama",
         "western"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 1931281
     },
     {
       "id": 9967305413,
@@ -24052,7 +24931,9 @@
         "drama",
         "history",
         "action"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 594886
     },
     {
       "id": 9962151528,
@@ -24397,7 +25278,9 @@
         "drama",
         "history",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 715057
     },
     {
       "id": 9954130896,
@@ -24581,7 +25464,9 @@
         "comedy",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 122397
     },
     {
       "id": 9950646779,
@@ -25223,7 +26108,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 266536
     },
     {
       "id": 9925974093,
@@ -25335,7 +26222,9 @@
         "romance",
         "action",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 83685
     },
     {
       "id": 9909892370,
@@ -25355,7 +26244,9 @@
         "crime",
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 1594503
     },
     {
       "id": 9909799011,
@@ -25598,7 +26489,9 @@
       "genres": [
         "thriller",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 206155
     },
     {
       "id": 9892277579,
@@ -25618,7 +26511,9 @@
         "crime",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.6,
+      "imdb_votes": 2084320
     },
     {
       "id": 9891756577,
@@ -25638,7 +26533,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 118140
     },
     {
       "id": 9876560882,
@@ -25658,7 +26555,9 @@
         "crime",
         "thriller",
         "action"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 65883
     },
     {
       "id": 9876139977,
@@ -25678,7 +26577,9 @@
         "action",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 141789
     },
     {
       "id": 9868951881,
@@ -25698,7 +26599,9 @@
         "action",
         "comedy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 103664
     },
     {
       "id": 9843679886,
@@ -25720,7 +26623,9 @@
         "action",
         "comedy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 87662
     },
     {
       "id": 9841375536,
@@ -25739,7 +26644,9 @@
       "genres": [
         "romance",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 183810
     },
     {
       "id": 9810136180,
@@ -25786,7 +26693,9 @@
         "romance",
         "fantasy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 73932
     },
     {
       "id": 9800213150,
@@ -25832,7 +26741,9 @@
         "action",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 332324
     },
     {
       "id": 9790346402,
@@ -25879,7 +26790,9 @@
         "musical",
         "drama",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 145854
     },
     {
       "id": 9780983021,
@@ -25924,7 +26837,9 @@
       "genres": [
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 690323
     },
     {
       "id": 9775181859,
@@ -25970,7 +26885,9 @@
         "horror",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 384775
     },
     {
       "id": 9767439907,
@@ -25990,7 +26907,9 @@
         "crime",
         "comedy",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 267085
     },
     {
       "id": 9767249542,
@@ -26262,7 +27181,9 @@
         "action",
         "war",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 277754
     },
     {
       "id": 9755015525,
@@ -27123,7 +28044,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 190128
     },
     {
       "id": 9730620886,
@@ -27143,7 +28066,9 @@
         "thriller",
         "drama",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 5.5,
+      "imdb_votes": 74692
     },
     {
       "id": 9728817075,
@@ -27163,7 +28088,9 @@
         "action",
         "comedy",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 278714
     },
     {
       "id": 9717866759,
@@ -27182,7 +28109,9 @@
       "genres": [
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 187389
     },
     {
       "id": 9709455098,
@@ -27200,7 +28129,9 @@
       "thumb_url": "https://media.trakt.tv/movies/869989/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 1780
     },
     {
       "id": 9693228783,
@@ -27221,7 +28152,9 @@
         "action",
         "superhero",
         "crime"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 17827
     },
     {
       "id": 9693022187,
@@ -27242,7 +28175,9 @@
         "action",
         "crime",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 59003
     },
     {
       "id": 9688401077,
@@ -27262,7 +28197,9 @@
         "fantasy",
         "adventure",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 109501
     },
     {
       "id": 9671259837,
@@ -27282,7 +28219,9 @@
         "action",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 260212
     },
     {
       "id": 9671258569,
@@ -27526,7 +28465,9 @@
       "genres": [
         "action",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 4.1,
+      "imdb_votes": 120494
     },
     {
       "id": 9636741719,
@@ -27624,7 +28565,9 @@
         "comedy",
         "fantasy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 245857
     },
     {
       "id": 9612565201,
@@ -27644,7 +28587,9 @@
         "crime",
         "comedy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 240684
     },
     {
       "id": 9603728560,
@@ -27665,7 +28610,9 @@
         "action",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 123886
     },
     {
       "id": 9586722832,
@@ -27684,7 +28631,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 215137
     },
     {
       "id": 9572378169,
@@ -27704,7 +28653,9 @@
         "action",
         "war",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 61724
     },
     {
       "id": 9564590827,
@@ -28107,7 +29058,9 @@
       "genres": [
         "romance",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 181227
     },
     {
       "id": 9536256496,
@@ -28352,7 +29305,9 @@
         "thriller",
         "comedy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.4,
+      "imdb_votes": 22832
     },
     {
       "id": 9528286346,
@@ -30009,7 +30964,9 @@
       "thumb_url": "https://media.trakt.tv/movies/439028/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 27242
     },
     {
       "id": 9512617882,
@@ -30153,7 +31110,9 @@
       "genres": [
         "drama",
         "crime"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 409
     },
     {
       "id": 9501043537,
@@ -30247,7 +31206,9 @@
       "genres": [
         "horror",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 4.6,
+      "imdb_votes": 1165
     },
     {
       "id": 9497413098,
@@ -30543,7 +31504,9 @@
         "drama",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 251332
     },
     {
       "id": 9487991204,
@@ -31865,7 +32828,9 @@
       "genres": [
         "comedy",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 225794
     },
     {
       "id": 9390870089,
@@ -31884,7 +32849,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 281795
     },
     {
       "id": 9382155412,
@@ -31905,7 +32872,9 @@
         "drama",
         "romance",
         "musical"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 787248
     },
     {
       "id": 9382148370,
@@ -31926,7 +32895,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.4,
+      "imdb_votes": 176098
     },
     {
       "id": 9318190512,
@@ -31946,7 +32917,9 @@
         "action",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 168447
     },
     {
       "id": 9296753564,
@@ -32019,7 +32992,9 @@
         "science-fiction",
         "superhero",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 121625
     },
     {
       "id": 9261264103,
@@ -32158,7 +33133,9 @@
       "genres": [
         "horror",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 526136
     },
     {
       "id": 9247354402,
@@ -32473,7 +33450,9 @@
         "action",
         "thriller",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 280693
     },
     {
       "id": 9198350867,
@@ -32493,7 +33472,9 @@
         "thriller",
         "action",
         "crime"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 70197
     },
     {
       "id": 9196641801,
@@ -33134,7 +34115,9 @@
         "drama",
         "history",
         "war"
-      ]
+      ],
+      "imdb_rating": 8.6,
+      "imdb_votes": 1676770
     },
     {
       "id": 9185785914,
@@ -33154,7 +34137,9 @@
         "science-fiction",
         "action",
         "horror"
-      ]
+      ],
+      "imdb_rating": 5,
+      "imdb_votes": 106707
     },
     {
       "id": 9185689268,
@@ -33525,7 +34510,9 @@
         "family",
         "comedy",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 172105
     },
     {
       "id": 9163938165,
@@ -33570,7 +34557,9 @@
         "thriller",
         "drama",
         "horror"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 430861
     },
     {
       "id": 9159047534,
@@ -33590,7 +34579,9 @@
         "thriller",
         "horror",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.3,
+      "imdb_votes": 30369
     },
     {
       "id": 9157365123,
@@ -33638,7 +34629,9 @@
         "adventure",
         "science-fiction",
         "romance"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 566291
     },
     {
       "id": 9140974331,
@@ -33945,7 +34938,9 @@
         "science-fiction",
         "superhero",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 255003
     },
     {
       "id": 9139048915,
@@ -33966,7 +34961,9 @@
         "drama",
         "romance",
         "holiday"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 589755
     },
     {
       "id": 9134955341,
@@ -34393,7 +35390,9 @@
         "action",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 178496
     },
     {
       "id": 9112631636,
@@ -34574,7 +35573,9 @@
         "action",
         "thriller",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 336173
     },
     {
       "id": 9100385025,
@@ -34765,7 +35766,9 @@
         "drama",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 67862
     },
     {
       "id": 9082498874,
@@ -34784,7 +35787,9 @@
       "genres": [
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 239213
     },
     {
       "id": 9080516804,
@@ -35754,7 +36759,9 @@
         "adventure",
         "science-fiction",
         "action"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 285505
     },
     {
       "id": 9037101149,
@@ -35775,7 +36782,9 @@
         "superhero",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 497194
     },
     {
       "id": 9037101066,
@@ -35796,7 +36805,9 @@
         "fantasy",
         "action",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 150310
     },
     {
       "id": 9037101031,
@@ -35816,7 +36827,9 @@
         "fantasy",
         "adventure",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 281441
     },
     {
       "id": 9037099996,
@@ -35836,7 +36849,9 @@
         "mystery",
         "adventure",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 128622
     },
     {
       "id": 9030119756,
@@ -36421,7 +37436,9 @@
         "drama",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 1406
     },
     {
       "id": 8994679186,
@@ -37136,7 +38153,9 @@
       "genres": [
         "horror",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 526136
     },
     {
       "id": 8951029037,
@@ -37207,7 +38226,9 @@
       "thumb_url": "https://media.trakt.tv/movies/861971/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 23203
     },
     {
       "id": 8934933034,
@@ -37433,7 +38454,9 @@
       "genres": [
         "drama",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 219218
     },
     {
       "id": 8917414155,
@@ -37452,7 +38475,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 848465
     },
     {
       "id": 8917413791,
@@ -37472,7 +38497,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 424684
     },
     {
       "id": 8900121642,
@@ -38250,7 +39277,9 @@
         "superhero",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 31014
     },
     {
       "id": 8865231750,
@@ -39363,7 +40392,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 409812
     },
     {
       "id": 8839220947,
@@ -39434,7 +40465,9 @@
       "genres": [
         "drama",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 565
     },
     {
       "id": 8837023983,
@@ -39750,7 +40783,9 @@
         "drama",
         "music",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 1197326
     },
     {
       "id": 8823692759,
@@ -39770,7 +40805,9 @@
         "action",
         "comedy",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 554885
     },
     {
       "id": 8814985271,
@@ -39789,7 +40826,9 @@
       "genres": [
         "science-fiction",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 781358
     },
     {
       "id": 8813528768,
@@ -39808,7 +40847,9 @@
       "genres": [
         "comedy",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 724926
     },
     {
       "id": 8812732767,
@@ -40126,7 +41167,9 @@
         "science-fiction",
         "mystery",
         "horror"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 183799
     },
     {
       "id": 8807228842,
@@ -40199,7 +41242,9 @@
       "genres": [
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.8,
+      "imdb_votes": 2691680
     },
     {
       "id": 8802134592,
@@ -40273,7 +41318,9 @@
         "adventure",
         "family",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 235557
     },
     {
       "id": 8800696890,
@@ -41092,7 +42139,9 @@
         "superhero",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 311707
     },
     {
       "id": 8758926614,
@@ -41212,7 +42261,9 @@
         "mystery",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 539255
     },
     {
       "id": 8751352287,
@@ -41389,7 +42440,9 @@
         "drama",
         "thriller",
         "horror"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 868035
     },
     {
       "id": 8736874662,
@@ -41409,7 +42462,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 654199
     },
     {
       "id": 8734691230,
@@ -41430,7 +42485,9 @@
         "comedy",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 4745
     },
     {
       "id": 8734690393,
@@ -41448,7 +42505,9 @@
       "thumb_url": "https://media.trakt.tv/movies/507237/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 95
     },
     {
       "id": 8730348502,
@@ -44630,7 +45689,9 @@
         "comedy",
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 8.8,
+      "imdb_votes": 2559207
     },
     {
       "id": 8716492665,
@@ -45011,7 +46072,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 492266
     },
     {
       "id": 8654306873,
@@ -46356,7 +47419,9 @@
       "genres": [
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 46446
     },
     {
       "id": 8641314281,
@@ -46974,7 +48039,9 @@
         "drama",
         "fantasy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 282523
     },
     {
       "id": 8632457586,
@@ -47754,7 +48821,9 @@
         "anime",
         "action",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 69095
     },
     {
       "id": 8616442957,
@@ -48073,7 +49142,9 @@
         "comedy",
         "romance",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 83236
     },
     {
       "id": 8610060297,
@@ -50882,7 +51953,9 @@
         "adventure",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 254231
     },
     {
       "id": 8575958856,
@@ -51407,7 +52480,9 @@
       "genres": [
         "action",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 916477
     },
     {
       "id": 8570609297,
@@ -54602,7 +55677,9 @@
         "action",
         "fantasy",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 482898
     },
     {
       "id": 8543562611,
@@ -54622,7 +55699,9 @@
         "fantasy",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 310458
     },
     {
       "id": 8543446525,
@@ -57381,7 +58460,9 @@
         "comedy",
         "science-fiction",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 110830
     },
     {
       "id": 8512381993,
@@ -57862,7 +58943,9 @@
         "family",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 140217
     },
     {
       "id": 8507322295,
@@ -58473,7 +59556,9 @@
       "genres": [
         "comedy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 1423963
     },
     {
       "id": 8493223116,
@@ -59189,7 +60274,9 @@
         "crime",
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 357805
     },
     {
       "id": 8481418170,
@@ -60245,7 +61332,9 @@
         "action",
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 565631
     },
     {
       "id": 8456759723,
@@ -60264,7 +61353,9 @@
       "genres": [
         "horror",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 640358
     },
     {
       "id": 8454765173,
@@ -60284,7 +61375,9 @@
         "horror",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 479918
     },
     {
       "id": 8453463455,
@@ -61005,7 +62098,9 @@
       "genres": [
         "horror",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 1685
     },
     {
       "id": 8445485734,
@@ -61375,7 +62470,9 @@
       "genres": [
         "comedy",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 424039
     },
     {
       "id": 8439149583,
@@ -61619,7 +62716,9 @@
         "drama",
         "comedy",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 439
     },
     {
       "id": 8431136340,
@@ -61667,7 +62766,9 @@
         "science-fiction",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 668458
     },
     {
       "id": 8428066796,
@@ -62724,7 +63825,9 @@
       "genres": [
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 5.4,
+      "imdb_votes": 520
     },
     {
       "id": 8414603724,
@@ -63549,7 +64652,9 @@
       "genres": [
         "crime",
         "drama"
-      ]
+      ],
+      "imdb_rating": 9.3,
+      "imdb_votes": 3273350
     },
     {
       "id": 8397232992,
@@ -63972,7 +65077,9 @@
         "action",
         "adventure",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 571053
     },
     {
       "id": 8391058560,
@@ -64245,7 +65352,9 @@
         "comedy",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 121333
     },
     {
       "id": 8388199688,
@@ -64292,7 +65401,9 @@
         "science-fiction",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 5.1,
+      "imdb_votes": 176427
     },
     {
       "id": 8387661242,
@@ -65391,7 +66502,9 @@
         "family",
         "fantasy",
         "donghua"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 179134
     },
     {
       "id": 8364664573,
@@ -67357,7 +68470,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 58457
     },
     {
       "id": 8328175027,
@@ -67684,7 +68799,9 @@
         "crime",
         "romance",
         "music"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 701604
     },
     {
       "id": 8321475860,
@@ -67704,7 +68821,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 4.8,
+      "imdb_votes": 218825
     },
     {
       "id": 8321339745,
@@ -68096,7 +69215,9 @@
         "family",
         "comedy",
         "holiday"
-      ]
+      ],
+      "imdb_rating": 3.6,
+      "imdb_votes": 24076
     },
     {
       "id": 8311472959,
@@ -68441,7 +69562,9 @@
         "superhero",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 962643
     },
     {
       "id": 8300168844,
@@ -68460,7 +69583,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 682211
     },
     {
       "id": 8300168786,
@@ -68479,7 +69604,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 217839
     },
     {
       "id": 8299672019,
@@ -68915,7 +70042,9 @@
         "action",
         "thriller",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 4.9,
+      "imdb_votes": 29513
     },
     {
       "id": 8292120246,
@@ -68961,7 +70090,9 @@
         "action",
         "adventure",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 311502
     },
     {
       "id": 8288341446,
@@ -69448,7 +70579,9 @@
       "genres": [
         "drama",
         "war"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 1034409
     },
     {
       "id": 8264822814,
@@ -69469,7 +70602,9 @@
         "drama",
         "thriller",
         "action"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 398260
     },
     {
       "id": 8261648872,
@@ -69489,7 +70624,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 340822
     },
     {
       "id": 8261504606,
@@ -70161,7 +71298,9 @@
         "fantasy",
         "drama",
         "music"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 462651
     },
     {
       "id": 8239850083,
@@ -70181,7 +71320,9 @@
         "comedy",
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 900
     },
     {
       "id": 8239838531,
@@ -70200,7 +71341,9 @@
       "genres": [
         "drama",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 96057
     },
     {
       "id": 8239837551,
@@ -70219,7 +71362,9 @@
       "genres": [
         "animation",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 24846
     },
     {
       "id": 8239837497,
@@ -70241,7 +71386,9 @@
         "family",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 18075
     },
     {
       "id": 8239827602,
@@ -70259,7 +71406,9 @@
       "thumb_url": "https://media.trakt.tv/movies/144596/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 140
     },
     {
       "id": 8239827428,
@@ -70279,7 +71428,9 @@
         "drama",
         "romance",
         "history"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 1115
     },
     {
       "id": 8239827065,
@@ -70298,7 +71449,9 @@
       "genres": [
         "comedy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 662
     },
     {
       "id": 8239827049,
@@ -70317,7 +71470,9 @@
       "genres": [
         "comedy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 2040
     },
     {
       "id": 8239826567,
@@ -70336,7 +71491,9 @@
       "genres": [
         "drama",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 1744
     },
     {
       "id": 8239826418,
@@ -70356,7 +71513,9 @@
         "drama",
         "romance",
         "history"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 509
     },
     {
       "id": 8239826406,
@@ -70376,7 +71535,9 @@
         "drama",
         "romance",
         "history"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 2566
     },
     {
       "id": 8239826262,
@@ -70397,7 +71558,9 @@
         "superhero",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 6332
     },
     {
       "id": 8235930550,
@@ -70443,7 +71606,9 @@
         "science-fiction",
         "adventure",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 265266
     },
     {
       "id": 8233149910,
@@ -71087,7 +72252,9 @@
         "adventure",
         "comedy",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 163749
     },
     {
       "id": 8231365264,
@@ -71107,7 +72274,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 763357
     },
     {
       "id": 8229356494,
@@ -71532,7 +72701,9 @@
         "crime",
         "thriller",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 8.8,
+      "imdb_votes": 2488761
     },
     {
       "id": 8222753994,
@@ -71551,7 +72722,9 @@
       "genres": [
         "drama",
         "war"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 9721
     },
     {
       "id": 8218217431,
@@ -71767,7 +72940,9 @@
         "horror",
         "thriller",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 70518
     },
     {
       "id": 8215110193,
@@ -71789,7 +72964,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 8271
     },
     {
       "id": 8213529154,
@@ -71811,7 +72988,9 @@
         "fantasy",
         "adventure",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 13559
     },
     {
       "id": 8212047730,
@@ -71833,7 +73012,9 @@
         "superhero",
         "fantasy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 16479
     },
     {
       "id": 8210263980,
@@ -72856,7 +74037,9 @@
         "horror",
         "drama",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 507045
     },
     {
       "id": 8199381323,
@@ -73028,7 +74211,9 @@
         "fantasy",
         "family",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 191653
     },
     {
       "id": 8197757784,
@@ -73448,7 +74633,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 17379
     },
     {
       "id": 8193932721,
@@ -73618,7 +74805,9 @@
         "crime",
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 36342
     },
     {
       "id": 8189073235,
@@ -73639,7 +74828,9 @@
         "crime",
         "thriller",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 25986
     },
     {
       "id": 8189070239,
@@ -73659,7 +74850,9 @@
         "action",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 7738
     },
     {
       "id": 8189070140,
@@ -73679,7 +74872,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 9440
     },
     {
       "id": 8189036106,
@@ -74097,7 +75292,9 @@
       "thumb_url": "https://media.trakt.tv/movies/559480/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 82995
     },
     {
       "id": 8187451088,
@@ -74377,7 +75574,9 @@
         "anime",
         "action",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 104758
     },
     {
       "id": 8182891737,
@@ -75127,7 +76326,9 @@
         "family",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 114100
     },
     {
       "id": 8178257607,
@@ -75146,7 +76347,9 @@
       "genres": [
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 228166
     },
     {
       "id": 8178257474,
@@ -75166,7 +76369,9 @@
         "horror",
         "science-fiction",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 123974
     },
     {
       "id": 8178257009,
@@ -75186,7 +76391,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 188941
     },
     {
       "id": 8178255858,
@@ -75206,7 +76413,9 @@
         "science-fiction",
         "action",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 287433
     },
     {
       "id": 8178255764,
@@ -75225,7 +76434,9 @@
       "genres": [
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 534593
     },
     {
       "id": 8178255401,
@@ -75246,7 +76457,9 @@
         "science-fiction",
         "thriller",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 316365
     },
     {
       "id": 8178252791,
@@ -75265,7 +76478,9 @@
       "genres": [
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 654018
     },
     {
       "id": 8178241637,
@@ -75311,7 +76526,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 200596
     },
     {
       "id": 8175670854,
@@ -75331,7 +76548,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 408879
     },
     {
       "id": 8173616418,
@@ -75351,7 +76570,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 788885
     },
     {
       "id": 8173129111,
@@ -75864,7 +77085,9 @@
       "genres": [
         "crime",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 1278273
     },
     {
       "id": 8158128010,
@@ -76538,7 +77761,9 @@
         "comedy",
         "action",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 16428
     },
     {
       "id": 8151030942,
@@ -76733,7 +77958,9 @@
         "fantasy",
         "family",
         "anime"
-      ]
+      ],
+      "imdb_rating": 8.6,
+      "imdb_votes": 996614
     },
     {
       "id": 8146018936,
@@ -77178,7 +78405,9 @@
         "comedy",
         "science-fiction",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 688031
     },
     {
       "id": 8133060195,
@@ -77197,7 +78426,9 @@
       "genres": [
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 1073219
     },
     {
       "id": 8133011445,
@@ -77216,7 +78447,9 @@
       "genres": [
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 682476
     },
     {
       "id": 8128500105,
@@ -77235,7 +78468,9 @@
       "genres": [
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 678382
     },
     {
       "id": 8127950196,
@@ -77254,7 +78489,9 @@
       "genres": [
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 719508
     },
     {
       "id": 8126377324,
@@ -77273,7 +78510,9 @@
       "genres": [
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 773652
     },
     {
       "id": 8126141310,
@@ -77292,7 +78531,9 @@
       "genres": [
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 788138
     },
     {
       "id": 8125852736,
@@ -77311,7 +78552,9 @@
       "genres": [
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 787005
     },
     {
       "id": 8125852578,
@@ -77330,7 +78573,9 @@
       "genres": [
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 978949
     },
     {
       "id": 8118690538,
@@ -77946,7 +79191,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 226084
     },
     {
       "id": 8091632660,
@@ -78079,7 +79326,9 @@
         "science-fiction",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 442997
     },
     {
       "id": 8072453038,
@@ -78211,7 +79460,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 9,
+      "imdb_votes": 2213282
     },
     {
       "id": 8062763092,
@@ -78231,7 +79482,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 8.8,
+      "imdb_votes": 2002057
     },
     {
       "id": 8052705351,
@@ -78251,7 +79504,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 8.9,
+      "imdb_votes": 2258641
     },
     {
       "id": 8046834022,
@@ -78271,7 +79526,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 583699
     },
     {
       "id": 8046384714,
@@ -78291,7 +79548,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 681039
     },
     {
       "id": 8043841367,
@@ -78310,7 +79569,9 @@
       "genres": [
         "action",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 8.7,
+      "imdb_votes": 2299596
     },
     {
       "id": 8042706494,
@@ -78356,7 +79617,9 @@
         "action",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 309523
     },
     {
       "id": 8040661573,
@@ -78376,7 +79639,9 @@
         "adventure",
         "fantasy",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 630859
     },
     {
       "id": 8038579807,
@@ -78396,7 +79661,9 @@
         "fantasy",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 767090
     },
     {
       "id": 8034288296,
@@ -78879,7 +80146,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 1094745
     },
     {
       "id": 8027215143,
@@ -78899,7 +80168,9 @@
         "crime",
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 464179
     },
     {
       "id": 8022727208,
@@ -78971,7 +80242,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 943698
     },
     {
       "id": 8019772233,
@@ -79422,7 +80695,9 @@
       "genres": [
         "crime",
         "drama"
-      ]
+      ],
+      "imdb_rating": 9,
+      "imdb_votes": 1527389
     },
     {
       "id": 8018073192,
@@ -79441,7 +80716,9 @@
       "genres": [
         "crime",
         "drama"
-      ]
+      ],
+      "imdb_rating": 9.2,
+      "imdb_votes": 2277686
     },
     {
       "id": 8014476315,
@@ -79461,7 +80738,9 @@
         "horror",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 204416
     },
     {
       "id": 8010310603,
@@ -79508,7 +80787,9 @@
         "horror",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 437139
     },
     {
       "id": 8004267273,
@@ -79528,7 +80809,9 @@
         "drama",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 115296
     },
     {
       "id": 7996932581,
@@ -79834,7 +81117,9 @@
         "adventure",
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 7503
     },
     {
       "id": 7970511686,
@@ -79854,7 +81139,9 @@
         "crime",
         "thriller",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 246226
     },
     {
       "id": 7970403903,
@@ -80003,7 +81290,9 @@
       "genres": [
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.4,
+      "imdb_votes": 49579
     },
     {
       "id": 7956483839,
@@ -80024,7 +81313,9 @@
         "science-fiction",
         "superhero",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 315509
     },
     {
       "id": 7956375527,
@@ -80044,7 +81335,9 @@
         "adventure",
         "fantasy",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 231407
     },
     {
       "id": 7954672117,
@@ -80062,7 +81355,9 @@
       "thumb_url": "https://media.trakt.tv/movies/309/medium/fanart.webp",
       "genres": [
         "drama"
-      ]
+      ],
+      "imdb_rating": 9,
+      "imdb_votes": 1015562
     },
     {
       "id": 7953175225,
@@ -80082,7 +81377,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 363603
     },
     {
       "id": 7944381479,
@@ -80103,7 +81400,9 @@
         "family",
         "comedy",
         "musical"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 249051
     },
     {
       "id": 7944381277,
@@ -80123,7 +81422,9 @@
         "fantasy",
         "adventure",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 466313
     },
     {
       "id": 7944381109,
@@ -80142,7 +81443,9 @@
       "genres": [
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 1127691
     },
     {
       "id": 7944380872,
@@ -80164,7 +81467,9 @@
         "comedy",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 828503
     },
     {
       "id": 7944380414,
@@ -80183,7 +81488,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 296671
     },
     {
       "id": 7944376821,
@@ -80203,7 +81510,9 @@
         "action",
         "horror",
         "crime"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 204457
     },
     {
       "id": 7941334561,
@@ -80223,7 +81532,9 @@
         "crime",
         "comedy",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 100069
     },
     {
       "id": 7934118559,
@@ -80243,7 +81554,9 @@
         "action",
         "thriller",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 500284
     },
     {
       "id": 7929718450,
@@ -80262,7 +81575,9 @@
       "genres": [
         "mystery",
         "horror"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 105190
     },
     {
       "id": 7929524998,
@@ -80281,7 +81596,9 @@
       "genres": [
         "horror",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 5.1,
+      "imdb_votes": 31769
     },
     {
       "id": 7923080338,
@@ -80301,7 +81618,9 @@
         "drama",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 1703724
     },
     {
       "id": 7923078109,
@@ -80320,7 +81639,9 @@
       "genres": [
         "comedy",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 493992
     },
     {
       "id": 7923069420,
@@ -80340,7 +81661,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 16143
     },
     {
       "id": 7922963436,
@@ -80361,7 +81684,9 @@
         "adventure",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 512728
     },
     {
       "id": 7916934098,
@@ -80381,7 +81706,9 @@
         "action",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 197460
     },
     {
       "id": 7915218793,
@@ -80650,7 +81977,9 @@
       "genres": [
         "horror",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 19994
     },
     {
       "id": 7912023642,
@@ -80670,7 +81999,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 266693
     },
     {
       "id": 7907302113,
@@ -80738,7 +82069,9 @@
         "action",
         "crime",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 85794
     },
     {
       "id": 7907173472,
@@ -80758,7 +82091,9 @@
         "action",
         "crime",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.2,
+      "imdb_votes": 186226
     },
     {
       "id": 7907170138,
@@ -94623,7 +95958,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 339298
     },
     {
       "id": 7906484509,
@@ -94643,7 +95980,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 204332
     },
     {
       "id": 7898834837,
@@ -94662,7 +96001,9 @@
       "genres": [
         "romance",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 100313
     },
     {
       "id": 7898834540,
@@ -94682,7 +96023,9 @@
         "comedy",
         "drama",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 632411
     },
     {
       "id": 7898834067,
@@ -94705,7 +96048,9 @@
         "superhero",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 6119
     },
     {
       "id": 7898833138,
@@ -94746,7 +96091,9 @@
         "comedy",
         "family",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 22216
     },
     {
       "id": 7898832271,
@@ -94766,7 +96113,9 @@
         "drama",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 176988
     },
     {
       "id": 7898832085,
@@ -94786,7 +96135,9 @@
         "adventure",
         "comedy",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 5.5,
+      "imdb_votes": 146791
     },
     {
       "id": 7898832081,
@@ -94805,7 +96156,9 @@
       "genres": [
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 125489
     },
     {
       "id": 7898832071,
@@ -94828,7 +96181,9 @@
         "musical",
         "comedy",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 46696
     },
     {
       "id": 7898832054,
@@ -94849,7 +96204,9 @@
         "comedy",
         "crime",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 167782
     },
     {
       "id": 7898831674,
@@ -94870,7 +96227,9 @@
         "comedy",
         "family",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 111816
     },
     {
       "id": 7898831586,
@@ -94890,7 +96249,9 @@
         "comedy",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 92648
     },
     {
       "id": 7898831527,
@@ -94911,7 +96272,9 @@
         "action",
         "adventure",
         "horror"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 236715
     },
     {
       "id": 7898831451,
@@ -94933,7 +96296,9 @@
         "comedy",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 234430
     },
     {
       "id": 7898831407,
@@ -94954,7 +96319,9 @@
         "adventure",
         "comedy",
         "animation"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 114699
     },
     {
       "id": 7898831392,
@@ -94974,7 +96341,9 @@
         "action",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 5.3,
+      "imdb_votes": 244168
     },
     {
       "id": 7898829892,
@@ -94995,7 +96364,9 @@
         "comedy",
         "animation",
         "family"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 28305
     },
     {
       "id": 7898829843,
@@ -95015,7 +96386,9 @@
         "animation",
         "drama",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 168176
     },
     {
       "id": 7898829829,
@@ -95036,7 +96409,9 @@
         "horror",
         "superhero",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 205191
     },
     {
       "id": 7898829827,
@@ -95056,7 +96431,9 @@
         "action",
         "fantasy",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 220502
     },
     {
       "id": 7898829803,
@@ -95076,7 +96453,9 @@
         "adventure",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 243617
     },
     {
       "id": 7898828405,
@@ -95097,7 +96476,9 @@
         "family",
         "comedy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 223440
     },
     {
       "id": 7898828355,
@@ -95118,7 +96499,9 @@
         "family",
         "comedy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 277853
     },
     {
       "id": 7898828319,
@@ -95138,7 +96521,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 292566
     },
     {
       "id": 7898828288,
@@ -95160,7 +96545,9 @@
         "romance",
         "family",
         "musical"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 190832
     },
     {
       "id": 7898828272,
@@ -95180,7 +96567,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 443143
     },
     {
       "id": 7898827858,
@@ -95204,7 +96593,9 @@
         "romance",
         "family",
         "musical"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 286527
     },
     {
       "id": 7898827808,
@@ -95225,7 +96616,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 324945
     },
     {
       "id": 7898827579,
@@ -95246,7 +96639,9 @@
         "family",
         "holiday",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 340626
     },
     {
       "id": 7898827566,
@@ -95266,7 +96661,9 @@
         "crime",
         "history",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 484135
     },
     {
       "id": 7898827462,
@@ -95286,7 +96683,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 201145
     },
     {
       "id": 7898827344,
@@ -95305,7 +96704,9 @@
       "genres": [
         "comedy",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 479263
     },
     {
       "id": 7898827270,
@@ -95326,7 +96727,9 @@
         "animation",
         "family",
         "musical"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 353864
     },
     {
       "id": 7898827215,
@@ -95346,7 +96749,9 @@
         "adventure",
         "action",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 200707
     },
     {
       "id": 7898827133,
@@ -95366,7 +96771,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 506343
     },
     {
       "id": 7898826727,
@@ -95388,7 +96795,9 @@
         "family",
         "music",
         "musical"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 219425
     },
     {
       "id": 7898826708,
@@ -95408,7 +96817,9 @@
         "animation",
         "family",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 342938
     },
     {
       "id": 7898826230,
@@ -95428,7 +96839,9 @@
         "horror",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 176543
     },
     {
       "id": 7898826010,
@@ -95448,7 +96861,9 @@
         "action",
         "fantasy",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 305568
     },
     {
       "id": 7898825983,
@@ -95470,7 +96885,9 @@
         "comedy",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 211442
     },
     {
       "id": 7898825936,
@@ -95490,7 +96907,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 433070
     },
     {
       "id": 7898821426,
@@ -95511,7 +96930,9 @@
         "superhero",
         "action",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 504671
     },
     {
       "id": 7898821086,
@@ -95531,7 +96952,9 @@
         "animation",
         "family",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 1234287
     },
     {
       "id": 7881007960,
@@ -100058,7 +101481,9 @@
         "adventure",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 202789
     },
     {
       "id": 7881006376,
@@ -100078,7 +101503,9 @@
         "action",
         "adventure",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 5,
+      "imdb_votes": 86252
     },
     {
       "id": 7881006235,
@@ -100098,7 +101525,9 @@
         "adventure",
         "mystery",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 507744
     },
     {
       "id": 7881006216,
@@ -100118,7 +101547,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 449692
     },
     {
       "id": 7881005976,
@@ -100139,7 +101570,9 @@
         "superhero",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 3.8,
+      "imdb_votes": 286781
     },
     {
       "id": 7881005919,
@@ -100158,7 +101591,9 @@
       "genres": [
         "comedy",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 214421
     },
     {
       "id": 7881005891,
@@ -100178,7 +101613,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 343476
     },
     {
       "id": 7881005841,
@@ -100198,7 +101635,9 @@
         "animation",
         "family",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 274402
     },
     {
       "id": 7881005775,
@@ -100219,7 +101658,9 @@
         "superhero",
         "drama",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 310254
     },
     {
       "id": 7881005705,
@@ -100239,7 +101680,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 169680
     },
     {
       "id": 7881005636,
@@ -100260,7 +101703,9 @@
         "adventure",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 194835
     },
     {
       "id": 7881005508,
@@ -100281,7 +101726,9 @@
         "science-fiction",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 111999
     },
     {
       "id": 7881005485,
@@ -100301,7 +101748,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 292710
     },
     {
       "id": 7881005451,
@@ -100323,7 +101772,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 185353
     },
     {
       "id": 7881005095,
@@ -100342,7 +101793,9 @@
       "genres": [
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 452774
     },
     {
       "id": 7881005080,
@@ -100364,7 +101817,9 @@
         "action",
         "superhero",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 199938
     },
     {
       "id": 7881004977,
@@ -100384,7 +101839,9 @@
         "action",
         "thriller",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 384669
     },
     {
       "id": 7881004886,
@@ -100404,7 +101861,9 @@
         "action",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 346294
     },
     {
       "id": 7881003739,
@@ -100424,7 +101883,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 299938
     },
     {
       "id": 7881003558,
@@ -100444,7 +101905,9 @@
         "action",
         "science-fiction",
         "drama"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 471734
     },
     {
       "id": 7881003557,
@@ -100464,7 +101927,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 572446
     },
     {
       "id": 7881003491,
@@ -100485,7 +101950,9 @@
         "superhero",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 210236
     },
     {
       "id": 7881003484,
@@ -100504,7 +101971,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 215137
     },
     {
       "id": 7881003362,
@@ -100524,7 +101993,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 397280
     },
     {
       "id": 7881003335,
@@ -100544,7 +102015,9 @@
         "action",
         "thriller",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 133399
     },
     {
       "id": 7881003066,
@@ -100564,7 +102037,9 @@
         "comedy",
         "crime",
         "romance"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 299108
     },
     {
       "id": 7881003058,
@@ -100584,7 +102059,9 @@
         "mystery",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 591957
     },
     {
       "id": 7881002903,
@@ -100605,7 +102082,9 @@
         "science-fiction",
         "superhero",
         "drama"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 297737
     },
     {
       "id": 7881002776,
@@ -100624,7 +102103,9 @@
       "genres": [
         "horror",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 404690
     },
     {
       "id": 7881002639,
@@ -100644,7 +102125,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 342827
     },
     {
       "id": 7881002463,
@@ -100663,7 +102146,9 @@
       "genres": [
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 4.7,
+      "imdb_votes": 141116
     },
     {
       "id": 7881002351,
@@ -100684,7 +102169,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 4.3,
+      "imdb_votes": 197525
     },
     {
       "id": 7881002246,
@@ -100704,7 +102191,9 @@
         "action",
         "adventure",
         "horror"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 312630
     },
     {
       "id": 7881002213,
@@ -100725,7 +102214,9 @@
         "adventure",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 200394
     },
     {
       "id": 7881002183,
@@ -100744,7 +102235,9 @@
       "genres": [
         "action",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 227738
     },
     {
       "id": 7881001745,
@@ -100766,7 +102259,9 @@
         "comedy",
         "family",
         "musical"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 280149
     },
     {
       "id": 7881001656,
@@ -100786,7 +102281,9 @@
         "adventure",
         "science-fiction",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 341396
     },
     {
       "id": 7881001412,
@@ -100806,7 +102303,9 @@
         "action",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 214160
     },
     {
       "id": 7881000847,
@@ -100826,7 +102325,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 246145
     },
     {
       "id": 7881000826,
@@ -100846,7 +102347,9 @@
         "comedy",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 420518
     },
     {
       "id": 7881000607,
@@ -100867,7 +102370,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 216958
     },
     {
       "id": 7881000436,
@@ -100887,7 +102392,9 @@
         "mystery",
         "crime",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 257863
     },
     {
       "id": 7881000388,
@@ -100906,7 +102413,9 @@
       "genres": [
         "horror",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 103980
     },
     {
       "id": 7881000317,
@@ -100926,7 +102435,9 @@
         "adventure",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 309394
     },
     {
       "id": 7881000261,
@@ -100947,7 +102458,9 @@
         "adventure",
         "family",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 81202
     },
     {
       "id": 7881000233,
@@ -100968,7 +102481,9 @@
         "fantasy",
         "family",
         "musical"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 365193
     },
     {
       "id": 7881000129,
@@ -100990,7 +102505,9 @@
         "fantasy",
         "romance",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 482895
     },
     {
       "id": 7881000070,
@@ -101012,7 +102529,9 @@
         "fantasy",
         "family",
         "musical"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 168979
     },
     {
       "id": 7881000029,
@@ -101032,7 +102551,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 447275
     },
     {
       "id": 7880999870,
@@ -101053,7 +102574,9 @@
         "family",
         "comedy",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 249039
     },
     {
       "id": 7880999758,
@@ -101074,7 +102597,9 @@
         "family",
         "comedy",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 367186
     },
     {
       "id": 7880999740,
@@ -101095,7 +102620,9 @@
         "science-fiction",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 164250
     },
     {
       "id": 7880999684,
@@ -101116,7 +102643,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 292344
     },
     {
       "id": 7880999641,
@@ -101137,7 +102666,9 @@
         "superhero",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 92743
     },
     {
       "id": 7880999612,
@@ -101156,7 +102687,9 @@
       "genres": [
         "action",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 244736
     },
     {
       "id": 7880999406,
@@ -101176,7 +102709,9 @@
         "action",
         "comedy",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 660450
     },
     {
       "id": 7880999010,
@@ -101196,7 +102731,9 @@
         "science-fiction",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 214232
     },
     {
       "id": 7880998933,
@@ -101217,7 +102754,9 @@
         "adventure",
         "superhero",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 305650
     },
     {
       "id": 7880998712,
@@ -101239,7 +102778,9 @@
         "fantasy",
         "family",
         "horror"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 161403
     },
     {
       "id": 7880998597,
@@ -101260,7 +102801,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 5.5,
+      "imdb_votes": 314953
     },
     {
       "id": 7880997961,
@@ -101282,7 +102825,9 @@
         "comedy",
         "science-fiction",
         "family"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 144302
     },
     {
       "id": 7880997931,
@@ -101302,7 +102847,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 206549
     },
     {
       "id": 7880997889,
@@ -101323,7 +102870,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 253293
     },
     {
       "id": 7880997858,
@@ -101345,7 +102894,9 @@
         "fantasy",
         "family",
         "holiday"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 277691
     },
     {
       "id": 7880997764,
@@ -101366,7 +102917,9 @@
         "adventure",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 223462
     },
     {
       "id": 7880997742,
@@ -101386,7 +102939,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 527181
     },
     {
       "id": 7880997724,
@@ -101407,7 +102962,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 217874
     },
     {
       "id": 7880997707,
@@ -101428,7 +102985,9 @@
         "comedy",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 439622
     },
     {
       "id": 7880997482,
@@ -101448,7 +103007,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 658219
     },
     {
       "id": 7880997460,
@@ -101469,7 +103030,9 @@
         "adventure",
         "drama",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 232000
     },
     {
       "id": 7880997433,
@@ -101488,7 +103051,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 332115
     },
     {
       "id": 7880997342,
@@ -101507,7 +103072,9 @@
       "genres": [
         "horror",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 378048
     },
     {
       "id": 7880997321,
@@ -101527,7 +103094,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 441518
     },
     {
       "id": 7880997195,
@@ -101547,7 +103116,9 @@
         "action",
         "science-fiction",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 140492
     },
     {
       "id": 7880996867,
@@ -101568,7 +103139,9 @@
         "drama",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 692215
     },
     {
       "id": 7880996677,
@@ -101588,7 +103161,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 355912
     },
     {
       "id": 7880996652,
@@ -101609,7 +103184,9 @@
         "adventure",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 343747
     },
     {
       "id": 7880996646,
@@ -101630,7 +103207,9 @@
         "family",
         "drama",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 160551
     },
     {
       "id": 7880996637,
@@ -101651,7 +103230,9 @@
         "fantasy",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 382379
     },
     {
       "id": 7880996624,
@@ -101671,7 +103252,9 @@
         "drama",
         "romance",
         "anime"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 412375
     },
     {
       "id": 7880996593,
@@ -101691,7 +103274,9 @@
         "adventure",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 423686
     },
     {
       "id": 7880996266,
@@ -101711,7 +103296,9 @@
         "fantasy",
         "adventure",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 475683
     },
     {
       "id": 7880996250,
@@ -101733,7 +103320,9 @@
         "action",
         "fantasy",
         "horror"
-      ]
+      ],
+      "imdb_rating": 5.4,
+      "imdb_votes": 227303
     },
     {
       "id": 7880996226,
@@ -101753,7 +103342,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 486501
     },
     {
       "id": 7880996184,
@@ -101771,7 +103362,9 @@
       "thumb_url": "https://media.trakt.tv/movies/4810/medium/fanart.webp",
       "genres": [
         "horror"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 345023
     },
     {
       "id": 7880996067,
@@ -101792,7 +103385,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 581288
     },
     {
       "id": 7880996055,
@@ -101812,7 +103407,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 342325
     },
     {
       "id": 7880995931,
@@ -101832,7 +103429,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 391672
     },
     {
       "id": 7880995908,
@@ -101853,7 +103452,9 @@
         "science-fiction",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 199631
     },
     {
       "id": 7880995901,
@@ -101876,7 +103477,9 @@
         "fantasy",
         "family",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 424180
     },
     {
       "id": 7880995739,
@@ -101896,7 +103499,9 @@
         "drama",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 333588
     },
     {
       "id": 7880995692,
@@ -101916,7 +103521,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 1027578
     },
     {
       "id": 7880995671,
@@ -101936,7 +103543,9 @@
         "action",
         "thriller",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 262428
     },
     {
       "id": 7880995620,
@@ -101956,7 +103565,9 @@
         "action",
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 521871
     },
     {
       "id": 7880995102,
@@ -101977,7 +103588,9 @@
         "science-fiction",
         "thriller",
         "action"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 378928
     },
     {
       "id": 7880995048,
@@ -101997,7 +103610,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 567874
     },
     {
       "id": 7880993677,
@@ -102017,7 +103632,9 @@
         "action",
         "drama",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 280930
     },
     {
       "id": 7880993561,
@@ -102035,7 +103652,9 @@
       "thumb_url": "https://media.trakt.tv/movies/219433/medium/fanart.webp",
       "genres": [
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 231953
     },
     {
       "id": 7880993512,
@@ -102055,7 +103674,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 395889
     },
     {
       "id": 7880993413,
@@ -102075,7 +103696,9 @@
         "horror",
         "adventure",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 105065
     },
     {
       "id": 7880993398,
@@ -102096,7 +103719,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 267930
     },
     {
       "id": 7880993371,
@@ -102116,7 +103741,9 @@
         "horror",
         "mystery",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 5.6,
+      "imdb_votes": 121710
     },
     {
       "id": 7880993356,
@@ -102138,7 +103765,9 @@
         "comedy",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 233287
     },
     {
       "id": 7880993234,
@@ -102157,7 +103786,9 @@
       "genres": [
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 428082
     },
     {
       "id": 7880993215,
@@ -102179,7 +103810,9 @@
         "action",
         "adventure",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 381345
     },
     {
       "id": 7880993112,
@@ -102201,7 +103834,9 @@
         "comedy",
         "family",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 26648
     },
     {
       "id": 7880992427,
@@ -102220,7 +103855,9 @@
       "genres": [
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 520413
     },
     {
       "id": 7880992411,
@@ -102240,7 +103877,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 513643
     },
     {
       "id": 7880992361,
@@ -102260,7 +103899,9 @@
         "mystery",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 658689
     },
     {
       "id": 7880992251,
@@ -102280,7 +103921,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 463281
     },
     {
       "id": 7880992244,
@@ -102303,7 +103946,9 @@
         "fantasy",
         "animation",
         "musical"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 103434
     },
     {
       "id": 7880992168,
@@ -102323,7 +103968,9 @@
         "action",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 526514
     },
     {
       "id": 7880992160,
@@ -102342,7 +103989,9 @@
       "genres": [
         "comedy",
         "horror"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 678635
     },
     {
       "id": 7880991976,
@@ -102362,7 +104011,9 @@
         "adventure",
         "science-fiction",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 434366
     },
     {
       "id": 7880991957,
@@ -102381,7 +104032,9 @@
       "genres": [
         "action",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 589180
     },
     {
       "id": 7880991868,
@@ -102402,7 +104055,9 @@
         "animation",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 489066
     },
     {
       "id": 7880991842,
@@ -102422,7 +104077,9 @@
         "action",
         "horror",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 339509
     },
     {
       "id": 7880991822,
@@ -102442,7 +104099,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 281126
     },
     {
       "id": 7880991657,
@@ -102462,7 +104121,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 461675
     },
     {
       "id": 7880991509,
@@ -102482,7 +104143,9 @@
         "adventure",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 219765
     },
     {
       "id": 7880991434,
@@ -102501,7 +104164,9 @@
       "genres": [
         "horror",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 338126
     },
     {
       "id": 7880991418,
@@ -102522,7 +104187,9 @@
         "history",
         "thriller",
         "war"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 890139
     },
     {
       "id": 7880991341,
@@ -102546,7 +104213,9 @@
         "family",
         "superhero",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 333519
     },
     {
       "id": 7880991318,
@@ -102565,7 +104234,9 @@
       "genres": [
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 369289
     },
     {
       "id": 7880991270,
@@ -102586,7 +104257,9 @@
         "comedy",
         "family",
         "holiday"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 468484
     },
     {
       "id": 7880991244,
@@ -102605,7 +104278,9 @@
       "genres": [
         "science-fiction",
         "action"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 235143
     },
     {
       "id": 7880991096,
@@ -102626,7 +104301,9 @@
         "family",
         "comedy",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 595213
     },
     {
       "id": 7880991059,
@@ -102646,7 +104323,9 @@
         "crime",
         "drama",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 8.6,
+      "imdb_votes": 1601508
     },
     {
       "id": 7880990990,
@@ -102666,7 +104345,9 @@
         "fantasy",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 5.8,
+      "imdb_votes": 169612
     },
     {
       "id": 7880990975,
@@ -102688,7 +104369,9 @@
         "family",
         "drama",
         "animation"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 297720
     },
     {
       "id": 7880990956,
@@ -102708,7 +104391,9 @@
         "adventure",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 5.7,
+      "imdb_votes": 136861
     },
     {
       "id": 7880990904,
@@ -102727,7 +104412,9 @@
       "genres": [
         "action",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 626874
     },
     {
       "id": 7880990759,
@@ -102747,7 +104434,9 @@
         "drama",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 895347
     },
     {
       "id": 7880990748,
@@ -102769,7 +104458,9 @@
         "fantasy",
         "romance",
         "musical"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 512341
     },
     {
       "id": 7880990732,
@@ -102790,7 +104481,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 577332
     },
     {
       "id": 7880990709,
@@ -102810,7 +104503,9 @@
         "adventure",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 567566
     },
     {
       "id": 7880990663,
@@ -102830,7 +104525,9 @@
         "adventure",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 521604
     },
     {
       "id": 7880990649,
@@ -102852,7 +104549,9 @@
         "action",
         "family",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 188326
     },
     {
       "id": 7880990647,
@@ -102874,7 +104573,9 @@
         "comedy",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 677354
     },
     {
       "id": 7880990625,
@@ -102895,7 +104596,9 @@
         "family",
         "adventure",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 491383
     },
     {
       "id": 7880990594,
@@ -102918,7 +104621,9 @@
         "fantasy",
         "adventure",
         "music"
-      ]
+      ],
+      "imdb_rating": 6.1,
+      "imdb_votes": 34168
     },
     {
       "id": 7880990535,
@@ -102939,7 +104644,9 @@
         "horror",
         "action",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 320477
     },
     {
       "id": 7880990433,
@@ -102959,7 +104666,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 8.3,
+      "imdb_votes": 998837
     },
     {
       "id": 7880990402,
@@ -102980,7 +104689,9 @@
         "comedy",
         "family",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 334779
     },
     {
       "id": 7880990358,
@@ -103002,7 +104713,9 @@
         "fantasy",
         "family",
         "musical"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 322079
     },
     {
       "id": 7880990351,
@@ -103023,7 +104736,9 @@
         "mystery",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 578135
     },
     {
       "id": 7880990177,
@@ -103043,7 +104758,9 @@
         "thriller",
         "mystery",
         "horror"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 163633
     },
     {
       "id": 7880990127,
@@ -103062,7 +104779,9 @@
       "genres": [
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 337913
     },
     {
       "id": 7880990007,
@@ -103082,7 +104801,9 @@
         "thriller",
         "mystery",
         "horror"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 849272
     },
     {
       "id": 7880989974,
@@ -103101,7 +104822,9 @@
       "genres": [
         "drama",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 650197
     },
     {
       "id": 7880989966,
@@ -103120,7 +104843,9 @@
       "genres": [
         "horror",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 640358
     },
     {
       "id": 7880989823,
@@ -103140,7 +104865,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8.6,
+      "imdb_votes": 1313880
     },
     {
       "id": 7880989812,
@@ -103161,7 +104888,9 @@
         "science-fiction",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 198998
     },
     {
       "id": 7880989517,
@@ -103182,7 +104911,9 @@
         "animation",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 916735
     },
     {
       "id": 7880989510,
@@ -103205,7 +104936,9 @@
         "romance",
         "family",
         "musical"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 508750
     },
     {
       "id": 7880989087,
@@ -103225,7 +104958,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 690070
     },
     {
       "id": 7880989046,
@@ -103246,7 +104981,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 509402
     },
     {
       "id": 7880989041,
@@ -103265,7 +105002,9 @@
       "genres": [
         "action",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 823504
     },
     {
       "id": 7880988987,
@@ -103285,7 +105024,9 @@
         "war",
         "history",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 795015
     },
     {
       "id": 7880988884,
@@ -103305,7 +105046,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.2,
+      "imdb_votes": 191437
     },
     {
       "id": 7880988871,
@@ -103325,7 +105068,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 382190
     },
     {
       "id": 7880988804,
@@ -103346,7 +105091,9 @@
         "family",
         "comedy",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 434655
     },
     {
       "id": 7880988790,
@@ -103365,7 +105112,9 @@
       "genres": [
         "drama",
         "music"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 658972
     },
     {
       "id": 7880988781,
@@ -103387,7 +105136,9 @@
         "adventure",
         "action",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 925591
     },
     {
       "id": 7880988769,
@@ -103410,7 +105161,9 @@
         "adventure",
         "family",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 566295
     },
     {
       "id": 7880988692,
@@ -103431,7 +105184,9 @@
         "comedy",
         "family",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 468392
     },
     {
       "id": 7880988666,
@@ -103452,7 +105207,9 @@
         "comedy",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 583827
     },
     {
       "id": 7880988653,
@@ -103473,7 +105230,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 8.3,
+      "imdb_votes": 1266430
     },
     {
       "id": 7880988615,
@@ -103493,7 +105252,9 @@
         "action",
         "adventure",
         "war"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 926170
     },
     {
       "id": 7880988421,
@@ -103513,7 +105274,9 @@
         "adventure",
         "animation",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 185610
     },
     {
       "id": 7880988384,
@@ -103533,7 +105296,9 @@
         "drama",
         "romance",
         "crime"
-      ]
+      ],
+      "imdb_rating": 3.3,
+      "imdb_votes": 111156
     },
     {
       "id": 7880988117,
@@ -103553,7 +105318,9 @@
         "action",
         "drama",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 387227
     },
     {
       "id": 7880987867,
@@ -103573,7 +105340,9 @@
         "action",
         "horror",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 801726
     },
     {
       "id": 7880987746,
@@ -103593,7 +105362,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 799655
     },
     {
       "id": 7880987657,
@@ -103613,7 +105384,9 @@
         "science-fiction",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 557103
     },
     {
       "id": 7880987620,
@@ -103634,7 +105407,9 @@
         "science-fiction",
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 1115765
     },
     {
       "id": 7880987474,
@@ -103655,7 +105430,9 @@
         "science-fiction",
         "adventure",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 329836
     },
     {
       "id": 7880987413,
@@ -103676,7 +105453,9 @@
         "adventure",
         "superhero",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 615148
     },
     {
       "id": 7880987402,
@@ -103697,7 +105476,9 @@
         "family",
         "musical",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 558259
     },
     {
       "id": 7880987267,
@@ -103717,7 +105498,9 @@
         "horror",
         "drama",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 676523
     },
     {
       "id": 7880987254,
@@ -103739,7 +105522,9 @@
         "comedy",
         "science-fiction",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 644767
     },
     {
       "id": 7880987073,
@@ -103759,7 +105544,9 @@
         "adventure",
         "comedy",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 517669
     },
     {
       "id": 7880986925,
@@ -103779,7 +105566,9 @@
         "comedy",
         "family",
         "holiday"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 766228
     },
     {
       "id": 7880986831,
@@ -103800,7 +105589,9 @@
         "fantasy",
         "family",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 977026
     },
     {
       "id": 7880986810,
@@ -103820,7 +105611,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 1356848
     },
     {
       "id": 7880986791,
@@ -103839,7 +105632,9 @@
       "genres": [
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 783221
     },
     {
       "id": 7880986785,
@@ -103860,7 +105655,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 556163
     },
     {
       "id": 7880986741,
@@ -103880,7 +105677,9 @@
         "crime",
         "thriller",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 493081
     },
     {
       "id": 7880986678,
@@ -103902,7 +105701,9 @@
         "animation",
         "fantasy",
         "family"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 410362
     },
     {
       "id": 7880986673,
@@ -103922,7 +105723,9 @@
         "action",
         "superhero",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 1007061
     },
     {
       "id": 7880986664,
@@ -103943,7 +105746,9 @@
         "adventure",
         "superhero",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 726820
     },
     {
       "id": 7880986528,
@@ -103963,7 +105768,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 731728
     },
     {
       "id": 7880986465,
@@ -103982,7 +105789,9 @@
       "genres": [
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 1209292
     },
     {
       "id": 7880986352,
@@ -104002,7 +105811,9 @@
         "adventure",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 742501
     },
     {
       "id": 7880986343,
@@ -104022,7 +105833,9 @@
         "adventure",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.2,
+      "imdb_votes": 390939
     },
     {
       "id": 7880986284,
@@ -104043,7 +105856,9 @@
         "family",
         "drama",
         "musical"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 1288595
     },
     {
       "id": 7880986216,
@@ -104064,7 +105879,9 @@
         "comedy",
         "family",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 1100579
     },
     {
       "id": 7880986135,
@@ -104086,7 +105903,9 @@
         "fantasy",
         "family",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 568505
     },
     {
       "id": 7880986056,
@@ -104106,7 +105925,9 @@
         "mystery",
         "action",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 714836
     },
     {
       "id": 7880985768,
@@ -104127,7 +105948,9 @@
         "crime",
         "drama",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 1758891
     },
     {
       "id": 7880985609,
@@ -104147,7 +105970,9 @@
         "adventure",
         "comedy",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 329107
     },
     {
       "id": 7880985593,
@@ -104168,7 +105993,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 292594
     },
     {
       "id": 7880985568,
@@ -104190,7 +106017,9 @@
         "family",
         "drama",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 941562
     },
     {
       "id": 7880983892,
@@ -104210,7 +106039,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 430094
     },
     {
       "id": 7880983805,
@@ -104230,7 +106061,9 @@
         "action",
         "adventure",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 263771
     },
     {
       "id": 7880983771,
@@ -104252,7 +106085,9 @@
         "superhero",
         "science-fiction",
         "romance"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 816659
     },
     {
       "id": 7880983154,
@@ -104275,7 +106110,9 @@
         "comedy",
         "fantasy",
         "musical"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 226038
     },
     {
       "id": 7880982761,
@@ -104295,7 +106132,9 @@
         "horror",
         "thriller",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 719212
     },
     {
       "id": 7880982710,
@@ -104316,7 +106155,9 @@
         "action",
         "superhero",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 766126
     },
     {
       "id": 7880982630,
@@ -104337,7 +106178,9 @@
         "adventure",
         "superhero",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 795658
     },
     {
       "id": 7880982496,
@@ -104358,7 +106201,9 @@
         "comedy",
         "family",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 8.3,
+      "imdb_votes": 1210090
     },
     {
       "id": 7880982425,
@@ -104378,7 +106223,9 @@
         "action",
         "science-fiction",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 267507
     },
     {
       "id": 7880982123,
@@ -104400,7 +106247,9 @@
         "adventure",
         "music",
         "holiday"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 738216
     },
     {
       "id": 7880981807,
@@ -104420,7 +106269,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6.5,
+      "imdb_votes": 508017
     },
     {
       "id": 7880981452,
@@ -104440,7 +106291,9 @@
         "action",
         "science-fiction",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 6.3,
+      "imdb_votes": 274154
     },
     {
       "id": 7880981420,
@@ -104460,7 +106313,9 @@
         "thriller",
         "science-fiction",
         "horror"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 333136
     },
     {
       "id": 7880981251,
@@ -104480,7 +106335,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 763357
     },
     {
       "id": 7880981238,
@@ -104500,7 +106357,9 @@
         "action",
         "adventure",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 786782
     },
     {
       "id": 7880981035,
@@ -104519,7 +106378,9 @@
       "genres": [
         "horror",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 84443
     },
     {
       "id": 7880981009,
@@ -104540,7 +106401,9 @@
         "action",
         "adventure",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 484378
     },
     {
       "id": 7880978943,
@@ -104560,7 +106423,9 @@
         "thriller",
         "action",
         "crime"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 236027
     },
     {
       "id": 7880978763,
@@ -104580,7 +106445,9 @@
         "action",
         "crime",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 476320
     },
     {
       "id": 7880977607,
@@ -107010,7 +108877,9 @@
         "animation",
         "family",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 1353190
     },
     {
       "id": 7879264744,
@@ -107030,7 +108899,9 @@
         "comedy",
         "crime",
         "mystery"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 899826
     },
     {
       "id": 7879264706,
@@ -107050,7 +108921,9 @@
         "crime",
         "thriller",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.3,
+      "imdb_votes": 1741568
     },
     {
       "id": 7879263519,
@@ -107070,7 +108943,9 @@
         "science-fiction",
         "romance",
         "drama"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 509711
     },
     {
       "id": 7879263451,
@@ -107090,7 +108965,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 1230244
     },
     {
       "id": 7879263352,
@@ -107111,7 +108988,9 @@
         "crime",
         "thriller",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 2043255
     },
     {
       "id": 7879263312,
@@ -107130,7 +109009,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 848465
     },
     {
       "id": 7879263216,
@@ -107151,7 +109032,9 @@
         "animation",
         "comedy",
         "family"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 655553
     },
     {
       "id": 7879263179,
@@ -107171,7 +109054,9 @@
         "action",
         "thriller",
         "crime"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 584129
     },
     {
       "id": 7879263120,
@@ -107191,7 +109076,9 @@
         "comedy",
         "crime",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.2,
+      "imdb_votes": 1843965
     },
     {
       "id": 7879263071,
@@ -107210,7 +109097,9 @@
       "genres": [
         "fantasy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 549348
     },
     {
       "id": 7879262680,
@@ -107232,7 +109121,9 @@
         "family",
         "musical",
         "fantasy"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 725973
     },
     {
       "id": 7879262673,
@@ -107252,7 +109143,9 @@
         "science-fiction",
         "adventure",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 1039147
     },
     {
       "id": 7879261997,
@@ -107272,7 +109165,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 1524139
     },
     {
       "id": 7879261462,
@@ -107293,7 +109188,9 @@
         "science-fiction",
         "drama",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8.1,
+      "imdb_votes": 950277
     },
     {
       "id": 7879260137,
@@ -107313,7 +109210,9 @@
         "science-fiction",
         "superhero",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 622706
     },
     {
       "id": 7879259724,
@@ -107334,7 +109233,9 @@
         "adventure",
         "superhero",
         "comedy"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 470804
     },
     {
       "id": 7879259692,
@@ -107355,7 +109256,9 @@
         "action",
         "adventure",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 5.3,
+      "imdb_votes": 317519
     },
     {
       "id": 7879259676,
@@ -107376,7 +109279,9 @@
         "comedy",
         "fantasy",
         "action"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 422073
     },
     {
       "id": 7879259666,
@@ -107397,7 +109302,9 @@
         "superhero",
         "adventure",
         "action"
-      ]
+      ],
+      "imdb_rating": 6.8,
+      "imdb_votes": 563972
     },
     {
       "id": 7879259662,
@@ -107418,7 +109325,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6,
+      "imdb_votes": 513255
     },
     {
       "id": 7879259128,
@@ -107439,7 +109348,9 @@
         "superhero",
         "fantasy",
         "action"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 746164
     },
     {
       "id": 7879259114,
@@ -107460,7 +109371,9 @@
         "fantasy",
         "superhero",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 5.9,
+      "imdb_votes": 771355
     },
     {
       "id": 7879258600,
@@ -107481,7 +109394,9 @@
         "adventure",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.4,
+      "imdb_votes": 803936
     },
     {
       "id": 7879258087,
@@ -107502,7 +109417,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 882525
     },
     {
       "id": 7879257897,
@@ -107775,7 +109692,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 688638
     },
     {
       "id": 7879257734,
@@ -108363,7 +110282,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 1516623
     },
     {
       "id": 7879257580,
@@ -108384,7 +110305,9 @@
         "adventure",
         "superhero",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 1430903
     },
     {
       "id": 7879257565,
@@ -108405,7 +110328,9 @@
         "science-fiction",
         "action",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 513777
     },
     {
       "id": 7879257479,
@@ -108427,7 +110352,9 @@
         "science-fiction",
         "comedy",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 924135
     },
     {
       "id": 7879257246,
@@ -108448,7 +110375,9 @@
         "adventure",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.5,
+      "imdb_votes": 907691
     },
     {
       "id": 7879257188,
@@ -108469,7 +110398,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 851001
     },
     {
       "id": 7879257030,
@@ -108490,7 +110421,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 935857
     },
     {
       "id": 7879256996,
@@ -108511,7 +110444,9 @@
         "science-fiction",
         "adventure",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.8,
+      "imdb_votes": 961037
     },
     {
       "id": 7879256893,
@@ -108532,7 +110467,9 @@
         "science-fiction",
         "adventure",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.2,
+      "imdb_votes": 803231
     },
     {
       "id": 7879256802,
@@ -108553,7 +110490,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 1034843
     },
     {
       "id": 7879256260,
@@ -108574,7 +110513,9 @@
         "superhero",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.6,
+      "imdb_votes": 856399
     },
     {
       "id": 7879256069,
@@ -108595,7 +110536,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.7,
+      "imdb_votes": 999971
     },
     {
       "id": 7879255936,
@@ -108616,7 +110559,9 @@
         "adventure",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 800430
     },
     {
       "id": 7879255685,
@@ -108637,7 +110582,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 993475
     },
     {
       "id": 7879255639,
@@ -108658,7 +110605,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 1596965
     },
     {
       "id": 7879255513,
@@ -108679,7 +110628,9 @@
         "adventure",
         "fantasy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7,
+      "imdb_votes": 993576
     },
     {
       "id": 7879255385,
@@ -108700,7 +110651,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 583791
     },
     {
       "id": 7879255370,
@@ -108721,7 +110674,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 967506
     },
     {
       "id": 7879255220,
@@ -108742,7 +110697,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 7.9,
+      "imdb_votes": 1262744
     },
     {
       "id": 7879255186,
@@ -108763,7 +110720,9 @@
         "action",
         "adventure",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.7,
+      "imdb_votes": 680685
     },
     {
       "id": 7879255036,
@@ -108784,7 +110743,9 @@
         "adventure",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 6.9,
+      "imdb_votes": 998288
     },
     {
       "id": 7879254084,
@@ -108804,7 +110765,9 @@
         "comedy",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.1,
+      "imdb_votes": 503092
     },
     {
       "id": 7879252977,
@@ -109069,7 +111032,9 @@
         "animation",
         "science-fiction",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8.4,
+      "imdb_votes": 828277
     },
     {
       "id": 7879252429,
@@ -109089,7 +111054,9 @@
         "action",
         "adventure",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 6.6,
+      "imdb_votes": 497140
     },
     {
       "id": 7879252334,
@@ -109109,7 +111076,9 @@
         "adventure",
         "science-fiction",
         "action"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 1396261
     },
     {
       "id": 7879245222,
@@ -109130,7 +111099,9 @@
         "adventure",
         "comedy",
         "superhero"
-      ]
+      ],
+      "imdb_rating": 8,
+      "imdb_votes": 1282244
     },
     {
       "id": 7879245110,
@@ -109149,7 +111120,9 @@
       "genres": [
         "action",
         "thriller"
-      ]
+      ],
+      "imdb_rating": 7.4,
+      "imdb_votes": 411908
     },
     {
       "id": 7879244589,
@@ -109169,7 +111142,9 @@
         "action",
         "thriller",
         "science-fiction"
-      ]
+      ],
+      "imdb_rating": 7.3,
+      "imdb_votes": 719836
     },
     {
       "id": 7879243326,
@@ -109189,7 +111164,9 @@
         "action",
         "science-fiction",
         "crime"
-      ]
+      ],
+      "imdb_rating": 8.8,
+      "imdb_votes": 2897583
     },
     {
       "id": 7879243313,
@@ -109209,7 +111186,9 @@
         "comedy",
         "thriller",
         "drama"
-      ]
+      ],
+      "imdb_rating": 8.5,
+      "imdb_votes": 1213827
     },
     {
       "id": 7879243297,
@@ -109229,7 +111208,9 @@
         "science-fiction",
         "drama",
         "adventure"
-      ]
+      ],
+      "imdb_rating": 8.7,
+      "imdb_votes": 2645054
     },
     {
       "id": 7879241802,
@@ -109250,7 +111231,9 @@
         "thriller",
         "superhero",
         "crime"
-      ]
+      ],
+      "imdb_rating": 9.1,
+      "imdb_votes": 3258967
     }
   ]
 }

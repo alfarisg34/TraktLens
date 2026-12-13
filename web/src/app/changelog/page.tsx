@@ -37,7 +37,7 @@ export default function ChangelogPage() {
             <span className="text-[11px] text-[#768496] font-medium hidden sm:inline">Versi Sistem Aktif:</span>
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#ed1c24]/10 text-[#ed1c24] border border-[#ed1c24]/30 shadow-sm shadow-[#ed1c24]/20">
               <Tag className="w-3 h-3" />
-              <span>v0.3.0</span>
+              <span>v0.4.0</span>
             </div>
           </div>
         </div>
@@ -88,6 +88,49 @@ export default function ChangelogPage() {
         {/* Tab Content: Rilis Versi Resmi */}
         {activeTab === 'releases' && (
           <div className="space-y-8">
+            {/* Version Block v0.4.0 */}
+            <article className="bg-[#121622] border border-[#1d2537] rounded-xl p-6 sm:p-8 space-y-6 shadow-xl shadow-black/40 relative overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1b2234] pb-5">
+                <div className="flex items-center gap-3">
+                  <span className="text-lg sm:text-xl font-black text-white px-3 py-1 rounded-lg bg-[#ed1c24] shadow-md shadow-[#ed1c24]/30">
+                    v0.4.0
+                  </span>
+                  <div>
+                    <h2 className="text-base font-bold text-white">Version 0.4.0 (3D Flip Cards, IMDb &amp; Cast, &amp; UX Hardening)</h2>
+                    <div className="flex items-center gap-2 text-xs text-[#7e8d9f] mt-0.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#8e9cae]" />
+                      <span>2026-12-13</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Verified Build</span>
+                </div>
+              </div>
+
+              <div className="space-y-3">
+                <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <Code2 className="w-3 h-3" />
+                  <span>FEAT &amp; UI/UX</span>
+                </span>
+                <ul className="space-y-2 text-xs text-[#a4b3c4] leading-relaxed list-disc list-inside pl-1">
+                  <li>
+                    <strong className="text-white">Kartu Media 3D Flip Interaktif</strong>: Mendukung hover desktop, keyboard <code className="text-indigo-300">focus-within</code>, tap-to-flip mobile, dan menu konteks fungsional (<code className="text-indigo-300">⋮</code>).
+                  </li>
+                  <li>
+                    <strong className="text-white">Top 3 Pemeran Utama &amp; Rating IMDb</strong>: Endpoint <code className="text-indigo-300">/api/cast</code> (nama asli + karakter), seksi Top 3 IMDb Tertinggi/Terendah, auto-fetch rating IMDb saat sync, dan tombol <strong className="text-amber-300">Update IMDb</strong>.
+                  </li>
+                  <li>
+                    <strong className="text-white">Filter Interaktif Ritme 7 Hari &amp; Jam Emas (WIB)</strong>: Klik batang hari atau kuadran waktu untuk memfilter daftar tontonan seketika.
+                  </li>
+                  <li>
+                    <strong className="text-white">Audit UI/UX P0–P2 &amp; Performa</strong>: Skeleton loading, modal konfirmasi &amp; toast dark-mode, kontras WCAG AA, animasi slide Filter Drawer, pagination client-side (<code className="text-indigo-300">60</code> item/batch), dan modularisasi komponen.
+                  </li>
+                </ul>
+              </div>
+            </article>
+
             {/* Version Block v0.3.0 */}
             <article className="bg-[#121622] border border-[#1d2537] rounded-xl p-6 sm:p-8 space-y-6 shadow-xl shadow-black/40 relative overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1b2234] pb-5">

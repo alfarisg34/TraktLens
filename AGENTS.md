@@ -72,13 +72,17 @@ trakt.tv-extention/
 │   ├── src/
 │   │   ├── app/
 │   │   │   ├── api/
-│   │   │   │   ├── sync/route.ts      # Endpoint penerima sinkronisasi POST
-│   │   │   │   └── history/route.ts   # Endpoint riwayat & metrik GET
-│   │   │   ├── globals.css            # Tailwind CSS v4 & custom tokens
-│   │   │   ├── layout.tsx             # Root layout & metadata TraktLens
-│   │   │   └── page.tsx               # Komponen Dashboard utama
+│   │   │   │   ├── sync/route.ts          # Endpoint penerima sinkronisasi POST (+ auto-fetch IMDb)
+│   │   │   │   ├── history/route.ts       # Endpoint riwayat, metrik GET, & hapus DELETE
+│   │   │   │   ├── cast/route.ts          # Endpoint Top 3 pemeran utama dari Trakt
+│   │   │   │   └── imdb-refresh/route.ts  # Endpoint refresh rating IMDb dataset resmi
+│   │   │   ├── changelog/page.tsx         # Halaman Release Notes & SemVer
+│   │   │   ├── globals.css                # Tailwind CSS v4 & custom tokens
+│   │   │   ├── layout.tsx                 # Root layout & metadata TraktLens
+│   │   │   └── page.tsx                   # Halaman Dashboard utama
+│   │   ├── components/                    # Komponen UI modular (WatchCard, FlipHighlightCard, RecapCard, FilterDrawer, dll.)
 │   │   └── lib/
-│   │       └── db.ts                  # Adaptor Neon PostgreSQL / Local File
+│   │       └── db.ts                      # Adaptor Neon PostgreSQL / Local File
 │   ├── .data/
 │   │   └── history.json               # Tempat data tontonan lokal offline
 │   └── next.config.ts                 # Konfigurasi Turbopack & remote image
