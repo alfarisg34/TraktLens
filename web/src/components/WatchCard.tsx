@@ -129,7 +129,7 @@ export function WatchCard({
             <div className="absolute inset-0 bg-gradient-to-tr from-[#09090b] via-[#09090b]/70 to-transparent" />
 
             {/* Top-Right Action Buttons */}
-            <div className="absolute top-2 right-11 flex items-center gap-1 z-10">
+            <div className="absolute top-2 right-11 flex items-center gap-1 z-20">
               <a
                 href={traktUrl}
                 target="_blank"
@@ -155,31 +155,36 @@ export function WatchCard({
               </button>
             </div>
 
-            {/* Top-Left Cast List (Top 3 Pemeran) */}
-            {castList && castList.length > 0 && (
-              <div className="absolute top-2 left-2.5 right-28 z-10 space-y-1 pointer-events-none">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-purple-300 block">
-                  Pemeran Utama
-                </span>
-                {castList.map((actor, i) => (
-                  <div key={actor.name + i} className="leading-tight">
-                    <div className="text-[11px] font-semibold text-white truncate">{actor.name}</div>
-                    {actor.character && actor.character !== '-' && (
-                      <div className="text-[11px] text-[#94a3b8] truncate">{actor.character}</div>
-                    )}
-                  </div>
-                ))}
-              </div>
-            )}
+            {/* Konten Sisi Belakang dalam 1 Flex Column agar tidak pernah tumpang tindih */}
+            <div className="absolute inset-0 p-2.5 flex flex-col justify-between z-10 pointer-events-none">
+              {/* Top-Left Cast List (Top 3 Pemeran) */}
+              {castList && castList.length > 0 ? (
+                <div className="pr-24 space-y-0.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-purple-300 block">
+                    Pemeran Utama
+                  </span>
+                  {castList.map((actor, i) => (
+                    <div key={actor.name + i} className="leading-[1.15]">
+                      <div className="text-[11px] font-semibold text-white truncate">{actor.name}</div>
+                      {actor.character && actor.character !== '-' && (
+                        <div className="text-[10px] text-[#94a3b8] truncate">{actor.character}</div>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <div />
+              )}
 
-            {/* Bottom-Left Metadata */}
-            <div className="absolute bottom-2.5 left-2.5 right-2.5 flex flex-col items-start gap-1.5 z-10">
-              <span className="text-xs font-medium text-[#cbd5e1] drop-shadow">
-                {primaryGenre}
-                {item.runtime_minutes > 0 ? ` • ${item.runtime_minutes} mnt` : ''}
-              </span>
-              <div className="bg-black/90 px-2.5 py-1 rounded-md text-[11px] font-bold text-white border border-white/10 shadow-sm">
-                {relativeDayStr} pukul {watchTimeStr}
+              {/* Bottom Bar Metadata: Waktu + Genre & Durasi sejajar */}
+              <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/10">
+                <div className="bg-black/90 px-2 py-0.5 rounded-md text-[11px] font-bold text-white border border-white/10 shadow-sm truncate">
+                  {relativeDayStr} pukul {watchTimeStr}
+                </div>
+                <span className="text-[11px] font-medium text-[#cbd5e1] drop-shadow shrink-0">
+                  {primaryGenre}
+                  {item.runtime_minutes > 0 ? ` • ${item.runtime_minutes} mnt` : ''}
+                </span>
               </div>
             </div>
           </div>

@@ -46,6 +46,14 @@ Setiap catatan rilis dikelompokkan ke dalam label-label terstandarisasi:
 
 ## 🚀 Riwayat Rilis Resmi
 
+### [v0.4.1] — 2026-12-13
+> **Perbaikan Tata Letak Sisi Belakang Kartu 16:9 (`WatchCard`)**
+
+#### `FIX` (Perbaikan Bug & Tata Letak)
+* **Anti-Overlap Sisi Belakang `WatchCard`**: Mengubah posisi daftar *Pemeran Utama* dan metadata waktu/genre di sisi belakang kartu 16:9 menjadi tata letak `flex-col justify-between` dengan baris bawah sejajar (`Hari ini pukul 18.12` + `Drama • 42 mnt`) agar tidak pernah tumpang tindih.
+
+---
+
 ### [v0.4.0] — 2026-12-13
 > **3D Flip Cards (Hover, Tap, Keyboard), Rating IMDb Resmi & Auto-Fetch, Top 3 Pemeran Utama, Filter Interaktif Ritme/Jam, dan Audit UI/UX P0–P2**
 
