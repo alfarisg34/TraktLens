@@ -424,3 +424,114 @@ export async function updateImdbRatings(ratingsMap: Record<string, { rating: num
     return await operation;
   }
 }
+
+export interface CachedCastPerson {
+  name: string;
+  slug: string;
+  gender: 'male' | 'female' | 'unknown';
+  headshot: string | null;
+  character?: string | null;
+}
+
+const LOCAL_PEOPLE_CACHE_FILE = path.join(LOCAL_DATA_DIR, 'people-cache.json');
+let peopleCacheWriteQueue: Promise<any> = Promise.resolve();
+
+function readLocalPeopleCache(): Record<string, CachedCastPerson[]> {
+  try {
+    if (!fs.existsSync(LOCAL_DATA_DIR)) {
+      fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(LOCAL_PEOPLE_CACHE_FILE)) return {};
+    const raw = fs.readFileSync(LOCAL_PEOPLE_CACHE_FILE, 'utf-8');
+    return raw && raw.trim() ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+async function writeLocalPeopleCache(cacheMap: Record<string, CachedCastPerson[]>): Promise<void> {
+  if (!fs.existsSync(LOCAL_DATA_DIR)) {
+    fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
+  }
+  const tempFile = path.join(LOCAL_DATA_DIR, `.tmp_people_${Date.now()}_${Math.random().toString(36).slice(2)}.json`);
+  fs.writeFileSync(tempFile, JSON.stringify(cacheMap), 'utf-8');
+  try {
+    fs.copyFileSync(tempFile, LOCAL_PEOPLE_CACHE_FILE);
+    try { fs.unlinkSync(tempFile); } catch {}
+  } catch {
+    try { fs.unlinkSync(tempFile); } catch {}
+    fs.writeFileSync(LOCAL_PEOPLE_CACHE_FILE, JSON.stringify(cacheMap), 'utf-8');
+  }
+}
+
+let castSchemaInitialized = false;
+async function ensureCastCacheSchema(sql: NeonQueryFunction<false, false>) {
+  if (castSchemaInitialized) return;
+  await sql`
+    CREATE TABLE IF NOT EXISTS media_cast_cache (
+      media_key TEXT PRIMARY KEY,
+      cast_json JSONB NOT NULL,
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `;
+  castSchemaInitialized = true;
+}
+
+export async function getMediaCastCache(keys: string[]): Promise<Record<string, CachedCastPerson[]>> {
+  if (keys.length === 0) return {};
+  const sql = getDb();
+  if (sql) {
+    await ensureCastCacheSchema(sql);
+    const result: Record<string, CachedCastPerson[]> = {};
+    const CHUNK = 400;
+    for (let i = 0; i < keys.length; i += CHUNK) {
+      const slice = keys.slice(i, i + CHUNK);
+      const rows = await sql`
+        SELECT media_key, cast_json
+        FROM media_cast_cache
+        WHERE media_key = ANY(${slice})
+      `;
+      for (const row of rows) {
+        result[row.media_key] = Array.isArray(row.cast_json) ? row.cast_json : [];
+      }
+    }
+    return result;
+  } else {
+    const all = readLocalPeopleCache();
+    const result: Record<string, CachedCastPerson[]> = {};
+    for (const k of keys) {
+      if (all[k]) result[k] = all[k];
+    }
+    return result;
+  }
+}
+
+export async function saveMediaCastCache(entries: Record<string, CachedCastPerson[]>): Promise<void> {
+  const pairs = Object.entries(entries);
+  if (pairs.length === 0) return;
+  const sql = getDb();
+  if (sql) {
+    await ensureCastCacheSchema(sql);
+    const CONCURRENCY = 20;
+    for (let i = 0; i < pairs.length; i += CONCURRENCY) {
+      const batch = pairs.slice(i, i + CONCURRENCY);
+      await Promise.all(
+        batch.map(([mediaKey, castList]) => sql`
+          INSERT INTO media_cast_cache (media_key, cast_json, updated_at)
+          VALUES (${mediaKey}, ${JSON.stringify(castList)}::jsonb, NOW())
+          ON CONFLICT (media_key) DO UPDATE SET
+            cast_json = EXCLUDED.cast_json,
+            updated_at = NOW();
+        `)
+      );
+    }
+  } else {
+    const operation = peopleCacheWriteQueue.then(async () => {
+      const current = readLocalPeopleCache();
+      Object.assign(current, entries);
+      await writeLocalPeopleCache(current);
+    });
+    peopleCacheWriteQueue = operation.catch(() => {});
+    await operation;
+  }
+}

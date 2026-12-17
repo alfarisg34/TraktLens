@@ -46,6 +46,23 @@ Setiap catatan rilis dikelompokkan ke dalam label-label terstandarisasi:
 
 ## 🚀 Riwayat Rilis Resmi
 
+### [v0.5.0] — 2026-12-17
+> **Ritme Menonton 12 Bulan Interaktif, Top 3 Actor & Top 3 Actress (`1 Serial = 1 Judul`), Animasi 3D Flip Pemeran, & Cache Dual-Storage**
+
+#### `FEAT` (Fitur Baru)
+* **Ritme Menonton 12 Bulan (Jan–Des)**:
+  * Menambahkan metrik `monthOfYearStats` & `busiestMonth` berbasis zona waktu WIB di `/api/history`.
+  * Grafik batang 12 bulan interaktif penuh lebar di dashboard: klik salah satu bulan untuk memfilter daftar tontonan sesuai bulan tersebut.
+* **Top 3 Actor & Top 3 Actress (`GET /api/top-people`)**:
+  * Menghitung peringkat 3 aktor (`male`) dan 3 aktris (`female`) teratas dari 10 pemeran utama per judul di Trakt API (`/people?extended=full`), dengan aturan **1 Serial = 1 Judul Besar** (deduplikasi berdasarkan `show_slug`).
+  * Menampilkan foto potret `2:3`, peringkat `#1`–`#3`, total judul (`X Film • Y Serial`), peran karakter (`sbg. <Nama Karakter>`), serta fitur **klik kartu untuk memfilter** seluruh film & serial bersama pemeran tersebut.
+
+#### `UI` & `PERF` (Antarmuka & Cache Dual-Storage)
+* **Kartu Pemeran 3D Flip**: Animasi `rotateY(180deg)` saat hover/focus yang menampilkan daftar film/serial beserta peran karakter di sisi belakang kartu dan tautan ke profil Trakt.
+* **Cache Pemeran Dual-Storage (`media_cast_cache` / `.data/people-cache.json`)**: Pengindeksan bertahap (`40` judul/batch) yang tersimpan permanen di Neon PostgreSQL maupun file lokal sehingga refresh halaman melanjutkan sisa judul tanpa mengulang dari awal.
+
+---
+
 ### [v0.4.1] — 2026-12-13
 > **Perbaikan Tata Letak Sisi Belakang Kartu 16:9 (`WatchCard`)**
 

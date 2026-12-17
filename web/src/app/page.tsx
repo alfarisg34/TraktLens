@@ -37,10 +37,12 @@ import {
   ArrowRight,
   Trash2,
   LayoutGrid,
-  AlertTriangle
+  AlertTriangle,
+  Users
 } from 'lucide-react';
 import {
   CastMember,
+  TopPersonStat,
   WatchItem,
   RecapItem,
   SummaryData,
@@ -118,7 +120,18 @@ export default function Dashboard() {
   const [expandedShowKey, setExpandedShowKey] = useState<string | null>(null);
   const [visibleLimit, setVisibleLimit] = useState<number>(60);
   const [selectedDayOfWeek, setSelectedDayOfWeek] = useState<number | null>(null);
+  const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedTimeBucket, setSelectedTimeBucket] = useState<'morning' | 'afternoon' | 'evening' | 'night' | null>(null);
+  const [selectedPerson, setSelectedPerson] = useState<TopPersonStat | null>(null);
+  const [topActors, setTopActors] = useState<TopPersonStat[]>([]);
+  const [topActresses, setTopActresses] = useState<TopPersonStat[]>([]);
+  const [topPeopleProgress, setTopPeopleProgress] = useState<{ cached: number; total: number; isComplete: boolean }>({
+    cached: 0,
+    total: 0,
+    isComplete: true,
+  });
+  const [topPeopleLoading, setTopPeopleLoading] = useState(false);
+  const topPeopleGenRef = useRef(0);
   const mediaSectionRef = useRef<HTMLElement | null>(null);
 
   const scrollToMediaList = () => {
@@ -226,6 +239,65 @@ export default function Dashboard() {
     fetchHistory();
   }, [startDate, endDate, typeFilter, selectedGenre, durationFilter, sortOrder]);
 
+  useEffect(() => {
+    const gen = ++topPeopleGenRef.current;
+    const params = new URLSearchParams();
+    if (startDate) params.append('startDate', startDate);
+    if (endDate) params.append('endDate', endDate);
+    if (typeFilter !== 'all') params.append('type', typeFilter);
+    if (selectedGenre !== 'all') params.append('genre', selectedGenre);
+    if (durationFilter === 'short') {
+      params.append('maxRuntime', '30');
+    } else if (durationFilter === 'medium') {
+      params.append('minRuntime', '31');
+      params.append('maxRuntime', '90');
+    } else if (durationFilter === 'long') {
+      params.append('minRuntime', '91');
+    }
+
+    const qs = params.toString();
+    let stalledRetries = 0;
+    let lastCached = -1;
+
+    const loadBatch = async () => {
+      if (gen !== topPeopleGenRef.current) return;
+      setTopPeopleLoading(true);
+      try {
+        const res = await fetch(`/api/top-people?${qs}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (gen !== topPeopleGenRef.current || !data.success) return;
+
+        setTopActors(data.topActors || []);
+        setTopActresses(data.topActresses || []);
+        setTopPeopleProgress({
+          cached: data.cachedTitles || 0,
+          total: data.totalTitles || 0,
+          isComplete: Boolean(data.isComplete),
+        });
+
+        if (!data.isComplete) {
+          if ((data.cachedTitles || 0) > lastCached) {
+            lastCached = data.cachedTitles || 0;
+            stalledRetries = 0;
+            setTimeout(loadBatch, 150);
+          } else if (stalledRetries < 2) {
+            stalledRetries++;
+            setTimeout(loadBatch, 800);
+          } else {
+            setTopPeopleLoading(false);
+          }
+        } else {
+          setTopPeopleLoading(false);
+        }
+      } catch {
+        if (gen === topPeopleGenRef.current) setTopPeopleLoading(false);
+      }
+    };
+
+    loadBatch();
+  }, [startDate, endDate, typeFilter, selectedGenre, durationFilter]);
+
   const handlePreset = (p: 'all' | '7d' | '30d') => {
     setPreset(p);
     const now = new Date();
@@ -280,7 +352,9 @@ export default function Dashboard() {
     setPreset('all');
     setSearchQuery('');
     setSelectedDayOfWeek(null);
+    setSelectedMonth(null);
     setSelectedTimeBucket(null);
+    setSelectedPerson(null);
   };
 
   const handleConfirmDelete = async () => {
@@ -326,9 +400,10 @@ export default function Dashboard() {
     return preset.startsWith('year-') ? parseInt(preset.replace('year-', ''), 10) : null;
   }, [preset]);
 
-  // Filter items by search query + klik Hari (Ritme 7 Hari) + klik Jam (Jam Emas WIB)
+  // Filter items by search query + klik Hari (Ritme 7 Hari) + klik Bulan + klik Jam + klik Pemeran
   const filteredItems = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
+    const personKeySet = selectedPerson ? new Set(selectedPerson.mediaKeys || []) : null;
     return items.filter(it => {
       if (q) {
         const matchQ =
@@ -338,11 +413,19 @@ export default function Dashboard() {
         if (!matchQ) return false;
       }
 
-      if (selectedDayOfWeek !== null || selectedTimeBucket !== null) {
+      if (personKeySet) {
+        const mediaKey = it.type === 'movie' ? `movie:${it.slug}` : `show:${it.show_slug || it.slug}`;
+        if (!personKeySet.has(mediaKey)) return false;
+      }
+
+      if (selectedDayOfWeek !== null || selectedMonth !== null || selectedTimeBucket !== null) {
         const d = new Date(it.watched_at);
         if (isNaN(d.getTime())) return false;
         const wibDate = new Date(d.getTime() + 7 * 3600 * 1000);
         if (selectedDayOfWeek !== null && wibDate.getUTCDay() !== selectedDayOfWeek) {
+          return false;
+        }
+        if (selectedMonth !== null && wibDate.getUTCMonth() !== selectedMonth) {
           return false;
         }
         if (selectedTimeBucket !== null) {
@@ -356,7 +439,7 @@ export default function Dashboard() {
 
       return true;
     });
-  }, [items, searchQuery, selectedDayOfWeek, selectedTimeBucket]);
+  }, [items, searchQuery, selectedDayOfWeek, selectedMonth, selectedTimeBucket, selectedPerson]);
 
   // Reset visibleLimit saat filter / mode berubah agar rendering tetap ringan
   useEffect(() => {
@@ -1275,7 +1358,7 @@ export default function Dashboard() {
                               <span className={`text-[11px] font-bold ${isSelected || isPeak ? 'text-purple-300' : 'text-[#8e9cae]'} group-hover/bar:text-white transition`}>
                                 {d.count}
                               </span>
-                              <div className="w-full bg-[#0a0d14] rounded-t overflow-hidden flex flex-col justify-end h-16 border border-[#182030]">
+                              <div className="w-full bg-[#0a0d14] rounded-t-md overflow-hidden flex flex-col justify-end h-28 sm:h-36 border border-[#182030]">
                                 <div 
                                   className={`w-full rounded-t transition-all duration-700 ${
                                     isSelected
@@ -1433,6 +1516,270 @@ export default function Dashboard() {
                       </div>
                     </div>
                   ) : null}
+                </div>
+
+                {/* 6b. Ritme Menonton Bulanan (Januari - Desember Chart) */}
+                {funFacts.monthOfYearStats && funFacts.monthOfYearStats.length > 0 && funFacts.busiestMonth && (
+                  <div className="md:col-span-2 lg:col-span-3 bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-purple-500/50 transition shadow-lg shadow-black/20 group">
+                    <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
+                        <BarChart3 className="w-3.5 h-3.5 text-purple-400" />
+                        <span>Ritme Menonton 12 Bulan</span>
+                      </span>
+                      <span className="text-[11px] text-purple-300 font-medium bg-purple-500/10 px-2 py-0.5 rounded border border-purple-500/20">
+                        Puncak: {funFacts.busiestMonth.month} ({funFacts.busiestMonth.percent ?? 0}%)
+                      </span>
+                    </div>
+
+                    <div className="space-y-3 flex-1 flex flex-col justify-between">
+                      {/* Mini Bar Chart 12 Bulan (Klik salah satu bulan untuk filter) */}
+                      <div className="grid grid-cols-6 sm:grid-cols-12 gap-1.5 sm:gap-2 h-auto sm:h-52 pt-3 px-1">
+                        {funFacts.monthOfYearStats.map((m) => {
+                          const isPeak = m.fullName === funFacts.busiestMonth?.month && m.count > 0;
+                          const isSelected = selectedMonth === m.monthIdx;
+                          return (
+                            <button
+                              key={m.shortName}
+                              type="button"
+                              aria-pressed={isSelected}
+                              title={`Klik untuk tampilkan tontonan bulan ${m.fullName} (${m.count})`}
+                              onClick={() => {
+                                const next = isSelected ? null : m.monthIdx;
+                                setSelectedMonth(next);
+                                if (next !== null) scrollToMediaList();
+                              }}
+                              className={`flex flex-col items-center gap-1.5 h-full justify-end group/bar cursor-pointer rounded-lg px-1 py-1 transition ${
+                                isSelected ? 'bg-purple-500/15 ring-1 ring-purple-400' : 'hover:bg-[#161d2d]'
+                              }`}
+                            >
+                              <span className={`text-[11px] font-bold ${isSelected || isPeak ? 'text-purple-300' : 'text-[#8e9cae]'} group-hover/bar:text-white transition`}>
+                                {m.count}
+                              </span>
+                              <div className="w-full bg-[#0a0d14] rounded-t-md overflow-hidden flex flex-col justify-end h-28 sm:h-36 border border-[#182030]">
+                                <div
+                                  className={`w-full rounded-t transition-all duration-700 ${
+                                    isSelected
+                                      ? 'bg-gradient-to-t from-[#ed1c24] to-purple-500 shadow-md shadow-[#ed1c24]/40'
+                                      : isPeak
+                                        ? 'bg-gradient-to-t from-purple-600 to-indigo-400 shadow-md shadow-purple-500/40'
+                                        : 'bg-gradient-to-t from-[#1b2234] to-[#2b374e] group-hover/bar:from-purple-900 group-hover/bar:to-purple-500'
+                                  }`}
+                                  style={{ height: `${m.count > 0 ? m.relativeHeight : 4}%` }}
+                                />
+                              </div>
+                              <span className={`text-[11px] font-semibold ${isSelected ? 'text-white font-bold' : isPeak ? 'text-purple-400 font-bold' : 'text-[#94a3b8]'}`}>
+                                {m.shortName}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <div className="text-[11px] text-[#94a3b8] bg-[#0a0d14] p-2 rounded-lg border border-[#182030] text-center flex items-center justify-center gap-1.5">
+                        <Flame className="w-3.5 h-3.5 text-purple-400 shrink-0" />
+                        <span>Bulan <strong>{funFacts.busiestMonth.month}</strong> menyumbang tontonan terbanyak ({funFacts.busiestMonth.count.toLocaleString()} aktivitas).</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* 6c. Top 3 Actor & Top 3 Actress (1 Serial = 1 Judul Besar) */}
+                <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
+                  {[
+                    {
+                      key: 'actor',
+                      title: 'Top 3 Actor',
+                      emptyText: 'Belum ada data aktor di rentang ini.',
+                      accentText: 'text-sky-400',
+                      accentBorder: 'hover:border-sky-500/50',
+                      badgeClass: 'text-sky-300 bg-sky-500/10 border-sky-500/20',
+                      list: topActors,
+                    },
+                    {
+                      key: 'actress',
+                      title: 'Top 3 Actress',
+                      emptyText: 'Belum ada data aktris di rentang ini.',
+                      accentText: 'text-pink-400',
+                      accentBorder: 'hover:border-pink-500/50',
+                      badgeClass: 'text-pink-300 bg-pink-500/10 border-pink-500/20',
+                      list: topActresses,
+                    },
+                  ].map((section) => (
+                    <div
+                      key={section.key}
+                      className={`bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col ${section.accentBorder} transition shadow-lg shadow-black/20`}
+                    >
+                      <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3 gap-2">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
+                          <Users className={`w-3.5 h-3.5 ${section.accentText}`} />
+                          <span>{section.title}</span>
+                        </span>
+                        <span className={`text-[11px] font-medium px-2 py-0.5 rounded border ${section.badgeClass}`}>
+                          {!topPeopleProgress.isComplete && topPeopleProgress.total > 0
+                            ? `Indeks ${topPeopleProgress.cached}/${topPeopleProgress.total}`
+                            : '1 Serial = 1 Judul'}
+                        </span>
+                      </div>
+
+                      {section.list.length > 0 ? (
+                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                          {section.list.map((person, idx) => {
+                            const initials = person.name
+                              .split(' ')
+                              .slice(0, 2)
+                              .map((w) => w[0] || '')
+                              .join('')
+                              .toUpperCase();
+                            const rankColors = [
+                              'bg-black/85 text-amber-400 border-amber-500/40',
+                              'bg-black/85 text-sky-300 border-sky-500/30',
+                              'bg-black/85 text-purple-300 border-purple-500/30',
+                            ];
+                            const isPersonSelected = selectedPerson?.slug === person.slug;
+                            return (
+                              <div
+                                key={person.slug}
+                                className="group/person flex flex-col"
+                              >
+                                {/* Portrait 2:3 dengan Animasi 3D Flip saat Hover/Focus & Klik untuk Filter */}
+                                <div
+                                  role="button"
+                                  tabIndex={0}
+                                  aria-pressed={isPersonSelected}
+                                  title={`Klik untuk tampilkan ${person.totalTitles} judul bersama ${person.name}`}
+                                  onClick={() => {
+                                    const next = isPersonSelected ? null : person;
+                                    setSelectedPerson(next);
+                                    if (next !== null) scrollToMediaList();
+                                  }}
+                                  onKeyDown={(e) => {
+                                    if (e.key === 'Enter' || e.key === ' ') {
+                                      e.preventDefault();
+                                      const next = isPersonSelected ? null : person;
+                                      setSelectedPerson(next);
+                                      if (next !== null) scrollToMediaList();
+                                    }
+                                  }}
+                                  className={`relative aspect-[2/3] w-full perspective-1000 group/cover cursor-pointer rounded-xl ${
+                                    isPersonSelected ? 'ring-2 ring-[#ed1c24] ring-offset-2 ring-offset-[#121622]' : ''
+                                  }`}
+                                >
+                                  <div className="relative w-full h-full transition-transform duration-500 ease-out preserve-3d group-hover/cover:[transform:rotateY(180deg)] group-focus-within/cover:[transform:rotateY(180deg)]">
+                                    {/* SISI DEPAN */}
+                                    <div className="absolute inset-0 backface-hidden rounded-xl overflow-hidden bg-[#0a0d14] border border-[#1e273b] shadow-md shadow-black/30">
+                                      {person.headshot ? (
+                                        <img
+                                          src={person.headshot}
+                                          alt={person.name}
+                                          loading="lazy"
+                                          className="w-full h-full object-cover object-top"
+                                        />
+                                      ) : (
+                                        <div className="w-full h-full bg-gradient-to-br from-[#161e2e] to-[#0a0d14] flex items-center justify-center text-xl font-black text-[#64748b]">
+                                          {initials}
+                                        </div>
+                                      )}
+                                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent pointer-events-none" />
+
+                                      {/* Rank Badge */}
+                                      <span className={`absolute top-2 left-2 text-[10px] font-extrabold px-2 py-0.5 rounded-md border backdrop-blur-sm ${rankColors[idx] || rankColors[2]}`}>
+                                        #{idx + 1}
+                                      </span>
+
+                                      {/* Bottom Badge: Judul Count */}
+                                      <div className="absolute bottom-2 left-2 right-2">
+                                        <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded border backdrop-blur-sm ${section.badgeClass}`}>
+                                          {person.totalTitles} Judul
+                                        </span>
+                                      </div>
+                                    </div>
+
+                                    {/* SISI BELAKANG (Flipped State) */}
+                                    <div className="absolute inset-0 backface-hidden [transform:rotateY(180deg)] rounded-xl overflow-hidden bg-[#09090b] border-2 border-[#8b5cf6] shadow-xl shadow-purple-950/50 flex flex-col justify-between p-2.5">
+                                      {person.headshot && (
+                                        <img
+                                          src={person.headshot}
+                                          alt={person.name}
+                                          loading="lazy"
+                                          className="absolute inset-0 w-full h-full object-cover object-top opacity-25 grayscale-[45%] scale-105 pointer-events-none"
+                                        />
+                                      )}
+                                      <div className="absolute inset-0 bg-gradient-to-t from-[#09090b] via-[#09090b]/80 to-[#09090b]/55 pointer-events-none" />
+
+                                      {/* Header Sisi Belakang */}
+                                      <div className="relative z-10 flex items-center justify-between gap-1">
+                                        <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">
+                                          Tampil di:
+                                        </span>
+                                        <a
+                                          href={`https://app.trakt.tv/people/${person.slug}`}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          onClick={(e) => e.stopPropagation()}
+                                          title={`Buka profil ${person.name} di Trakt`}
+                                          aria-label={`Buka profil ${person.name} di Trakt`}
+                                          className="w-7 h-7 flex items-center justify-center rounded-lg bg-black/75 text-white/85 hover:text-white hover:bg-[#8b5cf6] transition border border-white/10"
+                                        >
+                                          <ExternalLink className="w-3.5 h-3.5" />
+                                        </a>
+                                      </div>
+
+                                      {/* Daftar Film & Peran */}
+                                      <div className="relative z-10 space-y-1.5 my-auto overflow-hidden py-1">
+                                        {person.sampleTitles.slice(0, 3).map((t, tIdx) => (
+                                          <div key={`${t.slug}-${tIdx}`} className="text-[10px] leading-tight">
+                                            <div className="font-bold text-white truncate">{t.title}</div>
+                                            {t.character && (
+                                              <div className="text-[#94a3b8] truncate">
+                                                sbg. <span className="text-sky-300">{t.character}</span>
+                                              </div>
+                                            )}
+                                          </div>
+                                        ))}
+                                      </div>
+
+                                      {/* Footer Sisi Belakang */}
+                                      <div className="relative z-10 pt-1.5 border-t border-white/10 flex items-center justify-between text-[10px]">
+                                        <span className="text-[#cbd5e1] font-semibold">
+                                          {person.movieCount} Film • {person.showCount} Serial
+                                        </span>
+                                        <span className={`font-bold px-1.5 py-0.5 rounded border ${section.badgeClass}`}>
+                                          {person.totalTitles} Judul
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+
+                                <div className="mt-2 px-0.5">
+                                  <a
+                                    href={`https://app.trakt.tv/people/${person.slug}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="block text-[13px] font-extrabold text-white hover:text-[#ed1c24] transition truncate"
+                                  >
+                                    {person.name}
+                                  </a>
+                                  <p className="text-[11px] text-[#94a3b8] truncate mt-0.5">
+                                    {person.movieCount} Film • {person.showCount} Serial
+                                  </p>
+                                  {person.sampleTitles.find((t) => t.character)?.character && (
+                                    <p className="text-[10px] text-[#78889c] truncate mt-0.5">
+                                      sbg. <span className="text-[#cbd5e1]">{person.sampleTitles.find((t) => t.character)?.character}</span>
+                                    </p>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      ) : (
+                        <div className="py-8 text-center my-auto text-xs text-[#8e9cae]">
+                          {topPeopleLoading ? 'Memuat data pemeran dari Trakt...' : section.emptyText}
+                        </div>
+                      )}
+                    </div>
+                  ))}
                 </div>
 
                 <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1774,14 +2121,19 @@ export default function Dashboard() {
 
         {/* Media Grid & Recap Section */}
         <section ref={mediaSectionRef} className="space-y-6 scroll-mt-20">
-          {/* Active Day / Time Bucket Filter Banner */}
-          {(selectedDayOfWeek !== null || selectedTimeBucket !== null) && (
+          {/* Active Day / Month / Time Bucket / Person Filter Banner */}
+          {(selectedDayOfWeek !== null || selectedMonth !== null || selectedTimeBucket !== null || selectedPerson !== null) && (
             <div className="bg-purple-500/10 border border-purple-500/35 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 flex-wrap text-xs">
-                <span className="font-bold text-purple-300">Filter Ritme & Jam Aktif:</span>
+                <span className="font-bold text-purple-300">Filter Aktif:</span>
                 {selectedDayOfWeek !== null && (
                   <span className="px-2.5 py-1 rounded-lg bg-purple-600/25 border border-purple-400/40 text-white font-semibold">
                     Hari {['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][selectedDayOfWeek]}
+                  </span>
+                )}
+                {selectedMonth !== null && (
+                  <span className="px-2.5 py-1 rounded-lg bg-purple-600/25 border border-purple-400/40 text-white font-semibold">
+                    Bulan {['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'][selectedMonth]}
                   </span>
                 )}
                 {selectedTimeBucket !== null && (
@@ -1792,6 +2144,11 @@ export default function Dashboard() {
                     {selectedTimeBucket === 'night' && 'Begadang (00.00 - 04.59 WIB)'}
                   </span>
                 )}
+                {selectedPerson !== null && (
+                  <span className="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 font-semibold">
+                    Pemeran: {selectedPerson.name} ({selectedPerson.totalTitles} judul)
+                  </span>
+                )}
                 <span className="text-[#cbd5e1] font-medium">
                   • Ditemukan <strong className="text-white">{filteredItems.length}</strong> tontonan
                 </span>
@@ -1800,7 +2157,9 @@ export default function Dashboard() {
                 type="button"
                 onClick={() => {
                   setSelectedDayOfWeek(null);
+                  setSelectedMonth(null);
                   setSelectedTimeBucket(null);
+                  setSelectedPerson(null);
                 }}
                 className="text-xs font-bold text-purple-200 hover:text-white bg-purple-600/30 hover:bg-purple-600/50 px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5"
               >

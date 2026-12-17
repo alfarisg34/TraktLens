@@ -5,6 +5,23 @@ export interface CastMember {
   character: string;
 }
 
+export interface TopPersonStat {
+  name: string;
+  slug: string;
+  gender: 'male' | 'female';
+  headshot: string | null;
+  totalTitles: number;
+  movieCount: number;
+  showCount: number;
+  mediaKeys: string[];
+  sampleTitles: Array<{
+    title: string;
+    type: 'movie' | 'show';
+    slug: string;
+    character?: string | null;
+  }>;
+}
+
 export interface WatchItem {
   id: number | string;
   type: 'movie' | 'episode';
@@ -185,6 +202,14 @@ export interface FunFactsData {
     percent: number;
     relativeHeight: number;
   }>;
+  monthOfYearStats?: Array<{
+    monthIdx: number;
+    shortName: string;
+    fullName: string;
+    count: number;
+    percent: number;
+    relativeHeight: number;
+  }>;
   timeOfDayStats?: {
     morning: { label: string; timeRange: string; count: number; percent: number };
     afternoon: { label: string; timeRange: string; count: number; percent: number };
@@ -193,6 +218,11 @@ export interface FunFactsData {
   };
   busiestDay: {
     day: string;
+    count: number;
+    percent?: number;
+  };
+  busiestMonth?: {
+    month: string;
     count: number;
     percent?: number;
   };

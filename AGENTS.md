@@ -75,6 +75,7 @@ trakt.tv-extention/
 │   │   │   │   ├── sync/route.ts          # Endpoint penerima sinkronisasi POST (+ auto-fetch IMDb)
 │   │   │   │   ├── history/route.ts       # Endpoint riwayat, metrik GET, & hapus DELETE
 │   │   │   │   ├── cast/route.ts          # Endpoint Top 3 pemeran utama dari Trakt
+│   │   │   │   ├── top-people/route.ts    # Endpoint Top 3 Actor & Actress (1 Serial = 1 Judul)
 │   │   │   │   └── imdb-refresh/route.ts  # Endpoint refresh rating IMDb dataset resmi
 │   │   │   ├── changelog/page.tsx         # Halaman Release Notes & SemVer
 │   │   │   ├── globals.css                # Tailwind CSS v4 & custom tokens

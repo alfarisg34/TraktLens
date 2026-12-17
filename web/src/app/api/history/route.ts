@@ -277,7 +277,10 @@ export async function GET(req: Request) {
     // 4. Hari & Jam Puncak Menonton (WIB: UTC+7)
     const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
     const SHORT_DAYS = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+    const MONTH_NAMES_FULL = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
     const dayCounts = Array(7).fill(0);
+    const monthCounts = Array(12).fill(0);
     const hourCounts = Array(24).fill(0);
     const dateStatsMap: Record<string, { date: string; count: number; minutes: number }> = {};
     const timeOfDayBuckets = { morning: 0, afternoon: 0, evening: 0, night: 0 };
@@ -293,10 +296,12 @@ export async function GET(req: Request) {
       const wibMs = d.getTime() + 7 * 3600 * 1000;
       const wibDate = new Date(wibMs);
       const dayIdx = wibDate.getUTCDay();
+      const monthIdx = wibDate.getUTCMonth();
       const hour = wibDate.getUTCHours();
       const dateKey = wibDate.toISOString().slice(0, 10);
 
       dayCounts[dayIdx]++;
+      monthCounts[monthIdx]++;
       hourCounts[hour]++;
 
       if (hour >= 5 && hour < 12) timeOfDayBuckets.morning++;
@@ -328,6 +333,23 @@ export async function GET(req: Request) {
       count: dayCounts[idx],
       percent: Math.round((dayCounts[idx] / (items.length || 1)) * 100),
       relativeHeight: Math.max(16, Math.round((dayCounts[idx] / maxWeeklyCount) * 100))
+    }));
+
+    // Ritme 12 Bulan (Januari -> Desember)
+    const maxMonthIdx = monthCounts.indexOf(Math.max(...monthCounts));
+    const busiestMonth = {
+      month: MONTH_NAMES_FULL[maxMonthIdx] || 'Januari',
+      count: monthCounts[maxMonthIdx] || 0,
+      percent: Math.round(((monthCounts[maxMonthIdx] || 0) / (items.length || 1)) * 100),
+    };
+    const maxMonthlyCount = Math.max(...monthCounts, 1);
+    const monthOfYearStats = monthCounts.map((count, idx) => ({
+      monthIdx: idx,
+      shortName: SHORT_MONTHS[idx],
+      fullName: MONTH_NAMES_FULL[idx],
+      count,
+      percent: Math.round((count / (items.length || 1)) * 100),
+      relativeHeight: Math.max(16, Math.round((count / maxMonthlyCount) * 100)),
     }));
 
     // Distribusi Waktu (4 Kuadran)
@@ -478,8 +500,10 @@ export async function GET(req: Request) {
         totalRewatchCount,
         watchRatio,
         dayOfWeekStats,
+        monthOfYearStats,
         timeOfDayStats,
         busiestDay,
+        busiestMonth,
         peakHour,
         recordBingeDay,
         timelineMilestone,

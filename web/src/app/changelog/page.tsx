@@ -37,7 +37,7 @@ export default function ChangelogPage() {
             <span className="text-[11px] text-[#768496] font-medium hidden sm:inline">Versi Sistem Aktif:</span>
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#ed1c24]/10 text-[#ed1c24] border border-[#ed1c24]/30 shadow-sm shadow-[#ed1c24]/20">
               <Tag className="w-3 h-3" />
-              <span>v0.4.1</span>
+              <span>v0.5.0</span>
             </div>
           </div>
         </div>
@@ -88,6 +88,55 @@ export default function ChangelogPage() {
         {/* Tab Content: Rilis Versi Resmi */}
         {activeTab === 'releases' && (
           <div className="space-y-8">
+            {/* Version Block v0.5.0 */}
+            <article className="bg-[#121622] border border-[#1d2537] rounded-xl p-6 sm:p-8 space-y-5 shadow-xl shadow-black/40 relative overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1b2234] pb-4">
+                <div className="flex items-center gap-3">
+                  <span className="text-lg sm:text-xl font-black text-white px-3 py-1 rounded-lg bg-[#ed1c24] shadow-md shadow-[#ed1c24]/30">
+                    v0.5.0
+                  </span>
+                  <div>
+                    <h2 className="text-base font-bold text-white">Version 0.5.0 (Ritme 12 Bulan & Top 3 Actor/Actress)</h2>
+                    <div className="flex items-center gap-2 text-xs text-[#7e8d9f] mt-0.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#8e9cae]" />
+                      <span>2026-12-17</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Verified Build</span>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/25 mb-2.5">
+                    <Zap className="w-3 h-3" />
+                    <span>FEAT — Fitur Baru</span>
+                  </span>
+                  <ul className="space-y-2 text-xs text-[#a4b3c4] leading-relaxed list-disc list-inside pl-1">
+                    <li>
+                      <strong className="text-white">Ritme Menonton 12 Bulan (Jan–Des)</strong>: Grafik batang bulanan interaktif berbasis WIB; klik salah satu bulan untuk memfilter daftar tontonan.
+                    </li>
+                    <li>
+                      <strong className="text-white">Top 3 Actor & Top 3 Actress (<code className="text-indigo-300">GET /api/top-people</code>)</strong>: Peringkat aktor & aktris dengan aturan <strong className="text-white">1 Serial = 1 Judul Besar</strong>, foto potret 2:3 dengan animasi 3D flip, info peran karakter (<code className="text-indigo-300">sbg. ...</code>), dan klik kartu untuk memfilter daftar tontonan bersama pemeran tersebut.
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 px-2.5 py-1 rounded border border-amber-500/25 mb-2.5">
+                    <Sparkles className="w-3 h-3" />
+                    <span>PERF — Cache Dual-Storage</span>
+                  </span>
+                  <ul className="space-y-2 text-xs text-[#a4b3c4] leading-relaxed list-disc list-inside pl-1">
+                    <li>
+                      <strong className="text-white">Cache Pemeran Persisten</strong>: Disimpan per batch di tabel <code className="text-indigo-300">media_cast_cache</code> (Neon) atau <code className="text-indigo-300">.data/people-cache.json</code> (lokal) agar refresh halaman melanjutkan progres indeks tanpa mengulang dari awal.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
             {/* Version Block v0.4.1 */}
             <article className="bg-[#121622] border border-[#1d2537] rounded-xl p-6 sm:p-8 space-y-4 shadow-xl shadow-black/40 relative overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1b2234] pb-4">
