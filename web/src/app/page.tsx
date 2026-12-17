@@ -697,7 +697,7 @@ export default function Dashboard() {
                   className="text-[11px] font-semibold bg-[#1a2130] text-[#8e9cae] hover:text-[#ed1c24] hover:border-[#ed1c24]/50 border border-[#27324a] px-2 py-0.5 rounded-full transition flex items-center gap-1"
                   title="Lihat Catatan Rilis & Log Versi"
                 >
-                  v0.3.0
+                  v0.5.0
                 </Link>
               </div>
               <p className="text-[11px] text-[#94a3b8]">Personal Watch History & Analytics</p>
