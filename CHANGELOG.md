@@ -46,6 +46,23 @@ Setiap catatan rilis dikelompokkan ke dalam label-label terstandarisasi:
 
 ## 🚀 Riwayat Rilis Resmi
 
+### [v0.6.0] — 2026-12-18
+> **Top 3 Sutradara, Top 3 Studio (Logo Resmi & Monogram Fallback), dan 5 Judul di Sisi Belakang Kartu**
+
+#### `FEAT` (Fitur Baru)
+* **Top 3 Sutradara (`/api/top-people`)**:
+  * Mengekstrak kru `crew.directing` berstatus `Director` dari Trakt API dengan aturan **1 Serial = 1 Judul Besar** dan menyimpannya ke cache `media_cast_cache` / `.data/people-cache.json`.
+  * Kartu potret `2:3` dengan animasi 3D flip serta **klik kartu untuk memfilter** film/serial yang disutradarainya (`Sutradara: <Nama>`).
+* **Top 3 Studio (`GET /api/top-studios`)**:
+  * Mengambil daftar studio produksi dari Trakt API (`/movies/{slug}/studios` & `/shows/{slug}/studios`) dengan cache dual-storage terpisah (`media_studio_cache` / `.data/studio-cache.json`).
+  * **Resolusi Logo Resmi Otomatis**: Mengambil logo perusahaan melalui TMDB Company API (jika `TMDB_API_KEY` diset) atau **Wikidata (`P154`) + Wikimedia Commons** secara otomatis, dengan fallback kartu monogram inisial bila logo tidak tersedia.
+  * Mendukung animasi 3D flip dan **klik kartu untuk memfilter** daftar tontonan dari studio tersebut (`Studio: <Nama>`).
+
+#### `UI` (Antarmuka)
+* **5 Judul di Sisi Belakang Kartu**: Memperluas daftar contoh judul di sisi belakang kartu Top 3 Actor, Actress, Sutradara, dan Studio dari 3 menjadi **5 judul**.
+
+---
+
 ### [v0.5.0] — 2026-12-17
 > **Ritme Menonton 12 Bulan Interaktif, Top 3 Actor & Top 3 Actress (`1 Serial = 1 Judul`), Animasi 3D Flip Pemeran, & Cache Dual-Storage**
 

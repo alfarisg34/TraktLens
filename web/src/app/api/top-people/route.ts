@@ -42,15 +42,15 @@ async function fetchTraktCast(type: 'movie' | 'show', slug: string): Promise<{ o
 
     const data = await res.json();
     const rawCast = Array.isArray(data?.cast) ? data.cast : [];
-    const seenSlugs = new Set<string>();
+    const seenCastSlugs = new Set<string>();
     const cast: CachedCastPerson[] = [];
 
     for (const c of rawCast.slice(0, MAX_CAST_PER_TITLE)) {
       const person = c?.person;
       if (!person?.name) continue;
       const pSlug = person.ids?.slug || person.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      if (seenSlugs.has(pSlug)) continue;
-      seenSlugs.add(pSlug);
+      if (seenCastSlugs.has(pSlug)) continue;
+      seenCastSlugs.add(pSlug);
 
       const rawGender = person.gender;
       const gender: 'male' | 'female' | 'unknown' =
@@ -65,6 +65,35 @@ async function fetchTraktCast(type: 'movie' | 'show', slug: string): Promise<{ o
         gender,
         headshot: normalizeHeadshotUrl(rawHeadshot),
         character: rawCharacter,
+        role: 'cast',
+      });
+    }
+
+    const rawDirecting = Array.isArray(data?.crew?.directing) ? data.crew.directing : [];
+    const seenDirectorSlugs = new Set<string>();
+    for (const c of rawDirecting) {
+      const isDirector =
+        c?.job === 'Director' || (Array.isArray(c?.jobs) && c.jobs.includes('Director'));
+      if (!isDirector) continue;
+      const person = c?.person;
+      if (!person?.name) continue;
+      const pSlug = person.ids?.slug || person.name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      if (seenDirectorSlugs.has(pSlug)) continue;
+      seenDirectorSlugs.add(pSlug);
+
+      const rawGender = person.gender;
+      const gender: 'male' | 'female' | 'unknown' =
+        rawGender === 'male' ? 'male' : rawGender === 'female' ? 'female' : 'unknown';
+
+      const rawHeadshot = c.images?.headshot?.[0] || person.images?.headshot?.[0] || null;
+
+      cast.push({
+        name: person.name,
+        slug: pSlug,
+        gender,
+        headshot: normalizeHeadshotUrl(rawHeadshot),
+        character: 'Sutradara',
+        role: 'director',
       });
     }
 
@@ -132,7 +161,7 @@ export async function GET(req: Request) {
     const missingMedia = allMedia.filter(m => {
       if (!(m.key in castCache)) return true;
       const cachedList = castCache[m.key];
-      return Array.isArray(cachedList) && cachedList.some(p => !('character' in p));
+      return Array.isArray(cachedList) && cachedList.some(p => !('character' in p) || !('role' in p));
     });
     const batchToFetch = missingMedia.slice(0, BATCH_SIZE);
 
@@ -161,11 +190,11 @@ export async function GET(req: Request) {
       }
     }
 
-    // Hitung jumlah judul per aktor/aktris berdasarkan gender
+    // Hitung jumlah judul per aktor/aktris berdasarkan gender, dan sutradara berdasarkan role
     interface PersonAccumulator {
       name: string;
       slug: string;
-      gender: 'male' | 'female';
+      gender: 'male' | 'female' | 'unknown';
       headshot: string | null;
       totalTitles: number;
       movieCount: number;
@@ -175,17 +204,59 @@ export async function GET(req: Request) {
     }
 
     const peopleMap = new Map<string, PersonAccumulator>();
+    const directorsMap = new Map<string, PersonAccumulator>();
 
     for (const media of allMedia) {
       const castList = castCache[media.key];
       if (!castList || castList.length === 0) continue;
 
-      const seenInThisTitle = new Set<string>();
+      const seenCastInTitle = new Set<string>();
+      const seenDirectorInTitle = new Set<string>();
+
       for (const person of castList) {
+        if (person.role === 'director') {
+          if (seenDirectorInTitle.has(person.slug)) continue;
+          seenDirectorInTitle.add(person.slug);
+
+          let acc = directorsMap.get(person.slug);
+          if (!acc) {
+            acc = {
+              name: person.name,
+              slug: person.slug,
+              gender: person.gender,
+              headshot: person.headshot,
+              totalTitles: 0,
+              movieCount: 0,
+              showCount: 0,
+              mediaKeys: [],
+              sampleTitles: [],
+            };
+            directorsMap.set(person.slug, acc);
+          }
+
+          if (!acc.headshot && person.headshot) {
+            acc.headshot = person.headshot;
+          }
+          acc.totalTitles++;
+          acc.mediaKeys.push(media.key);
+          if (media.type === 'movie') acc.movieCount++;
+          else acc.showCount++;
+
+          if (acc.sampleTitles.length < 5) {
+            acc.sampleTitles.push({
+              title: media.title,
+              type: media.type,
+              slug: media.slug,
+              character: 'Sutradara',
+            });
+          }
+          continue;
+        }
+
         if (person.gender !== 'male' && person.gender !== 'female') continue;
         const pKey = `${person.gender}:${person.slug}`;
-        if (seenInThisTitle.has(pKey)) continue;
-        seenInThisTitle.add(pKey);
+        if (seenCastInTitle.has(pKey)) continue;
+        seenCastInTitle.add(pKey);
 
         let acc = peopleMap.get(pKey);
         if (!acc) {
@@ -211,7 +282,7 @@ export async function GET(req: Request) {
         if (media.type === 'movie') acc.movieCount++;
         else acc.showCount++;
 
-        if (acc.sampleTitles.length < 4) {
+        if (acc.sampleTitles.length < 5) {
           acc.sampleTitles.push({
             title: media.title,
             type: media.type,
@@ -236,10 +307,14 @@ export async function GET(req: Request) {
       .sort(sortPeople)
       .slice(0, 3);
 
+    const topDirectors = Array.from(directorsMap.values())
+      .sort(sortPeople)
+      .slice(0, 3);
+
     const hasFullCache = (m: UniqueMediaItem) => {
       if (!(m.key in castCache)) return false;
       const list = castCache[m.key];
-      return !Array.isArray(list) || !list.some(p => !('character' in p));
+      return !Array.isArray(list) || !list.some(p => !('character' in p) || !('role' in p));
     };
     const cachedTitles = allMedia.filter(hasFullCache).length;
     const totalTitles = allMedia.length;
@@ -249,11 +324,12 @@ export async function GET(req: Request) {
       success: true,
       topActors,
       topActresses,
+      topDirectors,
       cachedTitles,
       totalTitles,
       isComplete: remainingMissing === 0,
     });
   } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message, topActors: [], topActresses: [] }, { status: 500 });
+    return NextResponse.json({ success: false, error: err.message, topActors: [], topActresses: [], topDirectors: [] }, { status: 500 });
   }
 }

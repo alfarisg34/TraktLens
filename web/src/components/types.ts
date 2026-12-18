@@ -8,7 +8,7 @@ export interface CastMember {
 export interface TopPersonStat {
   name: string;
   slug: string;
-  gender: 'male' | 'female';
+  gender: 'male' | 'female' | 'unknown';
   headshot: string | null;
   totalTitles: number;
   movieCount: number;
@@ -19,6 +19,22 @@ export interface TopPersonStat {
     type: 'movie' | 'show';
     slug: string;
     character?: string | null;
+  }>;
+}
+
+export interface TopStudioStat {
+  name: string;
+  slug: string;
+  country: string | null;
+  logo: string | null;
+  totalTitles: number;
+  movieCount: number;
+  showCount: number;
+  mediaKeys: string[];
+  sampleTitles: Array<{
+    title: string;
+    type: 'movie' | 'show';
+    slug: string;
   }>;
 }
 

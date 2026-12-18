@@ -37,7 +37,7 @@ export default function ChangelogPage() {
             <span className="text-[11px] text-[#768496] font-medium hidden sm:inline">Versi Sistem Aktif:</span>
             <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#ed1c24]/10 text-[#ed1c24] border border-[#ed1c24]/30 shadow-sm shadow-[#ed1c24]/20">
               <Tag className="w-3 h-3" />
-              <span>v0.5.0</span>
+              <span>v0.6.0</span>
             </div>
           </div>
         </div>
@@ -88,6 +88,55 @@ export default function ChangelogPage() {
         {/* Tab Content: Rilis Versi Resmi */}
         {activeTab === 'releases' && (
           <div className="space-y-8">
+            {/* Version Block v0.6.0 */}
+            <article className="bg-[#121622] border border-[#1d2537] rounded-xl p-6 sm:p-8 space-y-5 shadow-xl shadow-black/40 relative overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1b2234] pb-4">
+                <div className="flex items-center gap-3">
+                  <span className="text-lg sm:text-xl font-black text-white px-3 py-1 rounded-lg bg-[#ed1c24] shadow-md shadow-[#ed1c24]/30">
+                    v0.6.0
+                  </span>
+                  <div>
+                    <h2 className="text-base font-bold text-white">Version 0.6.0 (Top 3 Sutradara & Top 3 Studio)</h2>
+                    <div className="flex items-center gap-2 text-xs text-[#7e8d9f] mt-0.5">
+                      <Calendar className="w-3.5 h-3.5 text-[#8e9cae]" />
+                      <span>2026-12-18</span>
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                  <span>Verified Build</span>
+                </div>
+              </div>
+              <div className="space-y-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-1 rounded border border-emerald-500/25 mb-2.5">
+                    <Zap className="w-3 h-3" />
+                    <span>FEAT — Fitur Baru</span>
+                  </span>
+                  <ul className="space-y-2 text-xs text-[#a4b3c4] leading-relaxed list-disc list-inside pl-1">
+                    <li>
+                      <strong className="text-white">Top 3 Sutradara</strong>: Peringkat sutradara dari <code className="text-indigo-300">crew.directing</code> Trakt API (<strong className="text-white">1 Serial = 1 Judul Besar</strong>), animasi 3D flip, dan klik kartu untuk memfilter film/serial terkait.
+                    </li>
+                    <li>
+                      <strong className="text-white">Top 3 Studio (<code className="text-indigo-300">GET /api/top-studios</code>)</strong>: Peringkat studio produksi dengan cache dual-storage (<code className="text-indigo-300">media_studio_cache</code> / <code className="text-indigo-300">.data/studio-cache.json</code>), logo otomatis via TMDB API atau Wikidata (<code className="text-indigo-300">P154</code>), fallback monogram, dan filter klik.
+                    </li>
+                  </ul>
+                </div>
+                <div>
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-purple-400 bg-purple-500/10 px-2.5 py-1 rounded border border-purple-500/25 mb-2.5">
+                    <Palette className="w-3 h-3" />
+                    <span>UI — Antarmuka</span>
+                  </span>
+                  <ul className="space-y-2 text-xs text-[#a4b3c4] leading-relaxed list-disc list-inside pl-1">
+                    <li>
+                      <strong className="text-white">5 Judul di Sisi Belakang Kartu</strong>: Menampilkan hingga 5 judul film/serial pada sisi belakang kartu Top 3 Actor, Actress, Sutradara, dan Studio.
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+
             {/* Version Block v0.5.0 */}
             <article className="bg-[#121622] border border-[#1d2537] rounded-xl p-6 sm:p-8 space-y-5 shadow-xl shadow-black/40 relative overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1b2234] pb-4">

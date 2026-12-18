@@ -38,11 +38,13 @@ import {
   Trash2,
   LayoutGrid,
   AlertTriangle,
-  Users
+  Users,
+  Clapperboard
 } from 'lucide-react';
 import {
   CastMember,
   TopPersonStat,
+  TopStudioStat,
   WatchItem,
   RecapItem,
   SummaryData,
@@ -123,15 +125,26 @@ export default function Dashboard() {
   const [selectedMonth, setSelectedMonth] = useState<number | null>(null);
   const [selectedTimeBucket, setSelectedTimeBucket] = useState<'morning' | 'afternoon' | 'evening' | 'night' | null>(null);
   const [selectedPerson, setSelectedPerson] = useState<TopPersonStat | null>(null);
+  const [selectedStudio, setSelectedStudio] = useState<TopStudioStat | null>(null);
   const [topActors, setTopActors] = useState<TopPersonStat[]>([]);
   const [topActresses, setTopActresses] = useState<TopPersonStat[]>([]);
+  const [topDirectors, setTopDirectors] = useState<TopPersonStat[]>([]);
+  const [topStudios, setTopStudios] = useState<TopStudioStat[]>([]);
+  const [selectedPersonRole, setSelectedPersonRole] = useState<string | null>(null);
   const [topPeopleProgress, setTopPeopleProgress] = useState<{ cached: number; total: number; isComplete: boolean }>({
     cached: 0,
     total: 0,
     isComplete: true,
   });
+  const [topStudiosProgress, setTopStudiosProgress] = useState<{ cached: number; total: number; isComplete: boolean }>({
+    cached: 0,
+    total: 0,
+    isComplete: true,
+  });
   const [topPeopleLoading, setTopPeopleLoading] = useState(false);
+  const [topStudiosLoading, setTopStudiosLoading] = useState(false);
   const topPeopleGenRef = useRef(0);
+  const topStudiosGenRef = useRef(0);
   const mediaSectionRef = useRef<HTMLElement | null>(null);
 
   const scrollToMediaList = () => {
@@ -270,6 +283,7 @@ export default function Dashboard() {
 
         setTopActors(data.topActors || []);
         setTopActresses(data.topActresses || []);
+        setTopDirectors(data.topDirectors || []);
         setTopPeopleProgress({
           cached: data.cachedTitles || 0,
           total: data.totalTitles || 0,
@@ -292,6 +306,64 @@ export default function Dashboard() {
         }
       } catch {
         if (gen === topPeopleGenRef.current) setTopPeopleLoading(false);
+      }
+    };
+
+    loadBatch();
+  }, [startDate, endDate, typeFilter, selectedGenre, durationFilter]);
+
+  useEffect(() => {
+    const gen = ++topStudiosGenRef.current;
+    const params = new URLSearchParams();
+    if (startDate) params.append('startDate', startDate);
+    if (endDate) params.append('endDate', endDate);
+    if (typeFilter !== 'all') params.append('type', typeFilter);
+    if (selectedGenre !== 'all') params.append('genre', selectedGenre);
+    if (durationFilter === 'short') {
+      params.append('maxRuntime', '30');
+    } else if (durationFilter === 'medium') {
+      params.append('minRuntime', '31');
+      params.append('maxRuntime', '90');
+    } else if (durationFilter === 'long') {
+      params.append('minRuntime', '91');
+    }
+
+    const qs = params.toString();
+    let stalledRetries = 0;
+    let lastCached = -1;
+
+    const loadBatch = async () => {
+      if (gen !== topStudiosGenRef.current) return;
+      setTopStudiosLoading(true);
+      try {
+        const res = await fetch(`/api/top-studios?${qs}`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (gen !== topStudiosGenRef.current || !data.success) return;
+
+        setTopStudios(data.topStudios || []);
+        setTopStudiosProgress({
+          cached: data.cachedTitles || 0,
+          total: data.totalTitles || 0,
+          isComplete: Boolean(data.isComplete),
+        });
+
+        if (!data.isComplete) {
+          if ((data.cachedTitles || 0) > lastCached) {
+            lastCached = data.cachedTitles || 0;
+            stalledRetries = 0;
+            setTimeout(loadBatch, 150);
+          } else if (stalledRetries < 2) {
+            stalledRetries++;
+            setTimeout(loadBatch, 800);
+          } else {
+            setTopStudiosLoading(false);
+          }
+        } else {
+          setTopStudiosLoading(false);
+        }
+      } catch {
+        if (gen === topStudiosGenRef.current) setTopStudiosLoading(false);
       }
     };
 
@@ -355,6 +427,8 @@ export default function Dashboard() {
     setSelectedMonth(null);
     setSelectedTimeBucket(null);
     setSelectedPerson(null);
+    setSelectedPersonRole(null);
+    setSelectedStudio(null);
   };
 
   const handleConfirmDelete = async () => {
@@ -400,10 +474,11 @@ export default function Dashboard() {
     return preset.startsWith('year-') ? parseInt(preset.replace('year-', ''), 10) : null;
   }, [preset]);
 
-  // Filter items by search query + klik Hari (Ritme 7 Hari) + klik Bulan + klik Jam + klik Pemeran
+  // Filter items by search query + klik Hari (Ritme 7 Hari) + klik Bulan + klik Jam + klik Pemeran + klik Studio
   const filteredItems = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
     const personKeySet = selectedPerson ? new Set(selectedPerson.mediaKeys || []) : null;
+    const studioKeySet = selectedStudio ? new Set(selectedStudio.mediaKeys || []) : null;
     return items.filter(it => {
       if (q) {
         const matchQ =
@@ -416,6 +491,11 @@ export default function Dashboard() {
       if (personKeySet) {
         const mediaKey = it.type === 'movie' ? `movie:${it.slug}` : `show:${it.show_slug || it.slug}`;
         if (!personKeySet.has(mediaKey)) return false;
+      }
+
+      if (studioKeySet) {
+        const mediaKey = it.type === 'movie' ? `movie:${it.slug}` : `show:${it.show_slug || it.slug}`;
+        if (!studioKeySet.has(mediaKey)) return false;
       }
 
       if (selectedDayOfWeek !== null || selectedMonth !== null || selectedTimeBucket !== null) {
@@ -439,7 +519,7 @@ export default function Dashboard() {
 
       return true;
     });
-  }, [items, searchQuery, selectedDayOfWeek, selectedMonth, selectedTimeBucket, selectedPerson]);
+  }, [items, searchQuery, selectedDayOfWeek, selectedMonth, selectedTimeBucket, selectedPerson, selectedStudio]);
 
   // Reset visibleLimit saat filter / mode berubah agar rendering tetap ringan
   useEffect(() => {
@@ -697,7 +777,7 @@ export default function Dashboard() {
                   className="text-[11px] font-semibold bg-[#1a2130] text-[#8e9cae] hover:text-[#ed1c24] hover:border-[#ed1c24]/50 border border-[#27324a] px-2 py-0.5 rounded-full transition flex items-center gap-1"
                   title="Lihat Catatan Rilis & Log Versi"
                 >
-                  v0.5.0
+                  v0.6.0
                 </Link>
               </div>
               <p className="text-[11px] text-[#94a3b8]">Personal Watch History & Analytics</p>
@@ -1583,7 +1663,7 @@ export default function Dashboard() {
                   </div>
                 )}
 
-                {/* 6c. Top 3 Actor & Top 3 Actress (1 Serial = 1 Judul Besar) */}
+                {/* 6c. Top 3 Actor, Top 3 Actress, & Top 3 Sutradara (1 Serial = 1 Judul Besar) */}
                 <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[
                     {
@@ -1603,6 +1683,15 @@ export default function Dashboard() {
                       accentBorder: 'hover:border-pink-500/50',
                       badgeClass: 'text-pink-300 bg-pink-500/10 border-pink-500/20',
                       list: topActresses,
+                    },
+                    {
+                      key: 'director',
+                      title: 'Top 3 Sutradara',
+                      emptyText: 'Belum ada data sutradara di rentang ini.',
+                      accentText: 'text-amber-400',
+                      accentBorder: 'hover:border-amber-500/50',
+                      badgeClass: 'text-amber-300 bg-amber-500/10 border-amber-500/20',
+                      list: topDirectors,
                     },
                   ].map((section) => (
                     <div
@@ -1635,10 +1724,10 @@ export default function Dashboard() {
                               'bg-black/85 text-sky-300 border-sky-500/30',
                               'bg-black/85 text-purple-300 border-purple-500/30',
                             ];
-                            const isPersonSelected = selectedPerson?.slug === person.slug;
+                            const isPersonSelected = selectedPerson?.slug === person.slug && selectedPersonRole === section.key;
                             return (
                               <div
-                                key={person.slug}
+                                key={`${section.key}-${person.slug}`}
                                 className="group/person flex flex-col"
                               >
                                 {/* Portrait 2:3 dengan Animasi 3D Flip saat Hover/Focus & Klik untuk Filter */}
@@ -1650,6 +1739,7 @@ export default function Dashboard() {
                                   onClick={() => {
                                     const next = isPersonSelected ? null : person;
                                     setSelectedPerson(next);
+                                    setSelectedPersonRole(next ? section.key : null);
                                     if (next !== null) scrollToMediaList();
                                   }}
                                   onKeyDown={(e) => {
@@ -1657,6 +1747,7 @@ export default function Dashboard() {
                                       e.preventDefault();
                                       const next = isPersonSelected ? null : person;
                                       setSelectedPerson(next);
+                                      setSelectedPersonRole(next ? section.key : null);
                                       if (next !== null) scrollToMediaList();
                                     }
                                   }}
@@ -1725,8 +1816,8 @@ export default function Dashboard() {
                                       </div>
 
                                       {/* Daftar Film & Peran */}
-                                      <div className="relative z-10 space-y-1.5 my-auto overflow-hidden py-1">
-                                        {person.sampleTitles.slice(0, 3).map((t, tIdx) => (
+                                      <div className="relative z-10 space-y-1 my-auto overflow-hidden py-0.5">
+                                        {person.sampleTitles.slice(0, 5).map((t, tIdx) => (
                                           <div key={`${t.slug}-${tIdx}`} className="text-[10px] leading-tight">
                                             <div className="font-bold text-white truncate">{t.title}</div>
                                             {t.character && (
@@ -1780,6 +1871,177 @@ export default function Dashboard() {
                       )}
                     </div>
                   ))}
+
+                  {/* Top 3 Studio (1 Serial = 1 Judul Besar) */}
+                  <div className="bg-[#121622] border border-[#1e273b] rounded-xl p-4 flex flex-col hover:border-emerald-500/50 transition shadow-lg shadow-black/20">
+                    <div className="flex items-center justify-between border-b border-[#1b2234] pb-2.5 mb-3 gap-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#8e9cae] flex items-center gap-1.5">
+                        <Clapperboard className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Top 3 Studio</span>
+                      </span>
+                      <span className="text-[11px] font-medium px-2 py-0.5 rounded border text-emerald-300 bg-emerald-500/10 border-emerald-500/20">
+                        {!topStudiosProgress.isComplete && topStudiosProgress.total > 0
+                          ? `Indeks ${topStudiosProgress.cached}/${topStudiosProgress.total}`
+                          : '1 Serial = 1 Judul'}
+                      </span>
+                    </div>
+
+                    {topStudios.length > 0 ? (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        {topStudios.map((studio, idx) => {
+                          const initials = studio.name
+                            .replace(/[^a-zA-Z0-9\s]/g, ' ')
+                            .split(/\s+/)
+                            .filter(Boolean)
+                            .slice(0, 3)
+                            .map((w) => w[0] || '')
+                            .join('')
+                            .toUpperCase() || 'ST';
+                          const rankColors = [
+                            'bg-black/85 text-amber-400 border-amber-500/40',
+                            'bg-black/85 text-emerald-300 border-emerald-500/30',
+                            'bg-black/85 text-purple-300 border-purple-500/30',
+                          ];
+                          const bgGradients = [
+                            'from-emerald-950/80 via-[#0d1422] to-[#0a0d14]',
+                            'from-cyan-950/70 via-[#0d1422] to-[#0a0d14]',
+                            'from-indigo-950/70 via-[#0d1422] to-[#0a0d14]',
+                          ];
+                          const isStudioSelected = selectedStudio?.slug === studio.slug;
+                          return (
+                            <div key={studio.slug} className="group/person flex flex-col">
+                              {/* Portrait 2:3 Studio Card dengan 3D Flip & Klik untuk Filter */}
+                              <div
+                                role="button"
+                                tabIndex={0}
+                                aria-pressed={isStudioSelected}
+                                title={`Klik untuk tampilkan ${studio.totalTitles} judul dari ${studio.name}`}
+                                onClick={() => {
+                                  const next = isStudioSelected ? null : studio;
+                                  setSelectedStudio(next);
+                                  if (next !== null) scrollToMediaList();
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    const next = isStudioSelected ? null : studio;
+                                    setSelectedStudio(next);
+                                    if (next !== null) scrollToMediaList();
+                                  }
+                                }}
+                                className={`relative aspect-[2/3] w-full perspective-1000 group/cover cursor-pointer rounded-xl ${
+                                  isStudioSelected ? 'ring-2 ring-[#ed1c24] ring-offset-2 ring-offset-[#121622]' : ''
+                                }`}
+                              >
+                                <div className="relative w-full h-full transition-transform duration-500 ease-out preserve-3d group-hover/cover:[transform:rotateY(180deg)] group-focus-within/cover:[transform:rotateY(180deg)]">
+                                  {/* SISI DEPAN */}
+                                  <div className={`absolute inset-0 backface-hidden rounded-xl overflow-hidden bg-gradient-to-br ${bgGradients[idx] || bgGradients[2]} border border-[#1e273b] shadow-md shadow-black/30 flex flex-col items-center justify-center p-3 text-center`}>
+                                    <Clapperboard className="w-16 h-16 text-emerald-400/10 absolute -bottom-2 -right-2 pointer-events-none" />
+                                    {studio.logo ? (
+                                      <div className="flex flex-col items-center gap-2.5 w-full">
+                                        <div className="w-[82%] h-20 rounded-xl bg-white/95 p-2.5 flex items-center justify-center shadow-lg shadow-black/40 border border-white/20">
+                                          <img
+                                            src={studio.logo}
+                                            alt={studio.name}
+                                            className="max-w-full max-h-full object-contain"
+                                            onError={(e) => {
+                                              e.currentTarget.style.display = 'none';
+                                            }}
+                                          />
+                                        </div>
+                                        <span className="text-[11px] font-bold text-white/90 line-clamp-2 leading-snug px-1">
+                                          {studio.name}
+                                        </span>
+                                      </div>
+                                    ) : (
+                                      <div className="flex flex-col items-center gap-2">
+                                        <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-lg font-black tracking-tight text-emerald-300 shadow-inner">
+                                          {initials}
+                                        </div>
+                                        <span className="text-xs font-extrabold text-white/95 line-clamp-2 leading-snug px-1">
+                                          {studio.name}
+                                        </span>
+                                      </div>
+                                    )}
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
+
+                                    {/* Rank Badge */}
+                                    <span className={`absolute top-2 left-2 text-[10px] font-extrabold px-2 py-0.5 rounded-md border backdrop-blur-sm ${rankColors[idx] || rankColors[2]}`}>
+                                      #{idx + 1}
+                                    </span>
+
+                                    {/* Country Badge */}
+                                    {studio.country && (
+                                      <span className="absolute top-2 right-2 text-[10px] font-bold px-1.5 py-0.5 rounded bg-black/60 text-[#94a3b8] border border-white/10">
+                                        {studio.country}
+                                      </span>
+                                    )}
+
+                                    {/* Bottom Badge: Judul Count */}
+                                    <div className="absolute bottom-2 left-2 right-2 text-left">
+                                      <span className="inline-block text-[10px] font-bold px-2 py-0.5 rounded border backdrop-blur-sm text-emerald-300 bg-emerald-500/15 border-emerald-500/30">
+                                        {studio.totalTitles} Judul
+                                      </span>
+                                    </div>
+                                  </div>
+
+                                  {/* SISI BELAKANG (Flipped State) */}
+                                  <div className="absolute inset-0 backface-hidden [transform:rotateY(180deg)] rounded-xl overflow-hidden bg-[#09090b] border-2 border-[#8b5cf6] shadow-xl shadow-purple-950/50 flex flex-col justify-between p-2.5">
+                                    <div className="relative z-10 flex items-center justify-between gap-1">
+                                      <span className="text-[10px] font-extrabold uppercase tracking-wider text-purple-300">
+                                        Produksi:
+                                      </span>
+                                      {studio.country && (
+                                        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/5 text-[#cbd5e1] border border-white/10">
+                                          {studio.country}
+                                        </span>
+                                      )}
+                                    </div>
+
+                                    <div className="relative z-10 space-y-1 my-auto overflow-hidden py-0.5">
+                                      {studio.sampleTitles.slice(0, 5).map((t, tIdx) => (
+                                        <div key={`${t.slug}-${tIdx}`} className="text-[10px] leading-tight">
+                                          <div className="font-bold text-white truncate">{t.title}</div>
+                                          <div className="text-[#94a3b8] truncate">
+                                            {t.type === 'show' ? 'Serial TV' : 'Film'}
+                                          </div>
+                                        </div>
+                                      ))}
+                                    </div>
+
+                                    <div className="relative z-10 pt-1.5 border-t border-white/10 flex items-center justify-between text-[10px]">
+                                      <span className="text-[#cbd5e1] font-semibold">
+                                        {studio.movieCount} Film • {studio.showCount} Serial
+                                      </span>
+                                      <span className="font-bold px-1.5 py-0.5 rounded border text-emerald-300 bg-emerald-500/10 border-emerald-500/20">
+                                        {studio.totalTitles} Judul
+                                      </span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div className="mt-2 px-0.5">
+                                <h4 className="text-[13px] font-extrabold text-white group-hover/person:text-emerald-400 transition truncate">
+                                  {studio.name}
+                                </h4>
+                                <p className="text-[11px] text-[#94a3b8] truncate mt-0.5">
+                                  {studio.movieCount} Film • {studio.showCount} Serial
+                                </p>
+                                <p className="text-[10px] text-[#78889c] truncate mt-0.5">
+                                  {studio.country ? `Studio (${studio.country})` : 'Production Studio'}
+                                </p>
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="py-8 text-center my-auto text-xs text-[#8e9cae]">
+                        {topStudiosLoading ? 'Memuat data studio dari Trakt...' : 'Belum ada data studio di rentang ini.'}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -2121,8 +2383,8 @@ export default function Dashboard() {
 
         {/* Media Grid & Recap Section */}
         <section ref={mediaSectionRef} className="space-y-6 scroll-mt-20">
-          {/* Active Day / Month / Time Bucket / Person Filter Banner */}
-          {(selectedDayOfWeek !== null || selectedMonth !== null || selectedTimeBucket !== null || selectedPerson !== null) && (
+          {/* Active Day / Month / Time Bucket / Person / Studio Filter Banner */}
+          {(selectedDayOfWeek !== null || selectedMonth !== null || selectedTimeBucket !== null || selectedPerson !== null || selectedStudio !== null) && (
             <div className="bg-purple-500/10 border border-purple-500/35 rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2 flex-wrap text-xs">
                 <span className="font-bold text-purple-300">Filter Aktif:</span>
@@ -2146,7 +2408,12 @@ export default function Dashboard() {
                 )}
                 {selectedPerson !== null && (
                   <span className="px-2.5 py-1 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-200 font-semibold">
-                    Pemeran: {selectedPerson.name} ({selectedPerson.totalTitles} judul)
+                    {selectedPersonRole === 'director' ? 'Sutradara' : 'Pemeran'}: {selectedPerson.name} ({selectedPerson.totalTitles} judul)
+                  </span>
+                )}
+                {selectedStudio !== null && (
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold">
+                    Studio: {selectedStudio.name} ({selectedStudio.totalTitles} judul)
                   </span>
                 )}
                 <span className="text-[#cbd5e1] font-medium">
@@ -2160,6 +2427,8 @@ export default function Dashboard() {
                   setSelectedMonth(null);
                   setSelectedTimeBucket(null);
                   setSelectedPerson(null);
+                  setSelectedPersonRole(null);
+                  setSelectedStudio(null);
                 }}
                 className="text-xs font-bold text-purple-200 hover:text-white bg-purple-600/30 hover:bg-purple-600/50 px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5"
               >

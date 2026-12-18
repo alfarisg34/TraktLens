@@ -431,6 +431,7 @@ export interface CachedCastPerson {
   gender: 'male' | 'female' | 'unknown';
   headshot: string | null;
   character?: string | null;
+  role?: 'cast' | 'director';
 }
 
 const LOCAL_PEOPLE_CACHE_FILE = path.join(LOCAL_DATA_DIR, 'people-cache.json');
@@ -532,6 +533,116 @@ export async function saveMediaCastCache(entries: Record<string, CachedCastPerso
       await writeLocalPeopleCache(current);
     });
     peopleCacheWriteQueue = operation.catch(() => {});
+    await operation;
+  }
+}
+
+export interface CachedStudio {
+  name: string;
+  slug: string;
+  country: string | null;
+  logo: string | null;
+}
+
+const LOCAL_STUDIO_CACHE_FILE = path.join(LOCAL_DATA_DIR, 'studio-cache.json');
+let studioCacheWriteQueue: Promise<any> = Promise.resolve();
+
+function readLocalStudioCache(): Record<string, CachedStudio[]> {
+  try {
+    if (!fs.existsSync(LOCAL_DATA_DIR)) {
+      fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
+    }
+    if (!fs.existsSync(LOCAL_STUDIO_CACHE_FILE)) return {};
+    const raw = fs.readFileSync(LOCAL_STUDIO_CACHE_FILE, 'utf-8');
+    return raw && raw.trim() ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+async function writeLocalStudioCache(cacheMap: Record<string, CachedStudio[]>): Promise<void> {
+  if (!fs.existsSync(LOCAL_DATA_DIR)) {
+    fs.mkdirSync(LOCAL_DATA_DIR, { recursive: true });
+  }
+  const tempFile = path.join(LOCAL_DATA_DIR, `.tmp_studio_${Date.now()}_${Math.random().toString(36).slice(2)}.json`);
+  fs.writeFileSync(tempFile, JSON.stringify(cacheMap), 'utf-8');
+  try {
+    fs.copyFileSync(tempFile, LOCAL_STUDIO_CACHE_FILE);
+    try { fs.unlinkSync(tempFile); } catch {}
+  } catch {
+    try { fs.unlinkSync(tempFile); } catch {}
+    fs.writeFileSync(LOCAL_STUDIO_CACHE_FILE, JSON.stringify(cacheMap), 'utf-8');
+  }
+}
+
+let studioSchemaInitialized = false;
+async function ensureStudioCacheSchema(sql: NeonQueryFunction<false, false>) {
+  if (studioSchemaInitialized) return;
+  await sql`
+    CREATE TABLE IF NOT EXISTS media_studio_cache (
+      media_key TEXT PRIMARY KEY,
+      studios_json JSONB NOT NULL,
+      updated_at TIMESTAMPTZ DEFAULT NOW()
+    );
+  `;
+  studioSchemaInitialized = true;
+}
+
+export async function getMediaStudioCache(keys: string[]): Promise<Record<string, CachedStudio[]>> {
+  if (keys.length === 0) return {};
+  const sql = getDb();
+  if (sql) {
+    await ensureStudioCacheSchema(sql);
+    const result: Record<string, CachedStudio[]> = {};
+    const CHUNK = 400;
+    for (let i = 0; i < keys.length; i += CHUNK) {
+      const slice = keys.slice(i, i + CHUNK);
+      const rows = await sql`
+        SELECT media_key, studios_json
+        FROM media_studio_cache
+        WHERE media_key = ANY(${slice})
+      `;
+      for (const row of rows) {
+        result[row.media_key] = Array.isArray(row.studios_json) ? row.studios_json : [];
+      }
+    }
+    return result;
+  } else {
+    const all = readLocalStudioCache();
+    const result: Record<string, CachedStudio[]> = {};
+    for (const k of keys) {
+      if (all[k]) result[k] = all[k];
+    }
+    return result;
+  }
+}
+
+export async function saveMediaStudioCache(entries: Record<string, CachedStudio[]>): Promise<void> {
+  const pairs = Object.entries(entries);
+  if (pairs.length === 0) return;
+  const sql = getDb();
+  if (sql) {
+    await ensureStudioCacheSchema(sql);
+    const CONCURRENCY = 20;
+    for (let i = 0; i < pairs.length; i += CONCURRENCY) {
+      const batch = pairs.slice(i, i + CONCURRENCY);
+      await Promise.all(
+        batch.map(([mediaKey, studioList]) => sql`
+          INSERT INTO media_studio_cache (media_key, studios_json, updated_at)
+          VALUES (${mediaKey}, ${JSON.stringify(studioList)}::jsonb, NOW())
+          ON CONFLICT (media_key) DO UPDATE SET
+            studios_json = EXCLUDED.studios_json,
+            updated_at = NOW();
+        `)
+      );
+    }
+  } else {
+    const operation = studioCacheWriteQueue.then(async () => {
+      const current = readLocalStudioCache();
+      Object.assign(current, entries);
+      await writeLocalStudioCache(current);
+    });
+    studioCacheWriteQueue = operation.catch(() => {});
     await operation;
   }
 }
